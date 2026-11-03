@@ -1,0 +1,9 @@
+*.py -text
+*.json -text
+*.qml -text
+*.vert -text
+*.frag -text
+*.md text eol=lf
+*.ps1 text eol=crlf
+*.vbs text eol=crlf
+*.png binary

@@ -1,0 +1,48 @@
+{
+  "date": "2026-11-03",
+  "source_git": {
+    "branch": "codex/palletizing-platform-rework",
+    "head": null,
+    "tracked": 0,
+    "untracked": 777
+  },
+  "core_source_sha256": {
+    "analysis.py": "5d2db38685e7cd29244cac9f6b5c9f10a6db322f524370e6fc0905cd55e70321",
+    "approach.py": "f59b1040490f87d8a766c2aa892ad9f71cfc3f7551b57e3d8c35bec5bdffd5a0",
+    "assemblies.py": "fc0e08c9b815a5505e59ba91ae6b52b274f580133376375de0b6943e8d671bcb",
+    "batch_refill.py": "41e9604b7bd118d58c8236370234a0b57710bb6bea3b985c845bd21fcc3317bc",
+    "candidate_completion.py": "f18c6e7ecd66966f2ba48e4548b03220bc42af07338cf0c40c8af787b0203f2b",
+    "client.py": "ee5b70cf9d93a715f704310a81e0b0a78d2c77579aa79e0d73bb9ef17c35ef97",
+    "construction.py": "46afa17ee964e939194db41d4daede885158eb824af295f3711e7c8d28215cf2",
+    "contracts.py": "83bba6e1bb7b96cff7c01198a4d1814c4462b98b84596a30d9ddabcf89e59557",
+    "foundation.py": "95ff4a23d7c83076e232bf531addf5ff3c479c145b3c4440acb6ad5867e5959b",
+    "fulfillment.py": "50bb0b353ec60ed8989ba643ced18563ce4e2dc342488520f2baf627d4ea01bb",
+    "io.py": "7ce09d98c8e419db648b21c0d590dbb23b0d418fcc18484fa40ca384a7d9af28",
+    "layer_blocks.py": "8a6cc08b81f67af63bc1673f64ea3c347e0b21c615a5de717f6a294993561177",
+    "models.py": "f3bd37fd423ea9b47ed472581950e5c4064a8c41360a61f4e949b3b3189a8d0a",
+    "packing.py": "59f79bd32800fe05acbb323d88bc8edb8694dcb596890d84a6321f1090a2b23e",
+    "planner.py": "595850d27472631dd4fef71522a7d194f016d45d575d306b7cc4b83fec04df75",
+    "planning_windows.py": "cda2e93ac741931be70bc0165e84d8b978d87df0171d7c6a0c0e060defc7a99e",
+    "platform_completion.py": "14fb1e66f448dce73ef6ab098c25ad4a6acf925e2b1e23af58e176752fb74b42",
+    "quality.py": "1c11775612c1570fba63d135cce02fbfd5b6b027509e76adf425411c108b66a7",
+    "repacking.py": "b8100521b77301c5bdab4ae3b5dad37707d056952b400ddf66719732d14da573",
+    "residual_space.py": "edf57c30a0b98b066d31b5234a786d5bb618426b1fca9eaa9cf4d8cbdcb811cc",
+    "runtime_identity.py": "6e748ebcf7e3deb40a6e661bceed66b86c862a5a7d695cc5375a7694457f7f26",
+    "service.py": "d58e7f39d05ebdf1b2cc45c9fa7b55f7dcfdd3595f67847507e1cec57086c70f",
+    "structural.py": "d4e74f10c83183fd5fd21c4facfc946c2561261e70cef53fb79c66f947acf825",
+    "structure_refinement.py": "ae038ba0257b6e319c7e170b28cf52bb40c898c324f89c6afa65c94ccee07b2e",
+    "__init__.py": "232df23b695151b9e37c25bbdb060403c25b9264ca942ad2ba99be4f67031480"
+  },
+  "source_configs_sha256": {
+    "algorithm/service_config.json": "4274bbca84b557a24701761cd38490ea2a61dc0c403638bf5e29131226a12277",
+    "test_data/integration/service_config.json": "e2becfcae32eef456f346668b1d9f958b20e61b7b7b23b0890bb46d6646e4397",
+    "viewer/ui_settings.json": "f44b1d457e8f8998f5a212eb568dfdfeaef353e10bbdc85341e73305b2308c55"
+  },
+  "accepted_evidence_sha256": {
+    "qualification_manifest.json": "345f35bbe2a20f28d468b3c334f1aee1bcd1cb81ac9492385f42b499ff7f18ed",
+    "qualification_status.json": "6baab7f036cfe9805a1daf1209a63a422fecb79c4ca7afdc7ed1c80069009b78",
+    "release_approval.json": "fc480af9ee446d0fb5446e8e3c2b78b9a05bddefebf0217b10d19887153cf13f"
+  },
+  "ignored_private_audit": "runtime/extraction",
+  "no_original_git_history_copied": true
+}

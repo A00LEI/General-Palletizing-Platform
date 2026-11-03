@@ -1,0 +1,50 @@
+{
+  "version": "quality-contract-v1.2",
+  "calibration_revision": "Before formal current A/B: historical centred-upper and mixed-layer regressions jointly require a 25mm neutral CLASS, not an arbitrarily precise pre-support offset. Continuous offset remains a late preference; no thin-slice veto or support threshold change. Earlier draft contracts are development evidence, not released profiles.",
+  "date": "2026-10-20",
+  "height_resolution_mm": 1.0,
+  "elevated_column_min_boxes": 2,
+  "max_unbraced_height_to_short_side": 1.0,
+  "upper_volume_offset_neutral_mm": 25.0,
+  "upper_structure_class": "0 inside the 25mm radial neutral zone, 1 outside; continuous offset cannot beat support within the same class",
+  "support_ranking_resolution": 1e-05,
+  "commit_requires_physical_merit": "Stable geometry signatures choose among equal candidates, but cannot alone justify committing a move. Ranking precision does not change hard support validation.",
+  "floor_scope": "Elevated aligned multi-box columns only; not a dynamics or comprehensive stability model. Ground-only/single-box orders are not rejected for lacking neighbours.",
+  "calibration": {
+    "normal14": "acceptable",
+    "strict36": "acceptable",
+    "field150": "acceptable_for_floor_calibration",
+    "normal100": "acceptable_for_floor_calibration",
+    "field78": "hard_legal_but_needs_quality_improvement; no forbidden column",
+    "field79": "original pallet2 elevated two-box isolated cap ratio 1.08475 rejected; known 905mm repair admitted"
+  },
+  "priority": [
+    "structure_floor",
+    "pallet_count",
+    "sum_height_1mm",
+    "max_height_1mm",
+    "closed_void",
+    "cap_exposure",
+    "negative_side_contact",
+    "upper_volume_offset_outside_25mm",
+    "negative_direct_support",
+    "negative_chain_support",
+    "centering",
+    "stable_geometry"
+  ],
+  "hard_rules": [
+    "identity_multiplicity",
+    "bounds_height",
+    "gap_collision",
+    "configured_support",
+    "global_sku_continuity",
+    "strict_top_ge_max_bottom_v2_when_enabled",
+    "squeeze_direction",
+    "continuous_box_tool_sweep"
+  ],
+  "performance": {
+    "median_case_runtime_ratio_max": 1.05,
+    "individual_over_5_percent_requires_review": true,
+    "default_search_budget_unchanged": true
+  }
+}

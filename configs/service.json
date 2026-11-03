@@ -1,0 +1,9 @@
+{
+  "host": "127.0.0.1",
+  "port": 19000,
+  "state_directory": "../runtime/service",
+  "output_directory": "../runtime/results",
+  "material_master_path": null,
+  "max_workers": 1,
+  "default_plan": {}
+}

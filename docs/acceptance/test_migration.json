@@ -1,0 +1,25 @@
+{
+  "excluded_project_modules": [
+    "test_e2e_v3.py",
+    "test_viewer_host_binding.py",
+    "test_project_layout.py",
+    "test_shortcuts.py",
+    "test_pyinstaller_runtime.py",
+    "test_service_startup_identity.py",
+    "test_algorithm_hotfix.py",
+    "test_foundation_update.py"
+  ],
+  "removed_project_tests": [
+    "test_algorithm_service_v3.py::test_reset_order_history_makes_completed_excel_pending_again",
+    "test_variable_gripper.py::test_viewer_mode_save_restore_and_old_service_rejection",
+    "test_viewer_gripper_baseline.py::test_follow_host_uses_result_reference_and_keeps_draft_parameters",
+    "test_viewer_gripper_baseline.py::test_geometry_and_safety_display_remain_identical_to_the_previous_renderer",
+    "test_viewer_gripper_baseline.py::test_standard_ui_preserves_legacy_request_metadata_without_device_options",
+    "test_viewer_inspection.py::test_viewer_sku_host_follow_does_not_jump_or_publish_future_boxes",
+    "test_viewer_keyboard_navigation.py::test_default_launch_does_not_follow_host",
+    "test_viewer_keyboard_navigation.py::test_host_status_path_does_not_enable_follow_on_start",
+    "test_viewer_qt.py::test_viewer_follows_host_station_result_and_confirmed_progress",
+    "test_viewer_service_startup.py::test_ready_gate_follow_host_completion_and_disconnect"
+  ],
+  "replacement": "tests/test_generic_platform.py and tests/test_generic_workflow.py"
+}

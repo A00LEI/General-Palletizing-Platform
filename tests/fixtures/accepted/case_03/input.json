@@ -1,0 +1,76 @@
+{
+  "pallet": {
+    "length": 1300,
+    "width": 1100,
+    "max_height": 1500,
+    "unit": "mm"
+  },
+  "cartons": [
+    {
+      "order_id": "O001",
+      "length": 600,
+      "width": 220,
+      "height": 120,
+      "quantity": 6
+    },
+    {
+      "order_id": "O002",
+      "length": 350,
+      "width": 290,
+      "height": 160,
+      "quantity": 3
+    },
+    {
+      "order_id": "O003",
+      "length": 540,
+      "width": 200,
+      "height": 300,
+      "quantity": 8
+    },
+    {
+      "order_id": "O004",
+      "length": 220,
+      "width": 160,
+      "height": 140,
+      "quantity": 5
+    },
+    {
+      "order_id": "O005",
+      "length": 340,
+      "width": 470,
+      "height": 310,
+      "quantity": 2
+    },
+    {
+      "order_id": "O006",
+      "length": 550,
+      "width": 270,
+      "height": 340,
+      "quantity": 12
+    }
+  ],
+  "gripper": {
+    "length": 300,
+    "width": 200,
+    "horizontal_clearance": 10,
+    "suction_cup_extension": 50,
+    "model_height": 60
+  },
+  "settings": {
+    "beam_width": 12,
+    "worker_count": 4,
+    "full_layer_coverage_threshold": 0.9,
+    "transition_height_factor": 1.2,
+    "transition_horizontal_factor": 0.8,
+    "vertical_approach_clearance": 30,
+    "squeeze_risk_clearance": 30,
+    "compaction_mode": "adaptive",
+    "search_strategy": "hybrid",
+    "support_ratio": 0.9,
+    "box_gap": 10,
+    "collect_diagnostics": false,
+    "time_limit_seconds": null,
+    "max_search_nodes": null,
+    "strict_construction_height": true
+  }
+}

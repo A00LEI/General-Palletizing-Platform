@@ -1,0 +1,68 @@
+{
+  "version": "strategy-corpus-v1",
+  "date": "2026-10-20",
+  "source_sha256": {
+    "__init__.py": "232df23b695151b9e37c25bbdb060403c25b9264ca942ad2ba99be4f67031480",
+    "analysis.py": "5d2db38685e7cd29244cac9f6b5c9f10a6db322f524370e6fc0905cd55e70321",
+    "approach.py": "7ffa1a326a398f7f9925bb38adf4e630b59777820414262b270123f83bd9812c",
+    "batch_refill.py": "b6743142f061a428c8ddc644b5691e07b99d9ee1afbd4503b8364c7347f500cb",
+    "client.py": "ee5b70cf9d93a715f704310a81e0b0a78d2c77579aa79e0d73bb9ef17c35ef97",
+    "construction.py": "46afa17ee964e939194db41d4daede885158eb824af295f3711e7c8d28215cf2",
+    "contracts.py": "01c8d9866862b823163286fe273671dcd66193a2b77b8c30b3ef1e474faaed47",
+    "foundation.py": "95ff4a23d7c83076e232bf531addf5ff3c479c145b3c4440acb6ad5867e5959b",
+    "fulfillment.py": "50bb0b353ec60ed8989ba643ced18563ce4e2dc342488520f2baf627d4ea01bb",
+    "io.py": "7ce09d98c8e419db648b21c0d590dbb23b0d418fcc18484fa40ca384a7d9af28",
+    "layer_blocks.py": "dda0c8a8c3b9f8b4fc7eb8e1e863a4a07936183949cac601aba90ddad9a7a5e0",
+    "models.py": "6a87b1cad5b83860b51f09b63dce6acd3d39338dbb2b60cb02a67cdf2c01e193",
+    "packing.py": "45a2f407020ba79cb9f4be62d7e0d3d6b3dc3f201ea2a2c7ad7cbdc1f499c1c1",
+    "planner.py": "453f9c68d447d37364467256f5fed7ff3e8e2c68818f3771d5f2e89b96656813",
+    "planning_windows.py": "802d8d2b798daea33eb4747eab95ecbbd0edd00d532b85eefd589d34b868c80b",
+    "repacking.py": "ff7a039435e99f60bccc48d009d1038ac2dab03eb2913216f02021722f5152d9",
+    "residual_space.py": "0c190d54725fbe5acfef180c952bcf3120a22dfaa4a7255cc7843f382b2438fc",
+    "runtime_identity.py": "fce083d14260c0dd6d0a58d9507bc39a49fab1e931e9405ba7f8336642ec9a57",
+    "service.py": "af93c1d30e966f9724fdca266def8a4c4ff09427aa22f9e4fc26ae5be1f1de30",
+    "structural.py": "bb201014f2121afc753a9200ac5b561955746734710abaa76e12c19fae275a49",
+    "structure_refinement.py": "730bad9f2f05d4443c42368a281e573326e1289061cee83e2276613aaf8a119a"
+  },
+  "cases": {
+    "field78": {
+      "source": "test_data/results/pallet_result_10201127.json",
+      "sha256": "872ae909849fce44bbcec8c7b896dff46883ddfb7a5c969c7b331e8970394ed0",
+      "source_sha256": "3c9122d95c3b6b46ff20d9fae6b7d5a226f076a11cf4b503df45ef1701628ab2"
+    },
+    "field79": {
+      "source": "test_data/reports/height_windows_20261020/inputs/field79.json",
+      "sha256": "a8cef353d918e816ddb01a9be144a400fcc578aaf798a0ae71853814a5556c91",
+      "source_sha256": "d4ad38a2982283a0cfecfdabaa27b2cfb6c6374e1d08d5b5ae7b0340369b30f9"
+    },
+    "strict36": {
+      "source": "test_data/reports/height_windows_20261020/inputs/strict36.json",
+      "sha256": "c7b54c1dc72d82e32da6774265ba054e6453e6f6c6f08aa8710e50bde98278f3",
+      "source_sha256": "acdb7241f11c2e7d2c89bd5a6ec37b877ee3266cf477385ad23da92ae9a57081"
+    },
+    "normal14": {
+      "source": "test_data/reports/height_windows_20261020/inputs/normal14.json",
+      "sha256": "9d3e220d90990fb57743878607aaabcb55b37103966f3de47cef4e71fa7c43a0",
+      "source_sha256": "4e7121ed876d1be860d4824c682393721b0ec7c28dd674a0bd6124ad3ee2c75d"
+    },
+    "field150": {
+      "source": "test_data/reports/height_windows_20261020/inputs/field150.json",
+      "sha256": "c89b9e3d68cd8738f54603cfcb6ae43084d57eaca6c5523e5da6cca86a866efe",
+      "source_sha256": "11e975905172aca6643299308026d2721d2c47f06c4757cb07c7d1f44ae401be"
+    },
+    "normal100": {
+      "source": "test_data/reports/height_windows_20261020/inputs/normal100.json",
+      "sha256": "16caab6d1647316e67414960dc181cc61215c7b4aee63a5f88dc4c7cacb9836f",
+      "source_sha256": "25d6e04eb5b9556ac82ed1e02dc89706c07238a70ac66918c0e4ad409c1bef81"
+    }
+  },
+  "performance": {
+    "repeats": 3,
+    "workers": 4,
+    "time_limit_seconds": null,
+    "max_search_nodes": null,
+    "median_case_ratio_limit": 1.05,
+    "individual_exception_requires_review": true
+  },
+  "historical_missing": "packing_result*.json: not restored; do not count optional skips as quality passes"
+}

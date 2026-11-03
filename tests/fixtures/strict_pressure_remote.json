@@ -1,0 +1,337 @@
+{
+  "schema_version": "1.0",
+  "coordinate_system": {
+    "origin": "托盘左前上表面",
+    "axes": {
+      "x": "沿托盘长度",
+      "y": "沿托盘宽度",
+      "z": "竖直向上"
+    },
+    "unit": "mm",
+    "execution_pose": {
+      "fields": [
+        "transition_pose",
+        "placement_pose"
+      ],
+      "order": [
+        "x",
+        "y",
+        "z",
+        "Rx",
+        "Ry",
+        "Rz"
+      ],
+      "position": "纸箱上表面中心点",
+      "angles": "度",
+      "euler_type": "XYZ内旋"
+    }
+  },
+  "pallet": {
+    "length": 1600,
+    "width": 800,
+    "max_height": 1500,
+    "unit": "mm"
+  },
+  "orders": [
+    {
+      "order_id": "LOCAL",
+      "length": 200,
+      "width": 200,
+      "height": 600,
+      "quantity": 1
+    },
+    {
+      "order_id": "REMOTE",
+      "length": 200,
+      "width": 200,
+      "height": 1400,
+      "quantity": 1
+    },
+    {
+      "order_id": "TARGET",
+      "length": 200,
+      "width": 200,
+      "height": 100,
+      "quantity": 1
+    }
+  ],
+  "settings": {
+    "support_ratio_threshold": 0.9,
+    "beam_width": 12,
+    "box_gap": 0,
+    "placement_mode": "order_contiguous",
+    "gripper": {
+      "length": 100,
+      "width": 100,
+      "horizontal_clearance": 0,
+      "suction_cup_extension": 20,
+      "model_height": 20
+    },
+    "worker_count": 1,
+    "allowed_rotations_z_deg": [
+      0,
+      90
+    ],
+    "full_layer_coverage_threshold": 0.9,
+    "transition_height_factor": 1.2,
+    "transition_horizontal_factor": 0.8,
+    "vertical_approach_clearance": 30,
+    "squeeze_risk_clearance": 30,
+    "time_limit_seconds": null,
+    "max_search_nodes": null,
+    "compaction_mode": "adaptive",
+    "search_strategy": "hybrid",
+    "strict_construction_height": true
+  },
+  "termination": {
+    "reason": "completed",
+    "budget_limited": false,
+    "search_nodes": 0,
+    "runtime_seconds": 0.0
+  },
+  "sku_layer_analysis": [],
+  "fulfillment": null,
+  "metrics": {
+    "pallet_count": 1,
+    "box_count": 3,
+    "overall_space_utilization": 0.04375,
+    "runtime_seconds": 0.0
+  },
+  "diagnostics": null,
+  "delivery_batches": [
+    {
+      "order_id": "LOCAL",
+      "quantity": 1
+    },
+    {
+      "order_id": "REMOTE",
+      "quantity": 1
+    },
+    {
+      "order_id": "TARGET",
+      "quantity": 1
+    }
+  ],
+  "pallets": [
+    {
+      "pallet_id": 1,
+      "used_height": 1400,
+      "box_count": 3,
+      "fixed_space_utilization": 0.04375,
+      "occupied_height_utilization": 0.046875,
+      "volume_center_xy": [
+        962.857143,
+        200
+      ],
+      "horizontal_volume_balance": 0.539853,
+      "average_support_ratio": 1.0,
+      "average_load_path_support_ratio": 1.0,
+      "average_interlock_score": 0.0,
+      "maximum_backfill_depth": 0,
+      "maximum_robot_access_risk": 6.0,
+      "average_robot_access_risk": 2.0,
+      "delivery_batches": [
+        {
+          "order_id": "LOCAL",
+          "quantity": 1
+        },
+        {
+          "order_id": "REMOTE",
+          "quantity": 1
+        },
+        {
+          "order_id": "TARGET",
+          "quantity": 1
+        }
+      ],
+      "placements": [
+        {
+          "sequence": 1,
+          "order_id": "LOCAL",
+          "box_index": 1,
+          "origin": [
+            220,
+            100,
+            0
+          ],
+          "center": [
+            320,
+            200,
+            300
+          ],
+          "top_center": [
+            320,
+            200,
+            600
+          ],
+          "bottom_center": [
+            320,
+            200,
+            0
+          ],
+          "placement_pose": [
+            320,
+            200,
+            600,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            320,
+            200,
+            1320,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            200,
+            200,
+            600
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              220,
+              100
+            ],
+            "size_xy": [
+              200,
+              200
+            ],
+            "minimum_tool_bottom_z": 620
+          }
+        },
+        {
+          "sequence": 2,
+          "order_id": "REMOTE",
+          "box_index": 1,
+          "origin": [
+            1200,
+            100,
+            0
+          ],
+          "center": [
+            1300,
+            200,
+            700
+          ],
+          "top_center": [
+            1300,
+            200,
+            1400
+          ],
+          "bottom_center": [
+            1300,
+            200,
+            0
+          ],
+          "placement_pose": [
+            1300,
+            200,
+            1400,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            1300,
+            200,
+            3080,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            200,
+            200,
+            1400
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              1200,
+              100
+            ],
+            "size_xy": [
+              200,
+              200
+            ],
+            "minimum_tool_bottom_z": 1420
+          }
+        },
+        {
+          "sequence": 3,
+          "order_id": "TARGET",
+          "box_index": 1,
+          "origin": [
+            0,
+            100,
+            0
+          ],
+          "center": [
+            100,
+            200,
+            50
+          ],
+          "top_center": [
+            100,
+            200,
+            100
+          ],
+          "bottom_center": [
+            100,
+            200,
+            0
+          ],
+          "placement_pose": [
+            100,
+            200,
+            100,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            -60,
+            200,
+            220,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            200,
+            200,
+            100
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.0,
+          "robot_access_risk": 6.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              0,
+              100
+            ],
+            "size_xy": [
+              200,
+              200
+            ],
+            "minimum_tool_bottom_z": 120
+          }
+        }
+      ]
+    }
+  ]
+}

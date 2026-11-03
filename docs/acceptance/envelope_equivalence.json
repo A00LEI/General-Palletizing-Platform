@@ -1,0 +1,8 @@
+{
+  "envelope_cases": 48,
+  "geometry_identical": true,
+  "corner_collision_preserved": {
+    "fixed": true,
+    "carton_cover": false
+  }
+}

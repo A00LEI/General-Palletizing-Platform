@@ -1,0 +1,5861 @@
+{
+  "schema_version": "1.0",
+  "coordinate_system": {
+    "origin": "托盘左前上表面",
+    "axes": {
+      "x": "沿托盘长度",
+      "y": "沿托盘宽度",
+      "z": "竖直向上"
+    },
+    "unit": "mm",
+    "execution_pose": {
+      "fields": [
+        "transition_pose",
+        "placement_pose"
+      ],
+      "order": [
+        "x",
+        "y",
+        "z",
+        "Rx",
+        "Ry",
+        "Rz"
+      ],
+      "position": "纸箱上表面中心点",
+      "angles": "度",
+      "euler_type": "XYZ内旋"
+    }
+  },
+  "pallet": {
+    "length": 1300,
+    "width": 1100,
+    "max_height": 1500,
+    "unit": "mm"
+  },
+  "orders": [
+    {
+      "order_id": "SKU-0004",
+      "length": 540,
+      "width": 475,
+      "height": 275,
+      "quantity": 7
+    },
+    {
+      "order_id": "SKU-0005",
+      "length": 470,
+      "width": 315,
+      "height": 295,
+      "quantity": 9
+    },
+    {
+      "order_id": "SKU-0006",
+      "length": 500,
+      "width": 295,
+      "height": 250,
+      "quantity": 7
+    },
+    {
+      "order_id": "SKU-0009",
+      "length": 430,
+      "width": 280,
+      "height": 385,
+      "quantity": 6
+    },
+    {
+      "order_id": "SKU-0011",
+      "length": 450,
+      "width": 380,
+      "height": 255,
+      "quantity": 6
+    },
+    {
+      "order_id": "SKU-0012",
+      "length": 450,
+      "width": 380,
+      "height": 255,
+      "quantity": 2
+    },
+    {
+      "order_id": "SKU-0020",
+      "length": 500,
+      "width": 330,
+      "height": 225,
+      "quantity": 5
+    },
+    {
+      "order_id": "SKU-0021",
+      "length": 500,
+      "width": 330,
+      "height": 225,
+      "quantity": 7
+    },
+    {
+      "order_id": "SKU-0022",
+      "length": 395,
+      "width": 290,
+      "height": 220,
+      "quantity": 12
+    },
+    {
+      "order_id": "SKU-0023",
+      "length": 320,
+      "width": 230,
+      "height": 170,
+      "quantity": 3
+    },
+    {
+      "order_id": "SKU-0024",
+      "length": 500,
+      "width": 330,
+      "height": 225,
+      "quantity": 5
+    },
+    {
+      "order_id": "SKU-0026",
+      "length": 500,
+      "width": 330,
+      "height": 225,
+      "quantity": 2
+    },
+    {
+      "order_id": "SKU-0028",
+      "length": 500,
+      "width": 330,
+      "height": 225,
+      "quantity": 4
+    },
+    {
+      "order_id": "SKU-0029",
+      "length": 320,
+      "width": 230,
+      "height": 170,
+      "quantity": 2
+    },
+    {
+      "order_id": "SKU-0030",
+      "length": 500,
+      "width": 330,
+      "height": 225,
+      "quantity": 1
+    }
+  ],
+  "settings": {
+    "support_ratio_threshold": 0.9,
+    "beam_width": 12,
+    "box_gap": 0,
+    "placement_mode": "order_contiguous",
+    "gripper": {
+      "length": 300,
+      "width": 200,
+      "horizontal_clearance": 0,
+      "suction_cup_extension": 20,
+      "model_height": 20
+    },
+    "worker_count": 4,
+    "allowed_rotations_z_deg": [
+      0,
+      90
+    ],
+    "full_layer_coverage_threshold": 0.8,
+    "transition_height_factor": 0.6,
+    "transition_horizontal_factor": 0.4,
+    "vertical_approach_clearance": 30,
+    "squeeze_risk_clearance": 20,
+    "time_limit_seconds": null,
+    "max_search_nodes": null,
+    "compaction_mode": "adaptive",
+    "search_strategy": "hybrid",
+    "strict_construction_height": true,
+    "construction_height_rule": "top_ge_max_bottom_v2"
+  },
+  "termination": {
+    "reason": "completed",
+    "budget_limited": false,
+    "search_nodes": 3134,
+    "runtime_seconds": 71.06078
+  },
+  "sku_layer_analysis": [
+    {
+      "order_id": "SKU-0004",
+      "quantity": 7,
+      "max_boxes_per_layer": 4,
+      "coverage_ratio": 0.717483,
+      "eligible_foundation": false,
+      "layout_kind": "block_0_2x2_n4",
+      "orientation_counts": {
+        "0": 4,
+        "90": 0
+      },
+      "group_members": [
+        "SKU-0004"
+      ],
+      "group_quantity": 7,
+      "full_layers": 1,
+      "remainder": 3,
+      "foundation_priority": "none",
+      "coverage_threshold": 0.8,
+      "foundation_reason": "coverage_below_threshold",
+      "realized_complete_layers": 1,
+      "realized_levels": [
+        {
+          "pallet_id": 1,
+          "z_mm": 0.0,
+          "complete_layers": 1
+        }
+      ]
+    },
+    {
+      "order_id": "SKU-0005",
+      "quantity": 9,
+      "max_boxes_per_layer": 8,
+      "coverage_ratio": 0.828252,
+      "eligible_foundation": true,
+      "layout_kind": "block_90_4x2_n8",
+      "orientation_counts": {
+        "0": 0,
+        "90": 8
+      },
+      "group_members": [
+        "SKU-0005"
+      ],
+      "group_quantity": 9,
+      "full_layers": 1,
+      "remainder": 1,
+      "foundation_priority": "with_remainder",
+      "coverage_threshold": 0.8,
+      "foundation_reason": "whole_layers_with_remainder",
+      "realized_complete_layers": 0,
+      "realized_levels": []
+    },
+    {
+      "order_id": "SKU-0006",
+      "quantity": 7,
+      "max_boxes_per_layer": 8,
+      "coverage_ratio": 0.825175,
+      "eligible_foundation": false,
+      "layout_kind": "block_90_4x2_n8",
+      "orientation_counts": {
+        "0": 0,
+        "90": 8
+      },
+      "group_members": [
+        "SKU-0006"
+      ],
+      "group_quantity": 7,
+      "full_layers": 0,
+      "remainder": 7,
+      "foundation_priority": "none",
+      "coverage_threshold": 0.8,
+      "foundation_reason": "quantity_below_one_layer",
+      "realized_complete_layers": 0,
+      "realized_levels": []
+    },
+    {
+      "order_id": "SKU-0009",
+      "quantity": 6,
+      "max_boxes_per_layer": 10,
+      "coverage_ratio": 0.841958,
+      "eligible_foundation": false,
+      "layout_kind": "mixed_rows_0_90_2_1_n10",
+      "orientation_counts": {
+        "0": 6,
+        "90": 4
+      },
+      "group_members": [
+        "SKU-0009"
+      ],
+      "group_quantity": 6,
+      "full_layers": 0,
+      "remainder": 6,
+      "foundation_priority": "none",
+      "coverage_threshold": 0.8,
+      "foundation_reason": "quantity_below_one_layer",
+      "realized_complete_layers": 0,
+      "realized_levels": []
+    },
+    {
+      "order_id": "SKU-0011",
+      "quantity": 6,
+      "max_boxes_per_layer": 6,
+      "coverage_ratio": 0.717483,
+      "eligible_foundation": false,
+      "layout_kind": "block_90_3x2_n6",
+      "orientation_counts": {
+        "0": 0,
+        "90": 6
+      },
+      "group_members": [
+        "SKU-0011",
+        "SKU-0012"
+      ],
+      "group_quantity": 8,
+      "full_layers": 1,
+      "remainder": 2,
+      "foundation_priority": "none",
+      "coverage_threshold": 0.8,
+      "foundation_reason": "coverage_below_threshold",
+      "realized_complete_layers": 0,
+      "realized_levels": []
+    },
+    {
+      "order_id": "SKU-0012",
+      "quantity": 2,
+      "max_boxes_per_layer": 6,
+      "coverage_ratio": 0.717483,
+      "eligible_foundation": false,
+      "layout_kind": "block_90_3x2_n6",
+      "orientation_counts": {
+        "0": 0,
+        "90": 6
+      },
+      "group_members": [
+        "SKU-0011",
+        "SKU-0012"
+      ],
+      "group_quantity": 8,
+      "full_layers": 1,
+      "remainder": 2,
+      "foundation_priority": "none",
+      "coverage_threshold": 0.8,
+      "foundation_reason": "coverage_below_threshold",
+      "realized_complete_layers": 0,
+      "realized_levels": []
+    },
+    {
+      "order_id": "SKU-0020",
+      "quantity": 5,
+      "max_boxes_per_layer": 7,
+      "coverage_ratio": 0.807692,
+      "eligible_foundation": true,
+      "layout_kind": "mixed_columns_0_90_1_2_n7",
+      "orientation_counts": {
+        "0": 3,
+        "90": 4
+      },
+      "group_members": [
+        "SKU-0020",
+        "SKU-0021",
+        "SKU-0024",
+        "SKU-0026",
+        "SKU-0028",
+        "SKU-0030"
+      ],
+      "group_quantity": 24,
+      "full_layers": 3,
+      "remainder": 3,
+      "foundation_priority": "with_remainder",
+      "coverage_threshold": 0.8,
+      "foundation_reason": "whole_layers_with_remainder",
+      "realized_complete_layers": 3,
+      "realized_levels": [
+        {
+          "pallet_id": 2,
+          "z_mm": 0.0,
+          "complete_layers": 1
+        },
+        {
+          "pallet_id": 2,
+          "z_mm": 225.0,
+          "complete_layers": 1
+        },
+        {
+          "pallet_id": 2,
+          "z_mm": 450.0,
+          "complete_layers": 1
+        }
+      ]
+    },
+    {
+      "order_id": "SKU-0021",
+      "quantity": 7,
+      "max_boxes_per_layer": 7,
+      "coverage_ratio": 0.807692,
+      "eligible_foundation": true,
+      "layout_kind": "mixed_columns_0_90_1_2_n7",
+      "orientation_counts": {
+        "0": 3,
+        "90": 4
+      },
+      "group_members": [
+        "SKU-0020",
+        "SKU-0021",
+        "SKU-0024",
+        "SKU-0026",
+        "SKU-0028",
+        "SKU-0030"
+      ],
+      "group_quantity": 24,
+      "full_layers": 3,
+      "remainder": 3,
+      "foundation_priority": "with_remainder",
+      "coverage_threshold": 0.8,
+      "foundation_reason": "whole_layers_with_remainder",
+      "realized_complete_layers": 3,
+      "realized_levels": [
+        {
+          "pallet_id": 2,
+          "z_mm": 0.0,
+          "complete_layers": 1
+        },
+        {
+          "pallet_id": 2,
+          "z_mm": 225.0,
+          "complete_layers": 1
+        },
+        {
+          "pallet_id": 2,
+          "z_mm": 450.0,
+          "complete_layers": 1
+        }
+      ]
+    },
+    {
+      "order_id": "SKU-0022",
+      "quantity": 12,
+      "max_boxes_per_layer": 11,
+      "coverage_ratio": 0.881154,
+      "eligible_foundation": true,
+      "layout_kind": "mixed_rows_0_90_1_2_n11",
+      "orientation_counts": {
+        "0": 3,
+        "90": 8
+      },
+      "group_members": [
+        "SKU-0022"
+      ],
+      "group_quantity": 12,
+      "full_layers": 1,
+      "remainder": 1,
+      "foundation_priority": "with_remainder",
+      "coverage_threshold": 0.8,
+      "foundation_reason": "whole_layers_with_remainder",
+      "realized_complete_layers": 0,
+      "realized_levels": []
+    },
+    {
+      "order_id": "SKU-0023",
+      "quantity": 3,
+      "max_boxes_per_layer": 18,
+      "coverage_ratio": 0.926434,
+      "eligible_foundation": false,
+      "layout_kind": "mixed_rows_0_90_2_2_n18",
+      "orientation_counts": {
+        "0": 8,
+        "90": 10
+      },
+      "group_members": [
+        "SKU-0023",
+        "SKU-0029"
+      ],
+      "group_quantity": 5,
+      "full_layers": 0,
+      "remainder": 5,
+      "foundation_priority": "none",
+      "coverage_threshold": 0.8,
+      "foundation_reason": "quantity_below_one_layer",
+      "realized_complete_layers": 0,
+      "realized_levels": []
+    },
+    {
+      "order_id": "SKU-0024",
+      "quantity": 5,
+      "max_boxes_per_layer": 7,
+      "coverage_ratio": 0.807692,
+      "eligible_foundation": true,
+      "layout_kind": "mixed_columns_0_90_1_2_n7",
+      "orientation_counts": {
+        "0": 3,
+        "90": 4
+      },
+      "group_members": [
+        "SKU-0020",
+        "SKU-0021",
+        "SKU-0024",
+        "SKU-0026",
+        "SKU-0028",
+        "SKU-0030"
+      ],
+      "group_quantity": 24,
+      "full_layers": 3,
+      "remainder": 3,
+      "foundation_priority": "with_remainder",
+      "coverage_threshold": 0.8,
+      "foundation_reason": "whole_layers_with_remainder",
+      "realized_complete_layers": 3,
+      "realized_levels": [
+        {
+          "pallet_id": 2,
+          "z_mm": 0.0,
+          "complete_layers": 1
+        },
+        {
+          "pallet_id": 2,
+          "z_mm": 225.0,
+          "complete_layers": 1
+        },
+        {
+          "pallet_id": 2,
+          "z_mm": 450.0,
+          "complete_layers": 1
+        }
+      ]
+    },
+    {
+      "order_id": "SKU-0026",
+      "quantity": 2,
+      "max_boxes_per_layer": 7,
+      "coverage_ratio": 0.807692,
+      "eligible_foundation": true,
+      "layout_kind": "mixed_columns_0_90_1_2_n7",
+      "orientation_counts": {
+        "0": 3,
+        "90": 4
+      },
+      "group_members": [
+        "SKU-0020",
+        "SKU-0021",
+        "SKU-0024",
+        "SKU-0026",
+        "SKU-0028",
+        "SKU-0030"
+      ],
+      "group_quantity": 24,
+      "full_layers": 3,
+      "remainder": 3,
+      "foundation_priority": "with_remainder",
+      "coverage_threshold": 0.8,
+      "foundation_reason": "whole_layers_with_remainder",
+      "realized_complete_layers": 3,
+      "realized_levels": [
+        {
+          "pallet_id": 2,
+          "z_mm": 0.0,
+          "complete_layers": 1
+        },
+        {
+          "pallet_id": 2,
+          "z_mm": 225.0,
+          "complete_layers": 1
+        },
+        {
+          "pallet_id": 2,
+          "z_mm": 450.0,
+          "complete_layers": 1
+        }
+      ]
+    },
+    {
+      "order_id": "SKU-0028",
+      "quantity": 4,
+      "max_boxes_per_layer": 7,
+      "coverage_ratio": 0.807692,
+      "eligible_foundation": true,
+      "layout_kind": "mixed_columns_0_90_1_2_n7",
+      "orientation_counts": {
+        "0": 3,
+        "90": 4
+      },
+      "group_members": [
+        "SKU-0020",
+        "SKU-0021",
+        "SKU-0024",
+        "SKU-0026",
+        "SKU-0028",
+        "SKU-0030"
+      ],
+      "group_quantity": 24,
+      "full_layers": 3,
+      "remainder": 3,
+      "foundation_priority": "with_remainder",
+      "coverage_threshold": 0.8,
+      "foundation_reason": "whole_layers_with_remainder",
+      "realized_complete_layers": 3,
+      "realized_levels": [
+        {
+          "pallet_id": 2,
+          "z_mm": 0.0,
+          "complete_layers": 1
+        },
+        {
+          "pallet_id": 2,
+          "z_mm": 225.0,
+          "complete_layers": 1
+        },
+        {
+          "pallet_id": 2,
+          "z_mm": 450.0,
+          "complete_layers": 1
+        }
+      ]
+    },
+    {
+      "order_id": "SKU-0029",
+      "quantity": 2,
+      "max_boxes_per_layer": 18,
+      "coverage_ratio": 0.926434,
+      "eligible_foundation": false,
+      "layout_kind": "mixed_rows_0_90_2_2_n18",
+      "orientation_counts": {
+        "0": 8,
+        "90": 10
+      },
+      "group_members": [
+        "SKU-0023",
+        "SKU-0029"
+      ],
+      "group_quantity": 5,
+      "full_layers": 0,
+      "remainder": 5,
+      "foundation_priority": "none",
+      "coverage_threshold": 0.8,
+      "foundation_reason": "quantity_below_one_layer",
+      "realized_complete_layers": 0,
+      "realized_levels": []
+    },
+    {
+      "order_id": "SKU-0030",
+      "quantity": 1,
+      "max_boxes_per_layer": 7,
+      "coverage_ratio": 0.807692,
+      "eligible_foundation": true,
+      "layout_kind": "mixed_columns_0_90_1_2_n7",
+      "orientation_counts": {
+        "0": 3,
+        "90": 4
+      },
+      "group_members": [
+        "SKU-0020",
+        "SKU-0021",
+        "SKU-0024",
+        "SKU-0026",
+        "SKU-0028",
+        "SKU-0030"
+      ],
+      "group_quantity": 24,
+      "full_layers": 3,
+      "remainder": 3,
+      "foundation_priority": "with_remainder",
+      "coverage_threshold": 0.8,
+      "foundation_reason": "whole_layers_with_remainder",
+      "realized_complete_layers": 3,
+      "realized_levels": [
+        {
+          "pallet_id": 2,
+          "z_mm": 0.0,
+          "complete_layers": 1
+        },
+        {
+          "pallet_id": 2,
+          "z_mm": 225.0,
+          "complete_layers": 1
+        },
+        {
+          "pallet_id": 2,
+          "z_mm": 450.0,
+          "complete_layers": 1
+        }
+      ]
+    }
+  ],
+  "fulfillment": null,
+  "metrics": {
+    "pallet_count": 3,
+    "box_count": 78,
+    "overall_space_utilization": 0.470536,
+    "runtime_seconds": 71.06078
+  },
+  "diagnostics": null,
+  "quality": {
+    "policy_version": "complete-quality-v1.2",
+    "admitted": true,
+    "decision_summary": {
+      "counts": {
+        "proposed_dimension_group": 1,
+        "provisional_floor_repair_attempts": 1,
+        "proposed_support_reseat": 4,
+        "committed_support_reseat": 1,
+        "proposed_platform_window": 3,
+        "committed_platform_window": 3,
+        "proposed_pallet_boundary": 1,
+        "committed_pallet_boundary": 1,
+        "proposed_conditional_assembly": 5,
+        "committed_conditional_assembly": 5,
+        "provisional_floor_repair_admitted": 1,
+        "committed_dimension_group": 1,
+        "proposed_compaction": 6,
+        "committed_compaction": 6,
+        "proposed_foundation_centering": 1,
+        "merit_rejected": 1,
+        "certification_or_replayed_merit_rejected": 6,
+        "proposed_construction_archive": 3
+      },
+      "commits": [
+        {
+          "source": "support_reseat",
+          "winning_tier": 0,
+          "before": 2,
+          "after": 1
+        },
+        {
+          "source": "platform_window",
+          "winning_tier": 2,
+          "before": 4200,
+          "after": 3965
+        },
+        {
+          "source": "platform_window",
+          "winning_tier": 2,
+          "before": 3965,
+          "after": 3740
+        },
+        {
+          "source": "pallet_boundary",
+          "winning_tier": 1,
+          "before": 4,
+          "after": 3
+        },
+        {
+          "source": "conditional_assembly",
+          "winning_tier": 0,
+          "before": 1,
+          "after": 0
+        },
+        {
+          "source": "conditional_assembly",
+          "winning_tier": 4,
+          "before": 0.00403846,
+          "after": 0.00376923
+        },
+        {
+          "source": "dimension_group",
+          "winning_tier": 0,
+          "before": 1,
+          "after": 0
+        },
+        {
+          "source": "compaction",
+          "winning_tier": 5,
+          "before": 0.151318169,
+          "after": 0.147731729
+        },
+        {
+          "source": "compaction",
+          "winning_tier": 5,
+          "before": 0.147731729,
+          "after": 0.1407861
+        },
+        {
+          "source": "compaction",
+          "winning_tier": 9,
+          "before": -0.98264,
+          "after": -0.98269
+        },
+        {
+          "source": "compaction",
+          "winning_tier": 9,
+          "before": -0.98269,
+          "after": -0.98291
+        },
+        {
+          "source": "compaction",
+          "winning_tier": 4,
+          "before": 0.00376923,
+          "after": 0.00336538
+        },
+        {
+          "source": "compaction",
+          "winning_tier": 5,
+          "before": 0.140661095,
+          "after": 0.139449596
+        },
+        {
+          "source": "platform_window",
+          "winning_tier": 2,
+          "before": 3625,
+          "after": 3570
+        },
+        {
+          "source": "conditional_assembly",
+          "winning_tier": 5,
+          "before": 0.134734153,
+          "after": 0.130965579
+        },
+        {
+          "source": "conditional_assembly",
+          "winning_tier": 5,
+          "before": 0.130965579,
+          "after": 0.130844886
+        }
+      ]
+    },
+    "execution_model": "fixed_pose_carton_tool_transition_v1",
+    "floor_model": "elevated_aligned_unbraced_column_v1",
+    "source_digest": "f76fd5ec07cb428772c91e3162eaf4ce6dbb19e581613798442025630b65af88",
+    "effective_settings_sha256": "56c73d7388cb06fd498ac0df967f8c837b9de3c07757bb6c82c648074d999c41",
+    "effective_input_sha256": "eec644a2aaac275a676427c494932b99db8cf4bbf2fb25b9734b36e874d48f55",
+    "complete_quality_key": [
+      0,
+      3,
+      3570,
+      1265,
+      0.00336538,
+      0.130724193,
+      -5.64087413,
+      1,
+      -0.98928,
+      -0.9833,
+      [
+        [
+          3.15222e-05,
+          6.30445e-05,
+          0.0010700742,
+          0.0
+        ],
+        [
+          0.0001747966,
+          0.0003495932,
+          0.0008125366,
+          0.0
+        ],
+        [
+          0.0032079877,
+          0.0041075011,
+          7.98328e-05,
+          0.077082
+        ]
+      ]
+    ],
+    "floor_errors": [],
+    "used_height_utilization": 0.5931120350237997
+  },
+  "delivery_batches": [
+    {
+      "order_id": "SKU-0004",
+      "quantity": 7
+    },
+    {
+      "order_id": "SKU-0011",
+      "quantity": 6
+    },
+    {
+      "order_id": "SKU-0012",
+      "quantity": 2
+    },
+    {
+      "order_id": "SKU-0020",
+      "quantity": 5
+    },
+    {
+      "order_id": "SKU-0021",
+      "quantity": 7
+    },
+    {
+      "order_id": "SKU-0024",
+      "quantity": 5
+    },
+    {
+      "order_id": "SKU-0026",
+      "quantity": 2
+    },
+    {
+      "order_id": "SKU-0028",
+      "quantity": 4
+    },
+    {
+      "order_id": "SKU-0030",
+      "quantity": 1
+    },
+    {
+      "order_id": "SKU-0005",
+      "quantity": 9
+    },
+    {
+      "order_id": "SKU-0006",
+      "quantity": 7
+    },
+    {
+      "order_id": "SKU-0009",
+      "quantity": 6
+    },
+    {
+      "order_id": "SKU-0022",
+      "quantity": 12
+    },
+    {
+      "order_id": "SKU-0023",
+      "quantity": 3
+    },
+    {
+      "order_id": "SKU-0029",
+      "quantity": 2
+    }
+  ],
+  "pallets": [
+    {
+      "pallet_id": 1,
+      "used_height": 1060,
+      "box_count": 16,
+      "fixed_space_utilization": 0.410129,
+      "occupied_height_utilization": 0.580372,
+      "volume_center_xy": [
+        654.523326,
+        554.846927
+      ],
+      "horizontal_volume_balance": 0.011229,
+      "average_support_ratio": 0.982639,
+      "average_load_path_support_ratio": 0.972022,
+      "average_interlock_score": 0.116667,
+      "maximum_backfill_depth": 255,
+      "maximum_robot_access_risk": 5.708333,
+      "average_robot_access_risk": 0.367188,
+      "delivery_batches": [
+        {
+          "order_id": "SKU-0004",
+          "quantity": 7
+        },
+        {
+          "order_id": "SKU-0011",
+          "quantity": 6
+        },
+        {
+          "order_id": "SKU-0012",
+          "quantity": 2
+        },
+        {
+          "order_id": "SKU-0020",
+          "quantity": 1
+        }
+      ],
+      "placements": [
+        {
+          "sequence": 1,
+          "order_id": "SKU-0004",
+          "box_index": 1,
+          "origin": [
+            170.476675,
+            5.153073,
+            0
+          ],
+          "center": [
+            407.976675,
+            275.153073,
+            137.5
+          ],
+          "top_center": [
+            407.976675,
+            275.153073,
+            275
+          ],
+          "bottom_center": [
+            407.976675,
+            275.153073,
+            0
+          ],
+          "placement_pose": [
+            407.976675,
+            275.153073,
+            275,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            407.976675,
+            275.153073,
+            440,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            475,
+            540,
+            275
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              170.476675,
+              5.153073
+            ],
+            "size_xy": [
+              475,
+              540
+            ],
+            "minimum_tool_bottom_z": 295
+          }
+        },
+        {
+          "sequence": 2,
+          "order_id": "SKU-0004",
+          "box_index": 3,
+          "origin": [
+            170.476675,
+            545.153073,
+            0
+          ],
+          "center": [
+            407.976675,
+            815.153073,
+            137.5
+          ],
+          "top_center": [
+            407.976675,
+            815.153073,
+            275
+          ],
+          "bottom_center": [
+            407.976675,
+            815.153073,
+            0
+          ],
+          "placement_pose": [
+            407.976675,
+            815.153073,
+            275,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            407.976675,
+            1031.153073,
+            440,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            475,
+            540,
+            275
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              170.476675,
+              545.153073
+            ],
+            "size_xy": [
+              475,
+              540
+            ],
+            "minimum_tool_bottom_z": 295
+          }
+        },
+        {
+          "sequence": 3,
+          "order_id": "SKU-0004",
+          "box_index": 2,
+          "origin": [
+            645.476675,
+            5.153073,
+            0
+          ],
+          "center": [
+            882.976675,
+            275.153073,
+            137.5
+          ],
+          "top_center": [
+            882.976675,
+            275.153073,
+            275
+          ],
+          "bottom_center": [
+            882.976675,
+            275.153073,
+            0
+          ],
+          "placement_pose": [
+            882.976675,
+            275.153073,
+            275,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            1072.976675,
+            275.153073,
+            440,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            475,
+            540,
+            275
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              645.476675,
+              5.153073
+            ],
+            "size_xy": [
+              475,
+              540
+            ],
+            "minimum_tool_bottom_z": 295
+          }
+        },
+        {
+          "sequence": 4,
+          "order_id": "SKU-0004",
+          "box_index": 4,
+          "origin": [
+            645.476675,
+            545.153073,
+            0
+          ],
+          "center": [
+            882.976675,
+            815.153073,
+            137.5
+          ],
+          "top_center": [
+            882.976675,
+            815.153073,
+            275
+          ],
+          "bottom_center": [
+            882.976675,
+            815.153073,
+            0
+          ],
+          "placement_pose": [
+            882.976675,
+            815.153073,
+            275,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            1072.976675,
+            1031.153073,
+            440,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            475,
+            540,
+            275
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              645.476675,
+              545.153073
+            ],
+            "size_xy": [
+              475,
+              540
+            ],
+            "minimum_tool_bottom_z": 295
+          }
+        },
+        {
+          "sequence": 5,
+          "order_id": "SKU-0004",
+          "box_index": 5,
+          "origin": [
+            170.476675,
+            37.653073,
+            275
+          ],
+          "center": [
+            407.976675,
+            307.653073,
+            412.5
+          ],
+          "top_center": [
+            407.976675,
+            307.653073,
+            550
+          ],
+          "bottom_center": [
+            407.976675,
+            307.653073,
+            275
+          ],
+          "placement_pose": [
+            407.976675,
+            307.653073,
+            550,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            407.976675,
+            307.653073,
+            715,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            475,
+            540,
+            275
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.2,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              170.476675,
+              37.653073
+            ],
+            "size_xy": [
+              475,
+              540
+            ],
+            "minimum_tool_bottom_z": 570
+          }
+        },
+        {
+          "sequence": 6,
+          "order_id": "SKU-0004",
+          "box_index": 7,
+          "origin": [
+            170.476675,
+            577.653073,
+            275
+          ],
+          "center": [
+            440.476675,
+            815.153073,
+            412.5
+          ],
+          "top_center": [
+            440.476675,
+            815.153073,
+            550
+          ],
+          "bottom_center": [
+            440.476675,
+            815.153073,
+            275
+          ],
+          "placement_pose": [
+            440.476675,
+            815.153073,
+            550,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            440.476675,
+            1005.153073,
+            715,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            540,
+            475,
+            275
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.8,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              170.476675,
+              577.653073
+            ],
+            "size_xy": [
+              540,
+              475
+            ],
+            "minimum_tool_bottom_z": 570
+          }
+        },
+        {
+          "sequence": 7,
+          "order_id": "SKU-0004",
+          "box_index": 6,
+          "origin": [
+            645.476675,
+            37.653073,
+            275
+          ],
+          "center": [
+            882.976675,
+            307.653073,
+            412.5
+          ],
+          "top_center": [
+            882.976675,
+            307.653073,
+            550
+          ],
+          "bottom_center": [
+            882.976675,
+            307.653073,
+            275
+          ],
+          "placement_pose": [
+            882.976675,
+            307.653073,
+            550,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            1072.976675,
+            91.653073,
+            715,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            475,
+            540,
+            275
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.2,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              645.476675,
+              37.653073
+            ],
+            "size_xy": [
+              475,
+              540
+            ],
+            "minimum_tool_bottom_z": 570
+          }
+        },
+        {
+          "sequence": 8,
+          "order_id": "SKU-0011",
+          "box_index": 1,
+          "origin": [
+            710.476675,
+            577.653073,
+            275
+          ],
+          "center": [
+            935.476675,
+            767.653073,
+            402.5
+          ],
+          "top_center": [
+            935.476675,
+            767.653073,
+            530
+          ],
+          "bottom_center": [
+            935.476675,
+            767.653073,
+            275
+          ],
+          "placement_pose": [
+            935.476675,
+            767.653073,
+            530,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            1115.476675,
+            919.653073,
+            683,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            450,
+            380,
+            255
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 0.911111,
+          "load_path_support_ratio": 0.911111,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              710.476675,
+              577.653073
+            ],
+            "size_xy": [
+              450,
+              380
+            ],
+            "minimum_tool_bottom_z": 550
+          }
+        },
+        {
+          "sequence": 9,
+          "order_id": "SKU-0011",
+          "box_index": 2,
+          "origin": [
+            710.476675,
+            577.653073,
+            530
+          ],
+          "center": [
+            935.476675,
+            767.653073,
+            657.5
+          ],
+          "top_center": [
+            935.476675,
+            767.653073,
+            785
+          ],
+          "bottom_center": [
+            935.476675,
+            767.653073,
+            530
+          ],
+          "placement_pose": [
+            935.476675,
+            767.653073,
+            785,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            1115.476675,
+            919.653073,
+            938,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            450,
+            380,
+            255
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 0.911111,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              710.476675,
+              577.653073
+            ],
+            "size_xy": [
+              450,
+              380
+            ],
+            "minimum_tool_bottom_z": 805
+          }
+        },
+        {
+          "sequence": 10,
+          "order_id": "SKU-0011",
+          "box_index": 3,
+          "origin": [
+            220.476675,
+            197.653073,
+            550
+          ],
+          "center": [
+            445.476675,
+            387.653073,
+            677.5
+          ],
+          "top_center": [
+            445.476675,
+            387.653073,
+            805
+          ],
+          "bottom_center": [
+            445.476675,
+            387.653073,
+            550
+          ],
+          "placement_pose": [
+            445.476675,
+            387.653073,
+            805,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            265.476675,
+            235.653073,
+            958,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            450,
+            380,
+            255
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.2,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              220.476675,
+              197.653073
+            ],
+            "size_xy": [
+              450,
+              380
+            ],
+            "minimum_tool_bottom_z": 825
+          }
+        },
+        {
+          "sequence": 11,
+          "order_id": "SKU-0011",
+          "box_index": 4,
+          "origin": [
+            670.476675,
+            197.653073,
+            550
+          ],
+          "center": [
+            895.476675,
+            387.653073,
+            677.5
+          ],
+          "top_center": [
+            895.476675,
+            387.653073,
+            805
+          ],
+          "bottom_center": [
+            895.476675,
+            387.653073,
+            550
+          ],
+          "placement_pose": [
+            895.476675,
+            387.653073,
+            805,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            1075.476675,
+            235.653073,
+            958,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            450,
+            380,
+            255
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              670.476675,
+              197.653073
+            ],
+            "size_xy": [
+              450,
+              380
+            ],
+            "minimum_tool_bottom_z": 825
+          }
+        },
+        {
+          "sequence": 12,
+          "order_id": "SKU-0011",
+          "box_index": 5,
+          "origin": [
+            670.476675,
+            577.653073,
+            785
+          ],
+          "center": [
+            895.476675,
+            767.653073,
+            912.5
+          ],
+          "top_center": [
+            895.476675,
+            767.653073,
+            1040
+          ],
+          "bottom_center": [
+            895.476675,
+            767.653073,
+            785
+          ],
+          "placement_pose": [
+            895.476675,
+            767.653073,
+            1040,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            895.476675,
+            919.653073,
+            1193,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            450,
+            380,
+            255
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 0.911111,
+          "load_path_support_ratio": 0.830123,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              670.476675,
+              577.653073
+            ],
+            "size_xy": [
+              450,
+              380
+            ],
+            "minimum_tool_bottom_z": 1060
+          }
+        },
+        {
+          "sequence": 13,
+          "order_id": "SKU-0011",
+          "box_index": 6,
+          "origin": [
+            220.476675,
+            197.653073,
+            805
+          ],
+          "center": [
+            445.476675,
+            387.653073,
+            932.5
+          ],
+          "top_center": [
+            445.476675,
+            387.653073,
+            1060
+          ],
+          "bottom_center": [
+            445.476675,
+            387.653073,
+            805
+          ],
+          "placement_pose": [
+            445.476675,
+            387.653073,
+            1060,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            265.476675,
+            235.653073,
+            1213,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            450,
+            380,
+            255
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              220.476675,
+              197.653073
+            ],
+            "size_xy": [
+              450,
+              380
+            ],
+            "minimum_tool_bottom_z": 1080
+          }
+        },
+        {
+          "sequence": 14,
+          "order_id": "SKU-0012",
+          "box_index": 1,
+          "origin": [
+            220.476675,
+            577.653073,
+            550
+          ],
+          "center": [
+            445.476675,
+            767.653073,
+            677.5
+          ],
+          "top_center": [
+            445.476675,
+            767.653073,
+            805
+          ],
+          "bottom_center": [
+            445.476675,
+            767.653073,
+            550
+          ],
+          "placement_pose": [
+            445.476675,
+            767.653073,
+            805,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            265.476675,
+            919.653073,
+            958,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            450,
+            380,
+            255
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.0,
+          "robot_access_risk": 5.708333,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              220.476675,
+              577.653073
+            ],
+            "size_xy": [
+              450,
+              380
+            ],
+            "minimum_tool_bottom_z": 825
+          }
+        },
+        {
+          "sequence": 15,
+          "order_id": "SKU-0012",
+          "box_index": 2,
+          "origin": [
+            220.476675,
+            577.653073,
+            805
+          ],
+          "center": [
+            445.476675,
+            767.653073,
+            932.5
+          ],
+          "top_center": [
+            445.476675,
+            767.653073,
+            1060
+          ],
+          "bottom_center": [
+            445.476675,
+            767.653073,
+            805
+          ],
+          "placement_pose": [
+            445.476675,
+            767.653073,
+            1060,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            265.476675,
+            919.653073,
+            1213,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            450,
+            380,
+            255
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              220.476675,
+              577.653073
+            ],
+            "size_xy": [
+              450,
+              380
+            ],
+            "minimum_tool_bottom_z": 1080
+          }
+        },
+        {
+          "sequence": 16,
+          "order_id": "SKU-0020",
+          "box_index": 1,
+          "origin": [
+            670.476675,
+            247.653073,
+            805
+          ],
+          "center": [
+            920.476675,
+            412.653073,
+            917.5
+          ],
+          "top_center": [
+            920.476675,
+            412.653073,
+            1030
+          ],
+          "bottom_center": [
+            920.476675,
+            412.653073,
+            805
+          ],
+          "placement_pose": [
+            920.476675,
+            412.653073,
+            1030,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            1120.476675,
+            280.653073,
+            1165,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            500,
+            330,
+            225
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 0.9,
+          "load_path_support_ratio": 0.9,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.166667,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              670.476675,
+              247.653073
+            ],
+            "size_xy": [
+              500,
+              330
+            ],
+            "minimum_tool_bottom_z": 1050
+          }
+        }
+      ]
+    },
+    {
+      "pallet_id": 2,
+      "used_height": 1265,
+      "box_count": 32,
+      "fixed_space_utilization": 0.581328,
+      "occupied_height_utilization": 0.689321,
+      "volume_center_xy": [
+        653.1819,
+        535.708219
+      ],
+      "horizontal_volume_balance": 0.026442,
+      "average_support_ratio": 0.99761,
+      "average_load_path_support_ratio": 0.994414,
+      "average_interlock_score": 0.32,
+      "maximum_backfill_depth": 0,
+      "maximum_robot_access_risk": 0.0,
+      "average_robot_access_risk": 0.0,
+      "delivery_batches": [
+        {
+          "order_id": "SKU-0020",
+          "quantity": 4
+        },
+        {
+          "order_id": "SKU-0021",
+          "quantity": 7
+        },
+        {
+          "order_id": "SKU-0024",
+          "quantity": 5
+        },
+        {
+          "order_id": "SKU-0026",
+          "quantity": 2
+        },
+        {
+          "order_id": "SKU-0028",
+          "quantity": 4
+        },
+        {
+          "order_id": "SKU-0030",
+          "quantity": 1
+        },
+        {
+          "order_id": "SKU-0005",
+          "quantity": 9
+        }
+      ],
+      "placements": [
+        {
+          "sequence": 1,
+          "order_id": "SKU-0020",
+          "box_index": 2,
+          "origin": [
+            65.389528,
+            66.434637,
+            0
+          ],
+          "center": [
+            315.389528,
+            231.434637,
+            112.5
+          ],
+          "top_center": [
+            315.389528,
+            231.434637,
+            225
+          ],
+          "bottom_center": [
+            315.389528,
+            231.434637,
+            0
+          ],
+          "placement_pose": [
+            315.389528,
+            231.434637,
+            225,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            315.389528,
+            231.434637,
+            360,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            500,
+            330,
+            225
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              65.389528,
+              66.434637
+            ],
+            "size_xy": [
+              500,
+              330
+            ],
+            "minimum_tool_bottom_z": 245
+          }
+        },
+        {
+          "sequence": 2,
+          "order_id": "SKU-0020",
+          "box_index": 5,
+          "origin": [
+            65.389528,
+            396.434637,
+            0
+          ],
+          "center": [
+            315.389528,
+            561.434637,
+            112.5
+          ],
+          "top_center": [
+            315.389528,
+            561.434637,
+            225
+          ],
+          "bottom_center": [
+            315.389528,
+            561.434637,
+            0
+          ],
+          "placement_pose": [
+            315.389528,
+            561.434637,
+            225,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            315.389528,
+            693.434637,
+            360,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            500,
+            330,
+            225
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              65.389528,
+              396.434637
+            ],
+            "size_xy": [
+              500,
+              330
+            ],
+            "minimum_tool_bottom_z": 245
+          }
+        },
+        {
+          "sequence": 3,
+          "order_id": "SKU-0020",
+          "box_index": 3,
+          "origin": [
+            565.389528,
+            66.434637,
+            0
+          ],
+          "center": [
+            730.389528,
+            316.434637,
+            112.5
+          ],
+          "top_center": [
+            730.389528,
+            316.434637,
+            225
+          ],
+          "bottom_center": [
+            730.389528,
+            316.434637,
+            0
+          ],
+          "placement_pose": [
+            730.389528,
+            316.434637,
+            225,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            862.389528,
+            316.434637,
+            360,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            330,
+            500,
+            225
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              565.389528,
+              66.434637
+            ],
+            "size_xy": [
+              330,
+              500
+            ],
+            "minimum_tool_bottom_z": 245
+          }
+        },
+        {
+          "sequence": 4,
+          "order_id": "SKU-0020",
+          "box_index": 4,
+          "origin": [
+            895.389528,
+            66.434637,
+            0
+          ],
+          "center": [
+            1060.389528,
+            316.434637,
+            112.5
+          ],
+          "top_center": [
+            1060.389528,
+            316.434637,
+            225
+          ],
+          "bottom_center": [
+            1060.389528,
+            316.434637,
+            0
+          ],
+          "placement_pose": [
+            1060.389528,
+            316.434637,
+            225,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            1192.389528,
+            316.434637,
+            360,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            330,
+            500,
+            225
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              895.389528,
+              66.434637
+            ],
+            "size_xy": [
+              330,
+              500
+            ],
+            "minimum_tool_bottom_z": 245
+          }
+        },
+        {
+          "sequence": 5,
+          "order_id": "SKU-0021",
+          "box_index": 3,
+          "origin": [
+            65.389528,
+            726.434637,
+            0
+          ],
+          "center": [
+            315.389528,
+            891.434637,
+            112.5
+          ],
+          "top_center": [
+            315.389528,
+            891.434637,
+            225
+          ],
+          "bottom_center": [
+            315.389528,
+            891.434637,
+            0
+          ],
+          "placement_pose": [
+            315.389528,
+            891.434637,
+            225,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            315.389528,
+            1023.434637,
+            360,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            500,
+            330,
+            225
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              65.389528,
+              726.434637
+            ],
+            "size_xy": [
+              500,
+              330
+            ],
+            "minimum_tool_bottom_z": 245
+          }
+        },
+        {
+          "sequence": 6,
+          "order_id": "SKU-0021",
+          "box_index": 1,
+          "origin": [
+            565.389528,
+            566.434637,
+            0
+          ],
+          "center": [
+            730.389528,
+            816.434637,
+            112.5
+          ],
+          "top_center": [
+            730.389528,
+            816.434637,
+            225
+          ],
+          "bottom_center": [
+            730.389528,
+            816.434637,
+            0
+          ],
+          "placement_pose": [
+            730.389528,
+            816.434637,
+            225,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            862.389528,
+            1016.434637,
+            360,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            330,
+            500,
+            225
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              565.389528,
+              566.434637
+            ],
+            "size_xy": [
+              330,
+              500
+            ],
+            "minimum_tool_bottom_z": 245
+          }
+        },
+        {
+          "sequence": 7,
+          "order_id": "SKU-0021",
+          "box_index": 2,
+          "origin": [
+            895.389528,
+            566.434637,
+            0
+          ],
+          "center": [
+            1060.389528,
+            816.434637,
+            112.5
+          ],
+          "top_center": [
+            1060.389528,
+            816.434637,
+            225
+          ],
+          "bottom_center": [
+            1060.389528,
+            816.434637,
+            0
+          ],
+          "placement_pose": [
+            1060.389528,
+            816.434637,
+            225,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            1192.389528,
+            1016.434637,
+            360,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            330,
+            500,
+            225
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              895.389528,
+              566.434637
+            ],
+            "size_xy": [
+              330,
+              500
+            ],
+            "minimum_tool_bottom_z": 245
+          }
+        },
+        {
+          "sequence": 8,
+          "order_id": "SKU-0021",
+          "box_index": 4,
+          "origin": [
+            65.389528,
+            66.434637,
+            225
+          ],
+          "center": [
+            230.389528,
+            316.434637,
+            337.5
+          ],
+          "top_center": [
+            230.389528,
+            316.434637,
+            450
+          ],
+          "bottom_center": [
+            230.389528,
+            316.434637,
+            225
+          ],
+          "placement_pose": [
+            230.389528,
+            316.434637,
+            450,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            230.389528,
+            316.434637,
+            585,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            330,
+            500,
+            225
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.2,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              65.389528,
+              66.434637
+            ],
+            "size_xy": [
+              330,
+              500
+            ],
+            "minimum_tool_bottom_z": 470
+          }
+        },
+        {
+          "sequence": 9,
+          "order_id": "SKU-0021",
+          "box_index": 5,
+          "origin": [
+            395.389528,
+            66.434637,
+            225
+          ],
+          "center": [
+            560.389528,
+            316.434637,
+            337.5
+          ],
+          "top_center": [
+            560.389528,
+            316.434637,
+            450
+          ],
+          "bottom_center": [
+            560.389528,
+            316.434637,
+            225
+          ],
+          "placement_pose": [
+            560.389528,
+            316.434637,
+            450,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            692.389528,
+            316.434637,
+            585,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            330,
+            500,
+            225
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.4,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              395.389528,
+              66.434637
+            ],
+            "size_xy": [
+              330,
+              500
+            ],
+            "minimum_tool_bottom_z": 470
+          }
+        },
+        {
+          "sequence": 10,
+          "order_id": "SKU-0021",
+          "box_index": 6,
+          "origin": [
+            725.389528,
+            66.434637,
+            225
+          ],
+          "center": [
+            975.389528,
+            231.434637,
+            337.5
+          ],
+          "top_center": [
+            975.389528,
+            231.434637,
+            450
+          ],
+          "bottom_center": [
+            975.389528,
+            231.434637,
+            225
+          ],
+          "placement_pose": [
+            975.389528,
+            231.434637,
+            450,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            1175.389528,
+            231.434637,
+            585,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            500,
+            330,
+            225
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.2,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              725.389528,
+              66.434637
+            ],
+            "size_xy": [
+              500,
+              330
+            ],
+            "minimum_tool_bottom_z": 470
+          }
+        },
+        {
+          "sequence": 11,
+          "order_id": "SKU-0021",
+          "box_index": 7,
+          "origin": [
+            725.389528,
+            396.434637,
+            225
+          ],
+          "center": [
+            975.389528,
+            561.434637,
+            337.5
+          ],
+          "top_center": [
+            975.389528,
+            561.434637,
+            450
+          ],
+          "bottom_center": [
+            975.389528,
+            561.434637,
+            225
+          ],
+          "placement_pose": [
+            975.389528,
+            561.434637,
+            450,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            1175.389528,
+            693.434637,
+            585,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            500,
+            330,
+            225
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 1.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              725.389528,
+              396.434637
+            ],
+            "size_xy": [
+              500,
+              330
+            ],
+            "minimum_tool_bottom_z": 470
+          }
+        },
+        {
+          "sequence": 12,
+          "order_id": "SKU-0024",
+          "box_index": 2,
+          "origin": [
+            395.389528,
+            566.434637,
+            225
+          ],
+          "center": [
+            560.389528,
+            816.434637,
+            337.5
+          ],
+          "top_center": [
+            560.389528,
+            816.434637,
+            450
+          ],
+          "bottom_center": [
+            560.389528,
+            816.434637,
+            225
+          ],
+          "placement_pose": [
+            560.389528,
+            816.434637,
+            450,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            428.389528,
+            1016.434637,
+            585,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            330,
+            500,
+            225
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 0.989697,
+          "load_path_support_ratio": 0.989697,
+          "interlock_score": 0.4,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              395.389528,
+              566.434637
+            ],
+            "size_xy": [
+              330,
+              500
+            ],
+            "minimum_tool_bottom_z": 470
+          }
+        },
+        {
+          "sequence": 13,
+          "order_id": "SKU-0024",
+          "box_index": 1,
+          "origin": [
+            65.389528,
+            566.434637,
+            225
+          ],
+          "center": [
+            230.389528,
+            816.434637,
+            337.5
+          ],
+          "top_center": [
+            230.389528,
+            816.434637,
+            450
+          ],
+          "bottom_center": [
+            230.389528,
+            816.434637,
+            225
+          ],
+          "placement_pose": [
+            230.389528,
+            816.434637,
+            450,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            98.389528,
+            1016.434637,
+            585,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            330,
+            500,
+            225
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 0.98,
+          "load_path_support_ratio": 0.98,
+          "interlock_score": 0.2,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              65.389528,
+              566.434637
+            ],
+            "size_xy": [
+              330,
+              500
+            ],
+            "minimum_tool_bottom_z": 470
+          }
+        },
+        {
+          "sequence": 14,
+          "order_id": "SKU-0024",
+          "box_index": 3,
+          "origin": [
+            725.389528,
+            726.434637,
+            225
+          ],
+          "center": [
+            975.389528,
+            891.434637,
+            337.5
+          ],
+          "top_center": [
+            975.389528,
+            891.434637,
+            450
+          ],
+          "bottom_center": [
+            975.389528,
+            891.434637,
+            225
+          ],
+          "placement_pose": [
+            975.389528,
+            891.434637,
+            450,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            1175.389528,
+            1023.434637,
+            585,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            500,
+            330,
+            225
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.2,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              725.389528,
+              726.434637
+            ],
+            "size_xy": [
+              500,
+              330
+            ],
+            "minimum_tool_bottom_z": 470
+          }
+        },
+        {
+          "sequence": 15,
+          "order_id": "SKU-0024",
+          "box_index": 4,
+          "origin": [
+            65.389528,
+            66.434637,
+            450
+          ],
+          "center": [
+            315.389528,
+            231.434637,
+            562.5
+          ],
+          "top_center": [
+            315.389528,
+            231.434637,
+            675
+          ],
+          "bottom_center": [
+            315.389528,
+            231.434637,
+            450
+          ],
+          "placement_pose": [
+            315.389528,
+            231.434637,
+            675,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            315.389528,
+            231.434637,
+            810,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            500,
+            330,
+            225
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.2,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              65.389528,
+              66.434637
+            ],
+            "size_xy": [
+              500,
+              330
+            ],
+            "minimum_tool_bottom_z": 695
+          }
+        },
+        {
+          "sequence": 16,
+          "order_id": "SKU-0024",
+          "box_index": 5,
+          "origin": [
+            565.389528,
+            66.434637,
+            450
+          ],
+          "center": [
+            730.389528,
+            316.434637,
+            562.5
+          ],
+          "top_center": [
+            730.389528,
+            316.434637,
+            675
+          ],
+          "bottom_center": [
+            730.389528,
+            316.434637,
+            450
+          ],
+          "placement_pose": [
+            730.389528,
+            316.434637,
+            675,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            862.389528,
+            316.434637,
+            810,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            330,
+            500,
+            225
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.4,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              565.389528,
+              66.434637
+            ],
+            "size_xy": [
+              330,
+              500
+            ],
+            "minimum_tool_bottom_z": 695
+          }
+        },
+        {
+          "sequence": 17,
+          "order_id": "SKU-0026",
+          "box_index": 2,
+          "origin": [
+            65.389528,
+            396.434637,
+            450
+          ],
+          "center": [
+            315.389528,
+            561.434637,
+            562.5
+          ],
+          "top_center": [
+            315.389528,
+            561.434637,
+            675
+          ],
+          "bottom_center": [
+            315.389528,
+            561.434637,
+            450
+          ],
+          "placement_pose": [
+            315.389528,
+            561.434637,
+            675,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            115.389528,
+            693.434637,
+            810,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            500,
+            330,
+            225
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 0.991902,
+          "interlock_score": 0.4,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              65.389528,
+              396.434637
+            ],
+            "size_xy": [
+              500,
+              330
+            ],
+            "minimum_tool_bottom_z": 695
+          }
+        },
+        {
+          "sequence": 18,
+          "order_id": "SKU-0026",
+          "box_index": 1,
+          "origin": [
+            895.389528,
+            66.434637,
+            450
+          ],
+          "center": [
+            1060.389528,
+            316.434637,
+            562.5
+          ],
+          "top_center": [
+            1060.389528,
+            316.434637,
+            675
+          ],
+          "bottom_center": [
+            1060.389528,
+            316.434637,
+            450
+          ],
+          "placement_pose": [
+            1060.389528,
+            316.434637,
+            675,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            1192.389528,
+            316.434637,
+            810,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            330,
+            500,
+            225
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.2,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              895.389528,
+              66.434637
+            ],
+            "size_xy": [
+              330,
+              500
+            ],
+            "minimum_tool_bottom_z": 695
+          }
+        },
+        {
+          "sequence": 19,
+          "order_id": "SKU-0028",
+          "box_index": 3,
+          "origin": [
+            65.389528,
+            726.434637,
+            450
+          ],
+          "center": [
+            315.389528,
+            891.434637,
+            562.5
+          ],
+          "top_center": [
+            315.389528,
+            891.434637,
+            675
+          ],
+          "bottom_center": [
+            315.389528,
+            891.434637,
+            450
+          ],
+          "placement_pose": [
+            315.389528,
+            891.434637,
+            675,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            315.389528,
+            1023.434637,
+            810,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            500,
+            330,
+            225
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 0.983297,
+          "interlock_score": 0.2,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              65.389528,
+              726.434637
+            ],
+            "size_xy": [
+              500,
+              330
+            ],
+            "minimum_tool_bottom_z": 695
+          }
+        },
+        {
+          "sequence": 20,
+          "order_id": "SKU-0028",
+          "box_index": 1,
+          "origin": [
+            565.389528,
+            566.434637,
+            450
+          ],
+          "center": [
+            730.389528,
+            816.434637,
+            562.5
+          ],
+          "top_center": [
+            730.389528,
+            816.434637,
+            675
+          ],
+          "bottom_center": [
+            730.389528,
+            816.434637,
+            450
+          ],
+          "placement_pose": [
+            730.389528,
+            816.434637,
+            675,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            862.389528,
+            1016.434637,
+            810,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            330,
+            500,
+            225
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 0.989697,
+          "load_path_support_ratio": 0.984702,
+          "interlock_score": 0.4,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              565.389528,
+              566.434637
+            ],
+            "size_xy": [
+              330,
+              500
+            ],
+            "minimum_tool_bottom_z": 695
+          }
+        },
+        {
+          "sequence": 21,
+          "order_id": "SKU-0028",
+          "box_index": 2,
+          "origin": [
+            895.389528,
+            566.434637,
+            450
+          ],
+          "center": [
+            1060.389528,
+            816.434637,
+            562.5
+          ],
+          "top_center": [
+            1060.389528,
+            816.434637,
+            675
+          ],
+          "bottom_center": [
+            1060.389528,
+            816.434637,
+            450
+          ],
+          "placement_pose": [
+            1060.389528,
+            816.434637,
+            675,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            1192.389528,
+            1016.434637,
+            810,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            330,
+            500,
+            225
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 0.98,
+          "load_path_support_ratio": 0.98,
+          "interlock_score": 0.2,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              895.389528,
+              566.434637
+            ],
+            "size_xy": [
+              330,
+              500
+            ],
+            "minimum_tool_bottom_z": 695
+          }
+        },
+        {
+          "sequence": 22,
+          "order_id": "SKU-0028",
+          "box_index": 4,
+          "origin": [
+            65.389528,
+            66.434637,
+            675
+          ],
+          "center": [
+            315.389528,
+            231.434637,
+            787.5
+          ],
+          "top_center": [
+            315.389528,
+            231.434637,
+            900
+          ],
+          "bottom_center": [
+            315.389528,
+            231.434637,
+            675
+          ],
+          "placement_pose": [
+            315.389528,
+            231.434637,
+            900,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            315.389528,
+            231.434637,
+            1035,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            500,
+            330,
+            225
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              65.389528,
+              66.434637
+            ],
+            "size_xy": [
+              500,
+              330
+            ],
+            "minimum_tool_bottom_z": 920
+          }
+        },
+        {
+          "sequence": 23,
+          "order_id": "SKU-0030",
+          "box_index": 1,
+          "origin": [
+            65.389528,
+            396.434637,
+            675
+          ],
+          "center": [
+            315.389528,
+            561.434637,
+            787.5
+          ],
+          "top_center": [
+            315.389528,
+            561.434637,
+            900
+          ],
+          "bottom_center": [
+            315.389528,
+            561.434637,
+            675
+          ],
+          "placement_pose": [
+            315.389528,
+            561.434637,
+            900,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            315.389528,
+            693.434637,
+            1035,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            500,
+            330,
+            225
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 0.991902,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              65.389528,
+              396.434637
+            ],
+            "size_xy": [
+              500,
+              330
+            ],
+            "minimum_tool_bottom_z": 920
+          }
+        },
+        {
+          "sequence": 24,
+          "order_id": "SKU-0005",
+          "box_index": 1,
+          "origin": [
+            565.389528,
+            66.434637,
+            675
+          ],
+          "center": [
+            722.889528,
+            301.434637,
+            822.5
+          ],
+          "top_center": [
+            722.889528,
+            301.434637,
+            970
+          ],
+          "bottom_center": [
+            722.889528,
+            301.434637,
+            675
+          ],
+          "placement_pose": [
+            722.889528,
+            301.434637,
+            970,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            848.889528,
+            301.434637,
+            1147,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            315,
+            470,
+            295
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              565.389528,
+              66.434637
+            ],
+            "size_xy": [
+              315,
+              470
+            ],
+            "minimum_tool_bottom_z": 990
+          }
+        },
+        {
+          "sequence": 25,
+          "order_id": "SKU-0005",
+          "box_index": 3,
+          "origin": [
+            565.389528,
+            536.434637,
+            675
+          ],
+          "center": [
+            722.889528,
+            771.434637,
+            822.5
+          ],
+          "top_center": [
+            722.889528,
+            771.434637,
+            970
+          ],
+          "bottom_center": [
+            722.889528,
+            771.434637,
+            675
+          ],
+          "placement_pose": [
+            722.889528,
+            771.434637,
+            970,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            848.889528,
+            959.434637,
+            1147,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            315,
+            470,
+            295
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 0.985678,
+          "interlock_score": 0.2,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              565.389528,
+              536.434637
+            ],
+            "size_xy": [
+              315,
+              470
+            ],
+            "minimum_tool_bottom_z": 990
+          }
+        },
+        {
+          "sequence": 26,
+          "order_id": "SKU-0005",
+          "box_index": 2,
+          "origin": [
+            880.389528,
+            66.434637,
+            675
+          ],
+          "center": [
+            1037.889528,
+            301.434637,
+            822.5
+          ],
+          "top_center": [
+            1037.889528,
+            301.434637,
+            970
+          ],
+          "bottom_center": [
+            1037.889528,
+            301.434637,
+            675
+          ],
+          "placement_pose": [
+            1037.889528,
+            301.434637,
+            970,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            1163.889528,
+            301.434637,
+            1147,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            315,
+            470,
+            295
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.2,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              880.389528,
+              66.434637
+            ],
+            "size_xy": [
+              315,
+              470
+            ],
+            "minimum_tool_bottom_z": 990
+          }
+        },
+        {
+          "sequence": 27,
+          "order_id": "SKU-0005",
+          "box_index": 4,
+          "origin": [
+            880.389528,
+            536.434637,
+            675
+          ],
+          "center": [
+            1037.889528,
+            771.434637,
+            822.5
+          ],
+          "top_center": [
+            1037.889528,
+            771.434637,
+            970
+          ],
+          "bottom_center": [
+            1037.889528,
+            771.434637,
+            675
+          ],
+          "placement_pose": [
+            1037.889528,
+            771.434637,
+            970,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            1163.889528,
+            959.434637,
+            1147,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            315,
+            470,
+            295
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 0.981486,
+          "interlock_score": 0.4,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              880.389528,
+              536.434637
+            ],
+            "size_xy": [
+              315,
+              470
+            ],
+            "minimum_tool_bottom_z": 990
+          }
+        },
+        {
+          "sequence": 28,
+          "order_id": "SKU-0005",
+          "box_index": 5,
+          "origin": [
+            95.389528,
+            81.434637,
+            900
+          ],
+          "center": [
+            330.389528,
+            238.934637,
+            1047.5
+          ],
+          "top_center": [
+            330.389528,
+            238.934637,
+            1195
+          ],
+          "bottom_center": [
+            330.389528,
+            238.934637,
+            900
+          ],
+          "placement_pose": [
+            330.389528,
+            238.934637,
+            1195,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            142.389528,
+            238.934637,
+            1372,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            470,
+            315,
+            295
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              95.389528,
+              81.434637
+            ],
+            "size_xy": [
+              470,
+              315
+            ],
+            "minimum_tool_bottom_z": 1215
+          }
+        },
+        {
+          "sequence": 29,
+          "order_id": "SKU-0005",
+          "box_index": 6,
+          "origin": [
+            95.389528,
+            396.434637,
+            900
+          ],
+          "center": [
+            330.389528,
+            553.934637,
+            1047.5
+          ],
+          "top_center": [
+            330.389528,
+            553.934637,
+            1195
+          ],
+          "bottom_center": [
+            330.389528,
+            553.934637,
+            900
+          ],
+          "placement_pose": [
+            330.389528,
+            553.934637,
+            1195,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            142.389528,
+            679.934637,
+            1372,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            470,
+            315,
+            295
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 0.991902,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              95.389528,
+              396.434637
+            ],
+            "size_xy": [
+              470,
+              315
+            ],
+            "minimum_tool_bottom_z": 1215
+          }
+        },
+        {
+          "sequence": 30,
+          "order_id": "SKU-0005",
+          "box_index": 7,
+          "origin": [
+            565.389528,
+            63.934637,
+            970
+          ],
+          "center": [
+            800.389528,
+            221.434637,
+            1117.5
+          ],
+          "top_center": [
+            800.389528,
+            221.434637,
+            1265
+          ],
+          "bottom_center": [
+            800.389528,
+            221.434637,
+            970
+          ],
+          "placement_pose": [
+            800.389528,
+            221.434637,
+            1265,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            988.389528,
+            221.434637,
+            1442,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            470,
+            315,
+            295
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 0.992063,
+          "load_path_support_ratio": 0.992063,
+          "interlock_score": 0.8,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              565.389528,
+              63.934637
+            ],
+            "size_xy": [
+              470,
+              315
+            ],
+            "minimum_tool_bottom_z": 1285
+          }
+        },
+        {
+          "sequence": 31,
+          "order_id": "SKU-0005",
+          "box_index": 8,
+          "origin": [
+            565.389528,
+            378.934637,
+            970
+          ],
+          "center": [
+            800.389528,
+            536.434637,
+            1117.5
+          ],
+          "top_center": [
+            800.389528,
+            536.434637,
+            1265
+          ],
+          "bottom_center": [
+            800.389528,
+            536.434637,
+            970
+          ],
+          "placement_pose": [
+            800.389528,
+            536.434637,
+            1265,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            988.389528,
+            662.434637,
+            1442,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            470,
+            315,
+            295
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 0.992148,
+          "interlock_score": 1.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              565.389528,
+              378.934637
+            ],
+            "size_xy": [
+              470,
+              315
+            ],
+            "minimum_tool_bottom_z": 1285
+          }
+        },
+        {
+          "sequence": 32,
+          "order_id": "SKU-0005",
+          "box_index": 9,
+          "origin": [
+            565.389528,
+            693.934637,
+            970
+          ],
+          "center": [
+            800.389528,
+            851.434637,
+            1117.5
+          ],
+          "top_center": [
+            800.389528,
+            851.434637,
+            1265
+          ],
+          "bottom_center": [
+            800.389528,
+            851.434637,
+            970
+          ],
+          "placement_pose": [
+            800.389528,
+            851.434637,
+            1265,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            988.389528,
+            977.434637,
+            1442,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            470,
+            315,
+            295
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 0.992063,
+          "load_path_support_ratio": 0.976484,
+          "interlock_score": 0.8,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              565.389528,
+              693.934637
+            ],
+            "size_xy": [
+              470,
+              315
+            ],
+            "minimum_tool_bottom_z": 1285
+          }
+        }
+      ]
+    },
+    {
+      "pallet_id": 3,
+      "used_height": 1245,
+      "box_count": 30,
+      "fixed_space_utilization": 0.42015,
+      "occupied_height_utilization": 0.506204,
+      "volume_center_xy": [
+        604.456867,
+        598.955118
+      ],
+      "horizontal_volume_balance": 0.113278,
+      "average_support_ratio": 0.983924,
+      "average_load_path_support_ratio": 0.977463,
+      "average_interlock_score": 0.152381,
+      "maximum_backfill_depth": 0,
+      "maximum_robot_access_risk": 2.416667,
+      "average_robot_access_risk": 0.080556,
+      "delivery_batches": [
+        {
+          "order_id": "SKU-0006",
+          "quantity": 7
+        },
+        {
+          "order_id": "SKU-0009",
+          "quantity": 6
+        },
+        {
+          "order_id": "SKU-0022",
+          "quantity": 12
+        },
+        {
+          "order_id": "SKU-0023",
+          "quantity": 3
+        },
+        {
+          "order_id": "SKU-0029",
+          "quantity": 2
+        }
+      ],
+      "placements": [
+        {
+          "sequence": 1,
+          "order_id": "SKU-0006",
+          "box_index": 1,
+          "origin": [
+            20,
+            0,
+            0
+          ],
+          "center": [
+            270,
+            147.5,
+            125
+          ],
+          "top_center": [
+            270,
+            147.5,
+            250
+          ],
+          "bottom_center": [
+            270,
+            147.5,
+            0
+          ],
+          "placement_pose": [
+            270,
+            147.5,
+            250,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            270,
+            147.5,
+            400,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            500,
+            295,
+            250
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              20,
+              0
+            ],
+            "size_xy": [
+              500,
+              295
+            ],
+            "minimum_tool_bottom_z": 270
+          }
+        },
+        {
+          "sequence": 2,
+          "order_id": "SKU-0006",
+          "box_index": 3,
+          "origin": [
+            20,
+            295,
+            0
+          ],
+          "center": [
+            270,
+            442.5,
+            125
+          ],
+          "top_center": [
+            270,
+            442.5,
+            250
+          ],
+          "bottom_center": [
+            270,
+            442.5,
+            0
+          ],
+          "placement_pose": [
+            270,
+            442.5,
+            250,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            270,
+            560.5,
+            400,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            500,
+            295,
+            250
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              20,
+              295
+            ],
+            "size_xy": [
+              500,
+              295
+            ],
+            "minimum_tool_bottom_z": 270
+          }
+        },
+        {
+          "sequence": 3,
+          "order_id": "SKU-0006",
+          "box_index": 2,
+          "origin": [
+            520,
+            0,
+            0
+          ],
+          "center": [
+            770,
+            147.5,
+            125
+          ],
+          "top_center": [
+            770,
+            147.5,
+            250
+          ],
+          "bottom_center": [
+            770,
+            147.5,
+            0
+          ],
+          "placement_pose": [
+            770,
+            147.5,
+            250,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            970,
+            147.5,
+            400,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            500,
+            295,
+            250
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              520,
+              0
+            ],
+            "size_xy": [
+              500,
+              295
+            ],
+            "minimum_tool_bottom_z": 270
+          }
+        },
+        {
+          "sequence": 4,
+          "order_id": "SKU-0006",
+          "box_index": 5,
+          "origin": [
+            10,
+            590,
+            0
+          ],
+          "center": [
+            157.5,
+            840,
+            125
+          ],
+          "top_center": [
+            157.5,
+            840,
+            250
+          ],
+          "bottom_center": [
+            157.5,
+            840,
+            0
+          ],
+          "placement_pose": [
+            157.5,
+            840,
+            250,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            157.5,
+            1040,
+            400,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            295,
+            500,
+            250
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              10,
+              590
+            ],
+            "size_xy": [
+              295,
+              500
+            ],
+            "minimum_tool_bottom_z": 270
+          }
+        },
+        {
+          "sequence": 5,
+          "order_id": "SKU-0006",
+          "box_index": 4,
+          "origin": [
+            520,
+            295,
+            0
+          ],
+          "center": [
+            770,
+            442.5,
+            125
+          ],
+          "top_center": [
+            770,
+            442.5,
+            250
+          ],
+          "bottom_center": [
+            770,
+            442.5,
+            0
+          ],
+          "placement_pose": [
+            770,
+            442.5,
+            250,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            970,
+            560.5,
+            400,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            500,
+            295,
+            250
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              520,
+              295
+            ],
+            "size_xy": [
+              500,
+              295
+            ],
+            "minimum_tool_bottom_z": 270
+          }
+        },
+        {
+          "sequence": 6,
+          "order_id": "SKU-0006",
+          "box_index": 6,
+          "origin": [
+            305,
+            590,
+            0
+          ],
+          "center": [
+            452.5,
+            840,
+            125
+          ],
+          "top_center": [
+            452.5,
+            840,
+            250
+          ],
+          "bottom_center": [
+            452.5,
+            840,
+            0
+          ],
+          "placement_pose": [
+            452.5,
+            840,
+            250,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            570.5,
+            1040,
+            400,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            295,
+            500,
+            250
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              305,
+              590
+            ],
+            "size_xy": [
+              295,
+              500
+            ],
+            "minimum_tool_bottom_z": 270
+          }
+        },
+        {
+          "sequence": 7,
+          "order_id": "SKU-0006",
+          "box_index": 7,
+          "origin": [
+            600,
+            590,
+            0
+          ],
+          "center": [
+            747.5,
+            840,
+            125
+          ],
+          "top_center": [
+            747.5,
+            840,
+            250
+          ],
+          "bottom_center": [
+            747.5,
+            840,
+            0
+          ],
+          "placement_pose": [
+            747.5,
+            840,
+            250,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            865.5,
+            1040,
+            400,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            295,
+            500,
+            250
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              600,
+              590
+            ],
+            "size_xy": [
+              295,
+              500
+            ],
+            "minimum_tool_bottom_z": 270
+          }
+        },
+        {
+          "sequence": 8,
+          "order_id": "SKU-0009",
+          "box_index": 1,
+          "origin": [
+            1020,
+            115,
+            0
+          ],
+          "center": [
+            1160,
+            330,
+            192.5
+          ],
+          "top_center": [
+            1160,
+            330,
+            385
+          ],
+          "bottom_center": [
+            1160,
+            330,
+            0
+          ],
+          "placement_pose": [
+            1160,
+            330,
+            385,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            1272,
+            330,
+            616,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            280,
+            430,
+            385
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              1020,
+              115
+            ],
+            "size_xy": [
+              280,
+              430
+            ],
+            "minimum_tool_bottom_z": 405
+          }
+        },
+        {
+          "sequence": 9,
+          "order_id": "SKU-0009",
+          "box_index": 2,
+          "origin": [
+            1020,
+            545,
+            0
+          ],
+          "center": [
+            1160,
+            760,
+            192.5
+          ],
+          "top_center": [
+            1160,
+            760,
+            385
+          ],
+          "bottom_center": [
+            1160,
+            760,
+            0
+          ],
+          "placement_pose": [
+            1160,
+            760,
+            385,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            1272,
+            932,
+            616,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            280,
+            430,
+            385
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              1020,
+              545
+            ],
+            "size_xy": [
+              280,
+              430
+            ],
+            "minimum_tool_bottom_z": 405
+          }
+        },
+        {
+          "sequence": 10,
+          "order_id": "SKU-0009",
+          "box_index": 3,
+          "origin": [
+            195,
+            385,
+            250
+          ],
+          "center": [
+            335,
+            600,
+            442.5
+          ],
+          "top_center": [
+            335,
+            600,
+            635
+          ],
+          "bottom_center": [
+            335,
+            600,
+            250
+          ],
+          "placement_pose": [
+            335,
+            600,
+            635,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            335,
+            600,
+            866,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            280,
+            430,
+            385
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.4,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              195,
+              385
+            ],
+            "size_xy": [
+              280,
+              430
+            ],
+            "minimum_tool_bottom_z": 655
+          }
+        },
+        {
+          "sequence": 11,
+          "order_id": "SKU-0009",
+          "box_index": 4,
+          "origin": [
+            475,
+            385,
+            250
+          ],
+          "center": [
+            690,
+            525,
+            442.5
+          ],
+          "top_center": [
+            690,
+            525,
+            635
+          ],
+          "bottom_center": [
+            690,
+            525,
+            250
+          ],
+          "placement_pose": [
+            690,
+            525,
+            635,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            862,
+            525,
+            866,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            430,
+            280,
+            385
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 0.993771,
+          "load_path_support_ratio": 0.993771,
+          "interlock_score": 0.4,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              475,
+              385
+            ],
+            "size_xy": [
+              430,
+              280
+            ],
+            "minimum_tool_bottom_z": 655
+          }
+        },
+        {
+          "sequence": 12,
+          "order_id": "SKU-0009",
+          "box_index": 6,
+          "origin": [
+            170,
+            815,
+            250
+          ],
+          "center": [
+            385,
+            955,
+            442.5
+          ],
+          "top_center": [
+            385,
+            955,
+            635
+          ],
+          "bottom_center": [
+            385,
+            955,
+            250
+          ],
+          "placement_pose": [
+            385,
+            955,
+            635,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            385,
+            1067,
+            866,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            430,
+            280,
+            385
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 0.982143,
+          "load_path_support_ratio": 0.982143,
+          "interlock_score": 0.2,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              170,
+              815
+            ],
+            "size_xy": [
+              430,
+              280
+            ],
+            "minimum_tool_bottom_z": 655
+          }
+        },
+        {
+          "sequence": 13,
+          "order_id": "SKU-0009",
+          "box_index": 5,
+          "origin": [
+            600,
+            665,
+            250
+          ],
+          "center": [
+            740,
+            880,
+            442.5
+          ],
+          "top_center": [
+            740,
+            880,
+            635
+          ],
+          "bottom_center": [
+            740,
+            880,
+            250
+          ],
+          "placement_pose": [
+            740,
+            880,
+            635,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            852,
+            1052,
+            866,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            280,
+            430,
+            385
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 0.988372,
+          "load_path_support_ratio": 0.988372,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              600,
+              665
+            ],
+            "size_xy": [
+              280,
+              430
+            ],
+            "minimum_tool_bottom_z": 655
+          }
+        },
+        {
+          "sequence": 14,
+          "order_id": "SKU-0022",
+          "box_index": 1,
+          "origin": [
+            485,
+            95,
+            250
+          ],
+          "center": [
+            682.5,
+            240,
+            360
+          ],
+          "top_center": [
+            682.5,
+            240,
+            470
+          ],
+          "bottom_center": [
+            682.5,
+            240,
+            250
+          ],
+          "placement_pose": [
+            682.5,
+            240,
+            470,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            682.5,
+            124,
+            602,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            395,
+            290,
+            220
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.4,
+          "robot_access_risk": 2.416667,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              485,
+              95
+            ],
+            "size_xy": [
+              395,
+              290
+            ],
+            "minimum_tool_bottom_z": 490
+          }
+        },
+        {
+          "sequence": 15,
+          "order_id": "SKU-0022",
+          "box_index": 2,
+          "origin": [
+            485,
+            95,
+            470
+          ],
+          "center": [
+            682.5,
+            240,
+            580
+          ],
+          "top_center": [
+            682.5,
+            240,
+            690
+          ],
+          "bottom_center": [
+            682.5,
+            240,
+            470
+          ],
+          "placement_pose": [
+            682.5,
+            240,
+            690,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            682.5,
+            124,
+            822,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            395,
+            290,
+            220
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              485,
+              95
+            ],
+            "size_xy": [
+              395,
+              290
+            ],
+            "minimum_tool_bottom_z": 710
+          }
+        },
+        {
+          "sequence": 16,
+          "order_id": "SKU-0022",
+          "box_index": 3,
+          "origin": [
+            195,
+            410,
+            635
+          ],
+          "center": [
+            340,
+            607.5,
+            745
+          ],
+          "top_center": [
+            340,
+            607.5,
+            855
+          ],
+          "bottom_center": [
+            340,
+            607.5,
+            635
+          ],
+          "placement_pose": [
+            340,
+            607.5,
+            855,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            340,
+            607.5,
+            987,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            290,
+            395,
+            220
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 0.987778,
+          "load_path_support_ratio": 0.98764,
+          "interlock_score": 0.2,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              195,
+              410
+            ],
+            "size_xy": [
+              290,
+              395
+            ],
+            "minimum_tool_bottom_z": 875
+          }
+        },
+        {
+          "sequence": 17,
+          "order_id": "SKU-0022",
+          "box_index": 4,
+          "origin": [
+            485,
+            385,
+            635
+          ],
+          "center": [
+            682.5,
+            530,
+            745
+          ],
+          "top_center": [
+            682.5,
+            530,
+            855
+          ],
+          "bottom_center": [
+            682.5,
+            530,
+            635
+          ],
+          "placement_pose": [
+            682.5,
+            530,
+            855,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            840.5,
+            646,
+            987,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            395,
+            290,
+            220
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 0.989961,
+          "load_path_support_ratio": 0.983662,
+          "interlock_score": 0.2,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              485,
+              385
+            ],
+            "size_xy": [
+              395,
+              290
+            ],
+            "minimum_tool_bottom_z": 875
+          }
+        },
+        {
+          "sequence": 18,
+          "order_id": "SKU-0022",
+          "box_index": 6,
+          "origin": [
+            195,
+            805,
+            635
+          ],
+          "center": [
+            392.5,
+            950,
+            745
+          ],
+          "top_center": [
+            392.5,
+            950,
+            855
+          ],
+          "bottom_center": [
+            392.5,
+            950,
+            635
+          ],
+          "placement_pose": [
+            392.5,
+            950,
+            855,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            392.5,
+            1066,
+            987,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            395,
+            290,
+            220
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 0.989961,
+          "load_path_support_ratio": 0.972719,
+          "interlock_score": 0.2,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              195,
+              805
+            ],
+            "size_xy": [
+              395,
+              290
+            ],
+            "minimum_tool_bottom_z": 875
+          }
+        },
+        {
+          "sequence": 19,
+          "order_id": "SKU-0022",
+          "box_index": 5,
+          "origin": [
+            590,
+            700,
+            635
+          ],
+          "center": [
+            735,
+            897.5,
+            745
+          ],
+          "top_center": [
+            735,
+            897.5,
+            855
+          ],
+          "bottom_center": [
+            735,
+            897.5,
+            635
+          ],
+          "placement_pose": [
+            735,
+            897.5,
+            855,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            851,
+            1055.5,
+            987,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            290,
+            395,
+            220
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 0.989961,
+          "load_path_support_ratio": 0.978297,
+          "interlock_score": 0.2,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              590,
+              700
+            ],
+            "size_xy": [
+              290,
+              395
+            ],
+            "minimum_tool_bottom_z": 875
+          }
+        },
+        {
+          "sequence": 20,
+          "order_id": "SKU-0022",
+          "box_index": 7,
+          "origin": [
+            485,
+            95,
+            690
+          ],
+          "center": [
+            682.5,
+            240,
+            800
+          ],
+          "top_center": [
+            682.5,
+            240,
+            910
+          ],
+          "bottom_center": [
+            682.5,
+            240,
+            690
+          ],
+          "placement_pose": [
+            682.5,
+            240,
+            910,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            682.5,
+            124,
+            1042,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            395,
+            290,
+            220
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              485,
+              95
+            ],
+            "size_xy": [
+              395,
+              290
+            ],
+            "minimum_tool_bottom_z": 930
+          }
+        },
+        {
+          "sequence": 21,
+          "order_id": "SKU-0022",
+          "box_index": 8,
+          "origin": [
+            195,
+            410,
+            855
+          ],
+          "center": [
+            340,
+            607.5,
+            965
+          ],
+          "top_center": [
+            340,
+            607.5,
+            1075
+          ],
+          "bottom_center": [
+            340,
+            607.5,
+            855
+          ],
+          "placement_pose": [
+            340,
+            607.5,
+            1075,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            340,
+            607.5,
+            1207,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            290,
+            395,
+            220
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 0.98764,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              195,
+              410
+            ],
+            "size_xy": [
+              290,
+              395
+            ],
+            "minimum_tool_bottom_z": 1095
+          }
+        },
+        {
+          "sequence": 22,
+          "order_id": "SKU-0022",
+          "box_index": 9,
+          "origin": [
+            485,
+            385,
+            855
+          ],
+          "center": [
+            682.5,
+            530,
+            965
+          ],
+          "top_center": [
+            682.5,
+            530,
+            1075
+          ],
+          "bottom_center": [
+            682.5,
+            530,
+            855
+          ],
+          "placement_pose": [
+            682.5,
+            530,
+            1075,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            840.5,
+            646,
+            1207,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            395,
+            290,
+            220
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 0.983662,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              485,
+              385
+            ],
+            "size_xy": [
+              395,
+              290
+            ],
+            "minimum_tool_bottom_z": 1095
+          }
+        },
+        {
+          "sequence": 23,
+          "order_id": "SKU-0022",
+          "box_index": 11,
+          "origin": [
+            195,
+            805,
+            855
+          ],
+          "center": [
+            392.5,
+            950,
+            965
+          ],
+          "top_center": [
+            392.5,
+            950,
+            1075
+          ],
+          "bottom_center": [
+            392.5,
+            950,
+            855
+          ],
+          "placement_pose": [
+            392.5,
+            950,
+            1075,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            392.5,
+            1066,
+            1207,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            395,
+            290,
+            220
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 0.972719,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              195,
+              805
+            ],
+            "size_xy": [
+              395,
+              290
+            ],
+            "minimum_tool_bottom_z": 1095
+          }
+        },
+        {
+          "sequence": 24,
+          "order_id": "SKU-0022",
+          "box_index": 10,
+          "origin": [
+            590,
+            700,
+            855
+          ],
+          "center": [
+            735,
+            897.5,
+            965
+          ],
+          "top_center": [
+            735,
+            897.5,
+            1075
+          ],
+          "bottom_center": [
+            735,
+            897.5,
+            855
+          ],
+          "placement_pose": [
+            735,
+            897.5,
+            1075,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            851,
+            1055.5,
+            1207,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            290,
+            395,
+            220
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 0.978297,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              590,
+              700
+            ],
+            "size_xy": [
+              290,
+              395
+            ],
+            "minimum_tool_bottom_z": 1095
+          }
+        },
+        {
+          "sequence": 25,
+          "order_id": "SKU-0022",
+          "box_index": 12,
+          "origin": [
+            485,
+            95,
+            910
+          ],
+          "center": [
+            682.5,
+            240,
+            1020
+          ],
+          "top_center": [
+            682.5,
+            240,
+            1130
+          ],
+          "bottom_center": [
+            682.5,
+            240,
+            910
+          ],
+          "placement_pose": [
+            682.5,
+            240,
+            1130,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            682.5,
+            124,
+            1262,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            395,
+            290,
+            220
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              485,
+              95
+            ],
+            "size_xy": [
+              395,
+              290
+            ],
+            "minimum_tool_bottom_z": 1150
+          }
+        },
+        {
+          "sequence": 26,
+          "order_id": "SKU-0023",
+          "box_index": 1,
+          "origin": [
+            192.5,
+            385,
+            1075
+          ],
+          "center": [
+            307.5,
+            545,
+            1160
+          ],
+          "top_center": [
+            307.5,
+            545,
+            1245
+          ],
+          "bottom_center": [
+            307.5,
+            545,
+            1075
+          ],
+          "placement_pose": [
+            307.5,
+            545,
+            1245,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            307.5,
+            545,
+            1347,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            230,
+            320,
+            170
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 0.911855,
+          "load_path_support_ratio": 0.900584,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              192.5,
+              385
+            ],
+            "size_xy": [
+              230,
+              320
+            ],
+            "minimum_tool_bottom_z": 1265
+          }
+        },
+        {
+          "sequence": 27,
+          "order_id": "SKU-0023",
+          "box_index": 2,
+          "origin": [
+            422.5,
+            385,
+            1075
+          ],
+          "center": [
+            537.5,
+            545,
+            1160
+          ],
+          "top_center": [
+            537.5,
+            545,
+            1245
+          ],
+          "bottom_center": [
+            537.5,
+            545,
+            1075
+          ],
+          "placement_pose": [
+            537.5,
+            545,
+            1245,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            629.5,
+            673,
+            1347,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            230,
+            320,
+            170
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 0.914742,
+          "load_path_support_ratio": 0.90077,
+          "interlock_score": 0.4,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              422.5,
+              385
+            ],
+            "size_xy": [
+              230,
+              320
+            ],
+            "minimum_tool_bottom_z": 1265
+          }
+        },
+        {
+          "sequence": 28,
+          "order_id": "SKU-0023",
+          "box_index": 3,
+          "origin": [
+            652.5,
+            385,
+            1075
+          ],
+          "center": [
+            767.5,
+            545,
+            1160
+          ],
+          "top_center": [
+            767.5,
+            545,
+            1245
+          ],
+          "bottom_center": [
+            767.5,
+            545,
+            1075
+          ],
+          "placement_pose": [
+            767.5,
+            545,
+            1245,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            859.5,
+            673,
+            1347,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            230,
+            320,
+            170
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 0.911855,
+          "load_path_support_ratio": 0.896874,
+          "interlock_score": 0.2,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              652.5,
+              385
+            ],
+            "size_xy": [
+              230,
+              320
+            ],
+            "minimum_tool_bottom_z": 1265
+          }
+        },
+        {
+          "sequence": 29,
+          "order_id": "SKU-0029",
+          "box_index": 1,
+          "origin": [
+            217.5,
+            705,
+            1075
+          ],
+          "center": [
+            377.5,
+            820,
+            1160
+          ],
+          "top_center": [
+            377.5,
+            820,
+            1245
+          ],
+          "bottom_center": [
+            377.5,
+            820,
+            1075
+          ],
+          "placement_pose": [
+            377.5,
+            820,
+            1245,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            377.5,
+            912,
+            1347,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            320,
+            230,
+            170
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 0.928668,
+          "load_path_support_ratio": 0.908757,
+          "interlock_score": 0.2,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              217.5,
+              705
+            ],
+            "size_xy": [
+              320,
+              230
+            ],
+            "minimum_tool_bottom_z": 1265
+          }
+        },
+        {
+          "sequence": 30,
+          "order_id": "SKU-0029",
+          "box_index": 2,
+          "origin": [
+            537.5,
+            705,
+            1075
+          ],
+          "center": [
+            697.5,
+            820,
+            1160
+          ],
+          "top_center": [
+            697.5,
+            820,
+            1245
+          ],
+          "bottom_center": [
+            697.5,
+            820,
+            1075
+          ],
+          "placement_pose": [
+            697.5,
+            820,
+            1245,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            825.5,
+            912,
+            1347,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            320,
+            230,
+            170
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 0.928668,
+          "load_path_support_ratio": 0.907997,
+          "interlock_score": 0.2,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              537.5,
+              705
+            ],
+            "size_xy": [
+              320,
+              230
+            ],
+            "minimum_tool_bottom_z": 1265
+          }
+        }
+      ]
+    }
+  ]
+}

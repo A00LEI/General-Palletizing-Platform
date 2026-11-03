@@ -1,0 +1,18 @@
+{
+  "baseline_version": 1,
+  "description": "Phase1 legacy候选路径冻结基线；更新必须经过人工质量评审。",
+  "cases": {
+    "mixed_14": {
+      "input_sha256": "c4965fb8a5928ed2eafdb2c7c184a4f2726357db98bb5ae1b4c0628b91137cc5",
+      "pallet_count": 1,
+      "box_count": 14,
+      "search_nodes": 6
+    },
+    "default_36_baseline": {
+      "input_sha256": "7e95d4861651f8480b9dfd47a594235245fe2ae7c667efe8ea5ca87d2ae7a64c",
+      "pallet_count": 2,
+      "box_count": 36,
+      "search_nodes": 186
+    }
+  }
+}

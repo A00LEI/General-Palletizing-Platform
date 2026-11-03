@@ -1,0 +1,2774 @@
+{
+  "schema_version": "1.0",
+  "coordinate_system": {
+    "origin": "托盘左前上表面",
+    "axes": {
+      "x": "沿托盘长度",
+      "y": "沿托盘宽度",
+      "z": "竖直向上"
+    },
+    "unit": "mm",
+    "execution_pose": {
+      "fields": [
+        "transition_pose",
+        "placement_pose"
+      ],
+      "order": [
+        "x",
+        "y",
+        "z",
+        "Rx",
+        "Ry",
+        "Rz"
+      ],
+      "position": "纸箱上表面中心点",
+      "angles": "度",
+      "euler_type": "XYZ内旋"
+    }
+  },
+  "pallet": {
+    "length": 1300,
+    "width": 1100,
+    "max_height": 1500,
+    "unit": "mm"
+  },
+  "orders": [
+    {
+      "order_id": "O001",
+      "length": 600,
+      "width": 220,
+      "height": 120,
+      "quantity": 6
+    },
+    {
+      "order_id": "O002",
+      "length": 350,
+      "width": 290,
+      "height": 160,
+      "quantity": 3
+    },
+    {
+      "order_id": "O003",
+      "length": 540,
+      "width": 200,
+      "height": 300,
+      "quantity": 8
+    },
+    {
+      "order_id": "O004",
+      "length": 220,
+      "width": 160,
+      "height": 140,
+      "quantity": 5
+    },
+    {
+      "order_id": "O005",
+      "length": 340,
+      "width": 470,
+      "height": 310,
+      "quantity": 2
+    },
+    {
+      "order_id": "O006",
+      "length": 550,
+      "width": 270,
+      "height": 340,
+      "quantity": 12
+    }
+  ],
+  "settings": {
+    "support_ratio_threshold": 0.95,
+    "beam_width": 12,
+    "box_gap": 0,
+    "placement_mode": "order_contiguous",
+    "gripper": {
+      "length": 300,
+      "width": 200,
+      "horizontal_clearance": 0,
+      "suction_cup_extension": 20,
+      "model_height": 20
+    },
+    "worker_count": 4,
+    "allowed_rotations_z_deg": [
+      0,
+      90
+    ],
+    "full_layer_coverage_threshold": 0.8,
+    "transition_height_factor": 0.6,
+    "transition_horizontal_factor": 0.4,
+    "vertical_approach_clearance": 30,
+    "squeeze_risk_clearance": 20,
+    "time_limit_seconds": null,
+    "max_search_nodes": null,
+    "compaction_mode": "adaptive",
+    "search_strategy": "hybrid",
+    "strict_construction_height": true,
+    "construction_height_rule": "top_ge_max_bottom_v2"
+  },
+  "termination": {
+    "reason": "completed",
+    "budget_limited": false,
+    "search_nodes": 1879,
+    "runtime_seconds": 17.302218
+  },
+  "sku_layer_analysis": [
+    {
+      "order_id": "O001",
+      "quantity": 6,
+      "max_boxes_per_layer": 10,
+      "coverage_ratio": 0.923077,
+      "eligible_foundation": false,
+      "layout_kind": "block_0_2x5_n10",
+      "orientation_counts": {
+        "0": 10,
+        "90": 0
+      },
+      "group_members": [
+        "O001"
+      ],
+      "group_quantity": 6,
+      "full_layers": 0,
+      "remainder": 6,
+      "foundation_priority": "none",
+      "coverage_threshold": 0.8,
+      "foundation_reason": "quantity_below_one_layer",
+      "realized_complete_layers": 0,
+      "realized_levels": []
+    },
+    {
+      "order_id": "O002",
+      "quantity": 3,
+      "max_boxes_per_layer": 12,
+      "coverage_ratio": 0.851748,
+      "eligible_foundation": false,
+      "layout_kind": "block_90_4x3_n12",
+      "orientation_counts": {
+        "0": 0,
+        "90": 12
+      },
+      "group_members": [
+        "O002"
+      ],
+      "group_quantity": 3,
+      "full_layers": 0,
+      "remainder": 3,
+      "foundation_priority": "none",
+      "coverage_threshold": 0.8,
+      "foundation_reason": "quantity_below_one_layer",
+      "realized_complete_layers": 0,
+      "realized_levels": []
+    },
+    {
+      "order_id": "O003",
+      "quantity": 8,
+      "max_boxes_per_layer": 12,
+      "coverage_ratio": 0.906294,
+      "eligible_foundation": false,
+      "layout_kind": "block_90_6x2_n12",
+      "orientation_counts": {
+        "0": 0,
+        "90": 12
+      },
+      "group_members": [
+        "O003"
+      ],
+      "group_quantity": 8,
+      "full_layers": 0,
+      "remainder": 8,
+      "foundation_priority": "none",
+      "coverage_threshold": 0.8,
+      "foundation_reason": "quantity_below_one_layer",
+      "realized_complete_layers": 0,
+      "realized_levels": []
+    },
+    {
+      "order_id": "O004",
+      "quantity": 5,
+      "max_boxes_per_layer": 40,
+      "coverage_ratio": 0.984615,
+      "eligible_foundation": false,
+      "layout_kind": "block_90_8x5_n40",
+      "orientation_counts": {
+        "0": 0,
+        "90": 40
+      },
+      "group_members": [
+        "O004"
+      ],
+      "group_quantity": 5,
+      "full_layers": 0,
+      "remainder": 5,
+      "foundation_priority": "none",
+      "coverage_threshold": 0.8,
+      "foundation_reason": "quantity_below_one_layer",
+      "realized_complete_layers": 0,
+      "realized_levels": []
+    },
+    {
+      "order_id": "O005",
+      "quantity": 2,
+      "max_boxes_per_layer": 8,
+      "coverage_ratio": 0.893986,
+      "eligible_foundation": false,
+      "layout_kind": "mixed_columns_0_90_1_2_n8",
+      "orientation_counts": {
+        "0": 2,
+        "90": 6
+      },
+      "group_members": [
+        "O005"
+      ],
+      "group_quantity": 2,
+      "full_layers": 0,
+      "remainder": 2,
+      "foundation_priority": "none",
+      "coverage_threshold": 0.8,
+      "foundation_reason": "quantity_below_one_layer",
+      "realized_complete_layers": 0,
+      "realized_levels": []
+    },
+    {
+      "order_id": "O006",
+      "quantity": 12,
+      "max_boxes_per_layer": 8,
+      "coverage_ratio": 0.830769,
+      "eligible_foundation": true,
+      "layout_kind": "block_0_2x4_n8",
+      "orientation_counts": {
+        "0": 8,
+        "90": 0
+      },
+      "group_members": [
+        "O006"
+      ],
+      "group_quantity": 12,
+      "full_layers": 1,
+      "remainder": 4,
+      "foundation_priority": "with_remainder",
+      "coverage_threshold": 0.8,
+      "foundation_reason": "whole_layers_with_remainder",
+      "realized_complete_layers": 1,
+      "realized_levels": [
+        {
+          "pallet_id": 1,
+          "z_mm": 0.0,
+          "complete_layers": 1
+        }
+      ]
+    }
+  ],
+  "fulfillment": null,
+  "metrics": {
+    "pallet_count": 1,
+    "box_count": 36,
+    "overall_space_utilization": 0.527998,
+    "runtime_seconds": 17.302218
+  },
+  "diagnostics": null,
+  "quality": {
+    "policy_version": "complete-quality-v1.3",
+    "admitted": true,
+    "strategy_version": "completed_candidate_lifecycle_v7",
+    "geometry_metrology_version": "bounded-axis-topology-v1",
+    "structure_height_model": "crown_and_lateral_interface_height_v1",
+    "structure_adjusted_heights_mm": [
+      2426.972560976
+    ],
+    "decision_summary": {
+      "counts": {
+        "proposed_certified_foundation": 4,
+        "merit_rejected": 7,
+        "proposed_compaction": 3,
+        "committed_compaction": 3,
+        "proposed_platform_window": 1,
+        "committed_platform_window": 1,
+        "completion_changed_pallet": 9,
+        "proposed_conditional_assembly": 18,
+        "committed_conditional_assembly": 18,
+        "assembly_path_allowance_used": 18,
+        "assembly_path_allowance_exhausted": 1,
+        "proposed_platform_suffix": 4,
+        "completion_whole_candidates": 6,
+        "completion_certification_rejected": 1,
+        "suffix_check_inspected_source": 1,
+        "proposed_construction_archive": 3,
+        "committed_construction_archive": 2,
+        "completion_exact_cache_hit": 2,
+        "suffix_check_invalidated_scopes": 2,
+        "suffix_check_current_scopes": 2,
+        "committed_platform_suffix": 1
+      },
+      "commits": [
+        {
+          "source": "compaction",
+          "winning_tier": 2,
+          "before": 2751,
+          "after": 2748
+        },
+        {
+          "source": "compaction",
+          "winning_tier": 2,
+          "before": 2748,
+          "after": 2743
+        },
+        {
+          "source": "compaction",
+          "winning_tier": 12,
+          "before": [
+            [
+              0.0005106466,
+              0.0009669031,
+              0.0007253565,
+              0.018228
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "after": [
+            [
+              0.0004866183,
+              0.0009188465,
+              0.0009132442,
+              0.009095
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "source": "platform_window",
+          "winning_tier": 2,
+          "before": 2743,
+          "after": 2717
+        },
+        {
+          "source": "conditional_assembly",
+          "winning_tier": 2,
+          "before": 2717,
+          "after": 2629
+        },
+        {
+          "source": "conditional_assembly",
+          "winning_tier": 2,
+          "before": 2629,
+          "after": 2602
+        },
+        {
+          "source": "conditional_assembly",
+          "winning_tier": 2,
+          "before": 2602,
+          "after": 2587
+        },
+        {
+          "source": "conditional_assembly",
+          "winning_tier": 2,
+          "before": 2587,
+          "after": 2584
+        },
+        {
+          "source": "conditional_assembly",
+          "winning_tier": 2,
+          "before": 2584,
+          "after": 2582
+        },
+        {
+          "source": "conditional_assembly",
+          "winning_tier": 2,
+          "before": 2582,
+          "after": 2579
+        },
+        {
+          "source": "conditional_assembly",
+          "winning_tier": 2,
+          "before": 2588,
+          "after": 2584
+        },
+        {
+          "source": "conditional_assembly",
+          "winning_tier": 2,
+          "before": 2588,
+          "after": 2584
+        },
+        {
+          "source": "conditional_assembly",
+          "winning_tier": 2,
+          "before": 2603,
+          "after": 2468
+        },
+        {
+          "source": "conditional_assembly",
+          "winning_tier": 2,
+          "before": 2468,
+          "after": 2415
+        },
+        {
+          "source": "construction_archive",
+          "winning_tier": 2,
+          "before": 2579,
+          "after": 2415
+        },
+        {
+          "source": "conditional_assembly",
+          "winning_tier": 2,
+          "before": 2464,
+          "after": 2432
+        }
+      ]
+    },
+    "execution_model": "fixed_pose_carton_tool_transition_v1",
+    "floor_model": "elevated_aligned_unbraced_column_v1",
+    "source_digest": "cf46fee315a6c7f37e23ffd8d39da5dc7f7b0caaa12ae4ff3ad9092c0efb5114",
+    "effective_settings_sha256": "9b15fb3cc65177f6aa0266e0c7c35d4614283751fecc83b3d63ec62dee4bb695",
+    "effective_input_sha256": "0afeee26d0ae4c091c451965a1a8fdde861fea103f273599dc575ca9673b318e",
+    "complete_quality_key": [
+      0,
+      1,
+      2427,
+      2427,
+      1180,
+      1180,
+      0.0,
+      0.122325853,
+      -2.78132867,
+      1,
+      -0.99743,
+      -0.99074,
+      [
+        [
+          0.0018698188,
+          0.00191246,
+          0.0004306601,
+          0.037756
+        ]
+      ]
+    ],
+    "floor_errors": [],
+    "used_height_utilization": 0.671184070167121,
+    "transition_selection_cache": {
+      "model": "exact_prefix_geometry_v1",
+      "hits": 2916,
+      "misses": 2879,
+      "entries": 2879,
+      "limit": 4096,
+      "clearance_model": "exact_sweep_pair_v1",
+      "clearance_hits": 188780,
+      "clearance_misses": 74302,
+      "clearance_entries": 32768,
+      "clearance_limit": 32768
+    }
+  },
+  "delivery_batches": [
+    {
+      "order_id": "O006",
+      "quantity": 12
+    },
+    {
+      "order_id": "O003",
+      "quantity": 8
+    },
+    {
+      "order_id": "O005",
+      "quantity": 2
+    },
+    {
+      "order_id": "O004",
+      "quantity": 5
+    },
+    {
+      "order_id": "O002",
+      "quantity": 3
+    },
+    {
+      "order_id": "O001",
+      "quantity": 6
+    }
+  ],
+  "pallets": [
+    {
+      "pallet_id": 1,
+      "used_height": 1180,
+      "box_count": 36,
+      "fixed_space_utilization": 0.527998,
+      "occupied_height_utilization": 0.671184,
+      "volume_center_xy": [
+        650,
+        502.434458
+      ],
+      "horizontal_volume_balance": 0.086483,
+      "average_support_ratio": 0.997428,
+      "average_load_path_support_ratio": 0.990741,
+      "average_interlock_score": 0.285714,
+      "maximum_backfill_depth": 40,
+      "maximum_robot_access_risk": 3.283333,
+      "average_robot_access_risk": 0.335032,
+      "delivery_batches": [
+        {
+          "order_id": "O006",
+          "quantity": 12
+        },
+        {
+          "order_id": "O003",
+          "quantity": 8
+        },
+        {
+          "order_id": "O005",
+          "quantity": 2
+        },
+        {
+          "order_id": "O004",
+          "quantity": 5
+        },
+        {
+          "order_id": "O002",
+          "quantity": 3
+        },
+        {
+          "order_id": "O001",
+          "quantity": 6
+        }
+      ],
+      "placements": [
+        {
+          "sequence": 1,
+          "order_id": "O006",
+          "box_index": 1,
+          "origin": [
+            118.489028,
+            0,
+            0
+          ],
+          "center": [
+            253.489028,
+            275,
+            170
+          ],
+          "top_center": [
+            253.489028,
+            275,
+            340
+          ],
+          "bottom_center": [
+            253.489028,
+            275,
+            0
+          ],
+          "placement_pose": [
+            253.489028,
+            275,
+            340,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            253.489028,
+            275,
+            544,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            270,
+            550,
+            340
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              118.489028,
+              0
+            ],
+            "size_xy": [
+              270,
+              550
+            ],
+            "minimum_tool_bottom_z": 360
+          }
+        },
+        {
+          "sequence": 2,
+          "order_id": "O006",
+          "box_index": 2,
+          "origin": [
+            388.489028,
+            0,
+            0
+          ],
+          "center": [
+            523.489028,
+            275,
+            170
+          ],
+          "top_center": [
+            523.489028,
+            275,
+            340
+          ],
+          "bottom_center": [
+            523.489028,
+            275,
+            0
+          ],
+          "placement_pose": [
+            523.489028,
+            275,
+            340,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            631.489028,
+            275,
+            544,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            270,
+            550,
+            340
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              388.489028,
+              0
+            ],
+            "size_xy": [
+              270,
+              550
+            ],
+            "minimum_tool_bottom_z": 360
+          }
+        },
+        {
+          "sequence": 3,
+          "order_id": "O006",
+          "box_index": 3,
+          "origin": [
+            658.489028,
+            0,
+            0
+          ],
+          "center": [
+            793.489028,
+            275,
+            170
+          ],
+          "top_center": [
+            793.489028,
+            275,
+            340
+          ],
+          "bottom_center": [
+            793.489028,
+            275,
+            0
+          ],
+          "placement_pose": [
+            793.489028,
+            275,
+            340,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            901.489028,
+            275,
+            544,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            270,
+            550,
+            340
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              658.489028,
+              0
+            ],
+            "size_xy": [
+              270,
+              550
+            ],
+            "minimum_tool_bottom_z": 360
+          }
+        },
+        {
+          "sequence": 4,
+          "order_id": "O006",
+          "box_index": 5,
+          "origin": [
+            118.489028,
+            550,
+            0
+          ],
+          "center": [
+            253.489028,
+            825,
+            170
+          ],
+          "top_center": [
+            253.489028,
+            825,
+            340
+          ],
+          "bottom_center": [
+            253.489028,
+            825,
+            0
+          ],
+          "placement_pose": [
+            253.489028,
+            825,
+            340,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            253.489028,
+            1045,
+            544,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            270,
+            550,
+            340
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              118.489028,
+              550
+            ],
+            "size_xy": [
+              270,
+              550
+            ],
+            "minimum_tool_bottom_z": 360
+          }
+        },
+        {
+          "sequence": 5,
+          "order_id": "O006",
+          "box_index": 6,
+          "origin": [
+            388.489028,
+            550,
+            0
+          ],
+          "center": [
+            523.489028,
+            825,
+            170
+          ],
+          "top_center": [
+            523.489028,
+            825,
+            340
+          ],
+          "bottom_center": [
+            523.489028,
+            825,
+            0
+          ],
+          "placement_pose": [
+            523.489028,
+            825,
+            340,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            631.489028,
+            1045,
+            544,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            270,
+            550,
+            340
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              388.489028,
+              550
+            ],
+            "size_xy": [
+              270,
+              550
+            ],
+            "minimum_tool_bottom_z": 360
+          }
+        },
+        {
+          "sequence": 6,
+          "order_id": "O006",
+          "box_index": 4,
+          "origin": [
+            928.489028,
+            0,
+            0
+          ],
+          "center": [
+            1063.489028,
+            275,
+            170
+          ],
+          "top_center": [
+            1063.489028,
+            275,
+            340
+          ],
+          "bottom_center": [
+            1063.489028,
+            275,
+            0
+          ],
+          "placement_pose": [
+            1063.489028,
+            275,
+            340,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            1171.489028,
+            275,
+            544,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            270,
+            550,
+            340
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              928.489028,
+              0
+            ],
+            "size_xy": [
+              270,
+              550
+            ],
+            "minimum_tool_bottom_z": 360
+          }
+        },
+        {
+          "sequence": 7,
+          "order_id": "O006",
+          "box_index": 7,
+          "origin": [
+            658.489028,
+            550,
+            0
+          ],
+          "center": [
+            793.489028,
+            825,
+            170
+          ],
+          "top_center": [
+            793.489028,
+            825,
+            340
+          ],
+          "bottom_center": [
+            793.489028,
+            825,
+            0
+          ],
+          "placement_pose": [
+            793.489028,
+            825,
+            340,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            901.489028,
+            1045,
+            544,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            270,
+            550,
+            340
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              658.489028,
+              550
+            ],
+            "size_xy": [
+              270,
+              550
+            ],
+            "minimum_tool_bottom_z": 360
+          }
+        },
+        {
+          "sequence": 8,
+          "order_id": "O006",
+          "box_index": 8,
+          "origin": [
+            928.489028,
+            550,
+            0
+          ],
+          "center": [
+            1063.489028,
+            825,
+            170
+          ],
+          "top_center": [
+            1063.489028,
+            825,
+            340
+          ],
+          "bottom_center": [
+            1063.489028,
+            825,
+            0
+          ],
+          "placement_pose": [
+            1063.489028,
+            825,
+            340,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            1171.489028,
+            1045,
+            544,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            270,
+            550,
+            340
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              928.489028,
+              550
+            ],
+            "size_xy": [
+              270,
+              550
+            ],
+            "minimum_tool_bottom_z": 360
+          }
+        },
+        {
+          "sequence": 9,
+          "order_id": "O006",
+          "box_index": 9,
+          "origin": [
+            118.489028,
+            10,
+            340
+          ],
+          "center": [
+            393.489028,
+            145,
+            510
+          ],
+          "top_center": [
+            393.489028,
+            145,
+            680
+          ],
+          "bottom_center": [
+            393.489028,
+            145,
+            340
+          ],
+          "placement_pose": [
+            393.489028,
+            145,
+            680,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            393.489028,
+            145,
+            884,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            550,
+            270,
+            340
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 1.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              118.489028,
+              10
+            ],
+            "size_xy": [
+              550,
+              270
+            ],
+            "minimum_tool_bottom_z": 700
+          }
+        },
+        {
+          "sequence": 10,
+          "order_id": "O006",
+          "box_index": 10,
+          "origin": [
+            118.489028,
+            280,
+            340
+          ],
+          "center": [
+            393.489028,
+            415,
+            510
+          ],
+          "top_center": [
+            393.489028,
+            415,
+            680
+          ],
+          "bottom_center": [
+            393.489028,
+            415,
+            340
+          ],
+          "placement_pose": [
+            393.489028,
+            415,
+            680,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            393.489028,
+            523,
+            884,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            550,
+            270,
+            340
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 1.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              118.489028,
+              280
+            ],
+            "size_xy": [
+              550,
+              270
+            ],
+            "minimum_tool_bottom_z": 700
+          }
+        },
+        {
+          "sequence": 11,
+          "order_id": "O006",
+          "box_index": 11,
+          "origin": [
+            118.489028,
+            550,
+            340
+          ],
+          "center": [
+            393.489028,
+            685,
+            510
+          ],
+          "top_center": [
+            393.489028,
+            685,
+            680
+          ],
+          "bottom_center": [
+            393.489028,
+            685,
+            340
+          ],
+          "placement_pose": [
+            393.489028,
+            685,
+            680,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            393.489028,
+            793,
+            884,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            550,
+            270,
+            340
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 1.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              118.489028,
+              550
+            ],
+            "size_xy": [
+              550,
+              270
+            ],
+            "minimum_tool_bottom_z": 700
+          }
+        },
+        {
+          "sequence": 12,
+          "order_id": "O006",
+          "box_index": 12,
+          "origin": [
+            118.489028,
+            820,
+            340
+          ],
+          "center": [
+            393.489028,
+            955,
+            510
+          ],
+          "top_center": [
+            393.489028,
+            955,
+            680
+          ],
+          "bottom_center": [
+            393.489028,
+            955,
+            340
+          ],
+          "placement_pose": [
+            393.489028,
+            955,
+            680,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            393.489028,
+            1063,
+            884,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            550,
+            270,
+            340
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 1.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              118.489028,
+              820
+            ],
+            "size_xy": [
+              550,
+              270
+            ],
+            "minimum_tool_bottom_z": 700
+          }
+        },
+        {
+          "sequence": 13,
+          "order_id": "O003",
+          "box_index": 1,
+          "origin": [
+            668.489028,
+            0,
+            340
+          ],
+          "center": [
+            938.489028,
+            100,
+            490
+          ],
+          "top_center": [
+            938.489028,
+            100,
+            640
+          ],
+          "bottom_center": [
+            938.489028,
+            100,
+            340
+          ],
+          "placement_pose": [
+            938.489028,
+            100,
+            640,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            1154.489028,
+            100,
+            820,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            540,
+            200,
+            300
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 0.981481,
+          "load_path_support_ratio": 0.981481,
+          "interlock_score": 0.2,
+          "robot_access_risk": 0.333333,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              668.489028,
+              0
+            ],
+            "size_xy": [
+              540,
+              200
+            ],
+            "minimum_tool_bottom_z": 660
+          }
+        },
+        {
+          "sequence": 14,
+          "order_id": "O003",
+          "box_index": 2,
+          "origin": [
+            668.489028,
+            200,
+            340
+          ],
+          "center": [
+            938.489028,
+            300,
+            490
+          ],
+          "top_center": [
+            938.489028,
+            300,
+            640
+          ],
+          "bottom_center": [
+            938.489028,
+            300,
+            340
+          ],
+          "placement_pose": [
+            938.489028,
+            300,
+            640,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            1154.489028,
+            380,
+            820,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            540,
+            200,
+            300
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 0.981481,
+          "load_path_support_ratio": 0.981481,
+          "interlock_score": 0.2,
+          "robot_access_risk": 0.333333,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              668.489028,
+              200
+            ],
+            "size_xy": [
+              540,
+              200
+            ],
+            "minimum_tool_bottom_z": 660
+          }
+        },
+        {
+          "sequence": 15,
+          "order_id": "O003",
+          "box_index": 3,
+          "origin": [
+            668.489028,
+            400,
+            340
+          ],
+          "center": [
+            938.489028,
+            500,
+            490
+          ],
+          "top_center": [
+            938.489028,
+            500,
+            640
+          ],
+          "bottom_center": [
+            938.489028,
+            500,
+            340
+          ],
+          "placement_pose": [
+            938.489028,
+            500,
+            640,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            1154.489028,
+            580,
+            820,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            540,
+            200,
+            300
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 0.981481,
+          "load_path_support_ratio": 0.981481,
+          "interlock_score": 0.4,
+          "robot_access_risk": 0.333333,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              668.489028,
+              400
+            ],
+            "size_xy": [
+              540,
+              200
+            ],
+            "minimum_tool_bottom_z": 660
+          }
+        },
+        {
+          "sequence": 16,
+          "order_id": "O003",
+          "box_index": 4,
+          "origin": [
+            668.489028,
+            600,
+            340
+          ],
+          "center": [
+            938.489028,
+            700,
+            490
+          ],
+          "top_center": [
+            938.489028,
+            700,
+            640
+          ],
+          "bottom_center": [
+            938.489028,
+            700,
+            340
+          ],
+          "placement_pose": [
+            938.489028,
+            700,
+            640,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            1154.489028,
+            780,
+            820,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            540,
+            200,
+            300
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 0.981481,
+          "load_path_support_ratio": 0.981481,
+          "interlock_score": 0.2,
+          "robot_access_risk": 0.333333,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              668.489028,
+              600
+            ],
+            "size_xy": [
+              540,
+              200
+            ],
+            "minimum_tool_bottom_z": 660
+          }
+        },
+        {
+          "sequence": 17,
+          "order_id": "O003",
+          "box_index": 5,
+          "origin": [
+            668.489028,
+            800,
+            340
+          ],
+          "center": [
+            938.489028,
+            900,
+            490
+          ],
+          "top_center": [
+            938.489028,
+            900,
+            640
+          ],
+          "bottom_center": [
+            938.489028,
+            900,
+            340
+          ],
+          "placement_pose": [
+            938.489028,
+            900,
+            640,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            1154.489028,
+            980,
+            820,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            540,
+            200,
+            300
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 0.981481,
+          "load_path_support_ratio": 0.981481,
+          "interlock_score": 0.2,
+          "robot_access_risk": 0.333333,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              668.489028,
+              800
+            ],
+            "size_xy": [
+              540,
+              200
+            ],
+            "minimum_tool_bottom_z": 660
+          }
+        },
+        {
+          "sequence": 18,
+          "order_id": "O003",
+          "box_index": 6,
+          "origin": [
+            668.489028,
+            0,
+            640
+          ],
+          "center": [
+            938.489028,
+            100,
+            790
+          ],
+          "top_center": [
+            938.489028,
+            100,
+            940
+          ],
+          "bottom_center": [
+            938.489028,
+            100,
+            640
+          ],
+          "placement_pose": [
+            938.489028,
+            100,
+            940,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            1154.489028,
+            100,
+            1120,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            540,
+            200,
+            300
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 0.981481,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              668.489028,
+              0
+            ],
+            "size_xy": [
+              540,
+              200
+            ],
+            "minimum_tool_bottom_z": 960
+          }
+        },
+        {
+          "sequence": 19,
+          "order_id": "O003",
+          "box_index": 7,
+          "origin": [
+            668.489028,
+            200,
+            640
+          ],
+          "center": [
+            938.489028,
+            300,
+            790
+          ],
+          "top_center": [
+            938.489028,
+            300,
+            940
+          ],
+          "bottom_center": [
+            938.489028,
+            300,
+            640
+          ],
+          "placement_pose": [
+            938.489028,
+            300,
+            940,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            1154.489028,
+            380,
+            1120,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            540,
+            200,
+            300
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 0.981481,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              668.489028,
+              200
+            ],
+            "size_xy": [
+              540,
+              200
+            ],
+            "minimum_tool_bottom_z": 960
+          }
+        },
+        {
+          "sequence": 20,
+          "order_id": "O003",
+          "box_index": 8,
+          "origin": [
+            668.489028,
+            400,
+            640
+          ],
+          "center": [
+            938.489028,
+            500,
+            790
+          ],
+          "top_center": [
+            938.489028,
+            500,
+            940
+          ],
+          "bottom_center": [
+            938.489028,
+            500,
+            640
+          ],
+          "placement_pose": [
+            938.489028,
+            500,
+            940,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            1154.489028,
+            580,
+            1120,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            540,
+            200,
+            300
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 0.981481,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              668.489028,
+              400
+            ],
+            "size_xy": [
+              540,
+              200
+            ],
+            "minimum_tool_bottom_z": 960
+          }
+        },
+        {
+          "sequence": 21,
+          "order_id": "O005",
+          "box_index": 1,
+          "origin": [
+            118.489028,
+            10,
+            680
+          ],
+          "center": [
+            353.489028,
+            180,
+            835
+          ],
+          "top_center": [
+            353.489028,
+            180,
+            990
+          ],
+          "bottom_center": [
+            353.489028,
+            180,
+            680
+          ],
+          "placement_pose": [
+            353.489028,
+            180,
+            990,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            165.489028,
+            180,
+            1176,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            470,
+            340,
+            310
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.2,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              118.489028,
+              10
+            ],
+            "size_xy": [
+              470,
+              340
+            ],
+            "minimum_tool_bottom_z": 1010
+          }
+        },
+        {
+          "sequence": 22,
+          "order_id": "O005",
+          "box_index": 2,
+          "origin": [
+            118.489028,
+            350,
+            680
+          ],
+          "center": [
+            353.489028,
+            520,
+            835
+          ],
+          "top_center": [
+            353.489028,
+            520,
+            990
+          ],
+          "bottom_center": [
+            353.489028,
+            520,
+            680
+          ],
+          "placement_pose": [
+            353.489028,
+            520,
+            990,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            165.489028,
+            656,
+            1176,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            470,
+            340,
+            310
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.2,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              118.489028,
+              350
+            ],
+            "size_xy": [
+              470,
+              340
+            ],
+            "minimum_tool_bottom_z": 1010
+          }
+        },
+        {
+          "sequence": 23,
+          "order_id": "O004",
+          "box_index": 1,
+          "origin": [
+            668.489028,
+            620,
+            640
+          ],
+          "center": [
+            778.489028,
+            700,
+            710
+          ],
+          "top_center": [
+            778.489028,
+            700,
+            780
+          ],
+          "bottom_center": [
+            778.489028,
+            700,
+            640
+          ],
+          "placement_pose": [
+            778.489028,
+            700,
+            780,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            866.489028,
+            764,
+            864,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            220,
+            160,
+            140
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 0.981481,
+          "interlock_score": 0.0,
+          "robot_access_risk": 3.283333,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              628.489028,
+              600
+            ],
+            "size_xy": [
+              300,
+              200
+            ],
+            "minimum_tool_bottom_z": 800
+          }
+        },
+        {
+          "sequence": 24,
+          "order_id": "O004",
+          "box_index": 3,
+          "origin": [
+            668.489028,
+            780,
+            640
+          ],
+          "center": [
+            748.489028,
+            890,
+            710
+          ],
+          "top_center": [
+            748.489028,
+            890,
+            780
+          ],
+          "bottom_center": [
+            748.489028,
+            890,
+            640
+          ],
+          "placement_pose": [
+            748.489028,
+            890,
+            780,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            812.489028,
+            978,
+            864,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            160,
+            220,
+            140
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 0.981481,
+          "interlock_score": 0.2,
+          "robot_access_risk": 0.7,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              648.489028,
+              740
+            ],
+            "size_xy": [
+              200,
+              300
+            ],
+            "minimum_tool_bottom_z": 800
+          }
+        },
+        {
+          "sequence": 25,
+          "order_id": "O004",
+          "box_index": 2,
+          "origin": [
+            888.489028,
+            620,
+            640
+          ],
+          "center": [
+            998.489028,
+            700,
+            710
+          ],
+          "top_center": [
+            998.489028,
+            700,
+            780
+          ],
+          "bottom_center": [
+            998.489028,
+            700,
+            640
+          ],
+          "placement_pose": [
+            998.489028,
+            700,
+            780,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            1086.489028,
+            764,
+            864,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            220,
+            160,
+            140
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 0.981481,
+          "interlock_score": 0.0,
+          "robot_access_risk": 2.630208,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              848.489028,
+              600
+            ],
+            "size_xy": [
+              300,
+              200
+            ],
+            "minimum_tool_bottom_z": 800
+          }
+        },
+        {
+          "sequence": 26,
+          "order_id": "O004",
+          "box_index": 4,
+          "origin": [
+            828.489028,
+            780,
+            640
+          ],
+          "center": [
+            908.489028,
+            890,
+            710
+          ],
+          "top_center": [
+            908.489028,
+            890,
+            780
+          ],
+          "bottom_center": [
+            908.489028,
+            890,
+            640
+          ],
+          "placement_pose": [
+            908.489028,
+            890,
+            780,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            972.489028,
+            978,
+            864,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            160,
+            220,
+            140
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 0.981481,
+          "interlock_score": 0.2,
+          "robot_access_risk": 0.7,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              808.489028,
+              740
+            ],
+            "size_xy": [
+              200,
+              300
+            ],
+            "minimum_tool_bottom_z": 800
+          }
+        },
+        {
+          "sequence": 27,
+          "order_id": "O004",
+          "box_index": 5,
+          "origin": [
+            988.489028,
+            780,
+            640
+          ],
+          "center": [
+            1068.489028,
+            890,
+            710
+          ],
+          "top_center": [
+            1068.489028,
+            890,
+            780
+          ],
+          "bottom_center": [
+            1068.489028,
+            890,
+            640
+          ],
+          "placement_pose": [
+            1068.489028,
+            890,
+            780,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            1132.489028,
+            978,
+            864,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            160,
+            220,
+            140
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 0.981481,
+          "interlock_score": 0.2,
+          "robot_access_risk": 0.7,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              968.489028,
+              740
+            ],
+            "size_xy": [
+              200,
+              300
+            ],
+            "minimum_tool_bottom_z": 800
+          }
+        },
+        {
+          "sequence": 28,
+          "order_id": "O002",
+          "box_index": 1,
+          "origin": [
+            118.489028,
+            690,
+            680
+          ],
+          "center": [
+            293.489028,
+            835,
+            760
+          ],
+          "top_center": [
+            293.489028,
+            835,
+            840
+          ],
+          "bottom_center": [
+            293.489028,
+            835,
+            680
+          ],
+          "placement_pose": [
+            293.489028,
+            835,
+            840,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            293.489028,
+            951,
+            936,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            350,
+            290,
+            160
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.2,
+          "robot_access_risk": 2.166667,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              118.489028,
+              690
+            ],
+            "size_xy": [
+              350,
+              290
+            ],
+            "minimum_tool_bottom_z": 860
+          }
+        },
+        {
+          "sequence": 29,
+          "order_id": "O002",
+          "box_index": 2,
+          "origin": [
+            668.489028,
+            620,
+            780
+          ],
+          "center": [
+            843.489028,
+            765,
+            860
+          ],
+          "top_center": [
+            843.489028,
+            765,
+            940
+          ],
+          "bottom_center": [
+            843.489028,
+            765,
+            780
+          ],
+          "placement_pose": [
+            843.489028,
+            765,
+            940,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            983.489028,
+            881,
+            1036,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            350,
+            290,
+            160
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 0.981481,
+          "interlock_score": 0.4,
+          "robot_access_risk": 0.214286,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              668.489028,
+              620
+            ],
+            "size_xy": [
+              350,
+              290
+            ],
+            "minimum_tool_bottom_z": 960
+          }
+        },
+        {
+          "sequence": 30,
+          "order_id": "O002",
+          "box_index": 3,
+          "origin": [
+            118.489028,
+            690,
+            840
+          ],
+          "center": [
+            293.489028,
+            835,
+            920
+          ],
+          "top_center": [
+            293.489028,
+            835,
+            1000
+          ],
+          "bottom_center": [
+            293.489028,
+            835,
+            840
+          ],
+          "placement_pose": [
+            293.489028,
+            835,
+            1000,
+            0,
+            0,
+            0
+          ],
+          "transition_pose": [
+            293.489028,
+            951,
+            1096,
+            0,
+            0,
+            0
+          ],
+          "size": [
+            350,
+            290,
+            160
+          ],
+          "rotation_z_deg": 0,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              118.489028,
+              690
+            ],
+            "size_xy": [
+              350,
+              290
+            ],
+            "minimum_tool_bottom_z": 1020
+          }
+        },
+        {
+          "sequence": 31,
+          "order_id": "O001",
+          "box_index": 1,
+          "origin": [
+            668.489028,
+            0,
+            940
+          ],
+          "center": [
+            778.489028,
+            300,
+            1000
+          ],
+          "top_center": [
+            778.489028,
+            300,
+            1060
+          ],
+          "bottom_center": [
+            778.489028,
+            300,
+            940
+          ],
+          "placement_pose": [
+            778.489028,
+            300,
+            1060,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            778.489028,
+            300,
+            1132,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            220,
+            600,
+            120
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 0.981481,
+          "interlock_score": 0.4,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              668.489028,
+              0
+            ],
+            "size_xy": [
+              220,
+              600
+            ],
+            "minimum_tool_bottom_z": 1080
+          }
+        },
+        {
+          "sequence": 32,
+          "order_id": "O001",
+          "box_index": 2,
+          "origin": [
+            888.489028,
+            0,
+            940
+          ],
+          "center": [
+            998.489028,
+            300,
+            1000
+          ],
+          "top_center": [
+            998.489028,
+            300,
+            1060
+          ],
+          "bottom_center": [
+            998.489028,
+            300,
+            940
+          ],
+          "placement_pose": [
+            998.489028,
+            300,
+            1060,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            1086.489028,
+            300,
+            1132,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            220,
+            600,
+            120
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 0.981481,
+          "interlock_score": 0.4,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              888.489028,
+              0
+            ],
+            "size_xy": [
+              220,
+              600
+            ],
+            "minimum_tool_bottom_z": 1080
+          }
+        },
+        {
+          "sequence": 33,
+          "order_id": "O001",
+          "box_index": 3,
+          "origin": [
+            118.489028,
+            90,
+            990
+          ],
+          "center": [
+            228.489028,
+            390,
+            1050
+          ],
+          "top_center": [
+            228.489028,
+            390,
+            1110
+          ],
+          "bottom_center": [
+            228.489028,
+            390,
+            990
+          ],
+          "placement_pose": [
+            228.489028,
+            390,
+            1110,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            228.489028,
+            150,
+            1182,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            220,
+            600,
+            120
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.2,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              118.489028,
+              90
+            ],
+            "size_xy": [
+              220,
+              600
+            ],
+            "minimum_tool_bottom_z": 1130
+          }
+        },
+        {
+          "sequence": 34,
+          "order_id": "O001",
+          "box_index": 4,
+          "origin": [
+            338.489028,
+            90,
+            990
+          ],
+          "center": [
+            448.489028,
+            390,
+            1050
+          ],
+          "top_center": [
+            448.489028,
+            390,
+            1110
+          ],
+          "bottom_center": [
+            448.489028,
+            390,
+            990
+          ],
+          "placement_pose": [
+            448.489028,
+            390,
+            1110,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            536.489028,
+            150,
+            1182,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            220,
+            600,
+            120
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 1.0,
+          "interlock_score": 0.2,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              338.489028,
+              90
+            ],
+            "size_xy": [
+              220,
+              600
+            ],
+            "minimum_tool_bottom_z": 1130
+          }
+        },
+        {
+          "sequence": 35,
+          "order_id": "O001",
+          "box_index": 5,
+          "origin": [
+            668.489028,
+            0,
+            1060
+          ],
+          "center": [
+            778.489028,
+            300,
+            1120
+          ],
+          "top_center": [
+            778.489028,
+            300,
+            1180
+          ],
+          "bottom_center": [
+            778.489028,
+            300,
+            1060
+          ],
+          "placement_pose": [
+            778.489028,
+            300,
+            1180,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            778.489028,
+            300,
+            1252,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            220,
+            600,
+            120
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 0.981481,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              668.489028,
+              0
+            ],
+            "size_xy": [
+              220,
+              600
+            ],
+            "minimum_tool_bottom_z": 1200
+          }
+        },
+        {
+          "sequence": 36,
+          "order_id": "O001",
+          "box_index": 6,
+          "origin": [
+            888.489028,
+            0,
+            1060
+          ],
+          "center": [
+            998.489028,
+            300,
+            1120
+          ],
+          "top_center": [
+            998.489028,
+            300,
+            1180
+          ],
+          "bottom_center": [
+            998.489028,
+            300,
+            1060
+          ],
+          "placement_pose": [
+            998.489028,
+            300,
+            1180,
+            0,
+            0,
+            90
+          ],
+          "transition_pose": [
+            1086.489028,
+            300,
+            1252,
+            0,
+            0,
+            90
+          ],
+          "size": [
+            220,
+            600,
+            120
+          ],
+          "rotation_z_deg": 90,
+          "support_ratio": 1.0,
+          "load_path_support_ratio": 0.981481,
+          "interlock_score": 0.0,
+          "robot_access_risk": 0.0,
+          "gripper_approach_envelope": {
+            "origin_xy": [
+              888.489028,
+              0
+            ],
+            "size_xy": [
+              220,
+              600
+            ],
+            "minimum_tool_bottom_z": 1200
+          }
+        }
+      ]
+    }
+  ]
+}

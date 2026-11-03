@@ -1,0 +1,134 @@
+{
+  "rounds": 3,
+  "cases": [
+    {
+      "case": "case_01",
+      "baseline_seconds": 66.86210729999999,
+      "candidate_seconds": 67.3680796,
+      "ratio": 1.0075673998387427,
+      "timing_pass": true,
+      "identical_geometry": true,
+      "accepted_quality_pass": true,
+      "pallets": 3,
+      "heights": [
+        1060.0,
+        1265.0,
+        860.0
+      ],
+      "accepted_geometry_equal": true
+    },
+    {
+      "case": "case_02",
+      "baseline_seconds": 79.7391119,
+      "candidate_seconds": 79.4676102,
+      "ratio": 0.9965951251082343,
+      "timing_pass": true,
+      "identical_geometry": true,
+      "accepted_quality_pass": true,
+      "pallets": 3,
+      "heights": [
+        1100.0,
+        905.0,
+        725.0
+      ],
+      "accepted_geometry_equal": true
+    },
+    {
+      "case": "case_03",
+      "baseline_seconds": 14.9951087,
+      "candidate_seconds": 14.9234052,
+      "ratio": 0.995218207387853,
+      "timing_pass": true,
+      "identical_geometry": true,
+      "accepted_quality_pass": true,
+      "pallets": 2,
+      "heights": [
+        580.0,
+        680.0
+      ],
+      "accepted_geometry_equal": true
+    },
+    {
+      "case": "case_04",
+      "baseline_seconds": 1.6214998999999999,
+      "candidate_seconds": 1.6215414,
+      "ratio": 1.000025593587764,
+      "timing_pass": true,
+      "identical_geometry": true,
+      "accepted_quality_pass": true,
+      "pallets": 1,
+      "heights": [
+        320.0
+      ],
+      "accepted_geometry_equal": true
+    },
+    {
+      "case": "case_05",
+      "baseline_seconds": 90.76340090000001,
+      "candidate_seconds": 92.732179,
+      "ratio": 1.0216913213969265,
+      "timing_pass": true,
+      "identical_geometry": true,
+      "accepted_quality_pass": true,
+      "pallets": 5,
+      "heights": [
+        1400.0,
+        900.0,
+        1500.0,
+        1465.0,
+        1040.0
+      ],
+      "accepted_geometry_equal": true
+    },
+    {
+      "case": "case_06",
+      "baseline_seconds": 49.603301699999996,
+      "candidate_seconds": 49.833261400000005,
+      "ratio": 1.0046359756733696,
+      "timing_pass": true,
+      "identical_geometry": true,
+      "accepted_quality_pass": true,
+      "pallets": 3,
+      "heights": [
+        1460.0,
+        1500.0,
+        1385.0
+      ],
+      "accepted_geometry_equal": true
+    },
+    {
+      "case": "case_07",
+      "baseline_seconds": 83.7628282,
+      "candidate_seconds": 79.1078953,
+      "ratio": 0.9444272238649172,
+      "timing_pass": true,
+      "identical_geometry": true,
+      "accepted_quality_pass": true,
+      "pallets": 4,
+      "heights": [
+        1250.0,
+        1350.0,
+        1305.0,
+        275.0
+      ],
+      "accepted_geometry_equal": true
+    },
+    {
+      "case": "case_08",
+      "baseline_seconds": 17.1689295,
+      "candidate_seconds": 17.6585673,
+      "ratio": 1.0285188310663167,
+      "timing_pass": true,
+      "identical_geometry": true,
+      "accepted_quality_pass": true,
+      "pallets": 1,
+      "heights": [
+        1180.0
+      ],
+      "accepted_geometry_equal": true
+    }
+  ],
+  "median_ratio": 1.002330784630567,
+  "passed": true,
+  "prior_exceptions": "Original strict baseline: case_03 +11.27%, case_04 +22.87%; previously approved exceptions retained, not reset."
+}

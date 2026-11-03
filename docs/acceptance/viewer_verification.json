@@ -1,0 +1,66 @@
+{
+  "launch": {
+    "automatic_service": true,
+    "planned": true,
+    "errors": []
+  },
+  "scenes": [
+    {
+      "case": "case_01",
+      "pallets": 3,
+      "renderer": "Direct3D 11",
+      "keyboard": true,
+      "images_nonempty": true
+    },
+    {
+      "case": "case_02",
+      "pallets": 3,
+      "renderer": "Direct3D 11",
+      "keyboard": true,
+      "images_nonempty": true
+    },
+    {
+      "case": "case_03",
+      "pallets": 2,
+      "renderer": "Direct3D 11",
+      "keyboard": true,
+      "images_nonempty": true
+    },
+    {
+      "case": "case_04",
+      "pallets": 1,
+      "renderer": "Direct3D 11",
+      "keyboard": true,
+      "images_nonempty": true
+    },
+    {
+      "case": "case_05",
+      "pallets": 5,
+      "renderer": "Direct3D 11",
+      "keyboard": true,
+      "images_nonempty": true
+    },
+    {
+      "case": "case_06",
+      "pallets": 3,
+      "renderer": "Direct3D 11",
+      "keyboard": true,
+      "images_nonempty": true
+    },
+    {
+      "case": "case_07",
+      "pallets": 4,
+      "renderer": "Direct3D 11",
+      "keyboard": true,
+      "images_nonempty": true
+    },
+    {
+      "case": "case_08",
+      "pallets": 1,
+      "renderer": "Direct3D 11",
+      "keyboard": true,
+      "images_nonempty": true
+    }
+  ],
+  "native_focus_passed": true
+}
