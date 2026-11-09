@@ -26,6 +26,8 @@ assert not validate_result(load_result(payload))
 
 Windows 并行规划的调用脚本需要 `if __name__ == '__main__':` 保护。完整示例见 examples/library_call.py。`analyze_order` 只做单层/整层偏好预分析，不产生完整执行方案。`load_result` 保留历史结果事实；读取成功不表示旧结果通过现行验收，仍需 `validate_result`。该接口验证硬约束，不把任意导入垛型自动认定为质量已获认可；结构底线和完整质量比较由规划器另行执行。
 
+`hybrid` 规划在启用紧凑化时会尝试有界的相邻垛合并。发生平层余箱合垛时，可在结果 `quality.decision_summary` 中以 `capped_deck_merge` 识别该候选来源。
+
 可选 `material_master` 是纯输入预处理：按每型号满垛数量拆分直接履约和待码数量。默认不启用，不提供库存查询或运输控制；结果保留拆分字段。纸箱重量、机械臂速度及设备报文均不属于此接口。
 
 ## JSON 请求

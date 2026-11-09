@@ -24,6 +24,7 @@
 | S03 | 箱群、同 SKU 及后续布局事务重排；搜索策略 | assemblies / structural / planning_windows | structure_refinement、planning_windows |
 | S04 | 完成候选统一收敛比较，替换后重新检查受影响范围；策略 | candidate_completion / platform_completion / quality | candidate_lifecycle、platform_exchange |
 | S05 | 可选预算与取消；执行控制 | packing / planner；默认不限 | algorithm_v3、algorithm_service_v3 |
+| S06 | 平层上的单个余箱可移向支撑面角部，释放连续支撑面以整批合垛；候选策略 | platform_completion；同规格共面前垛、末尾两垛，沿用 G01–G10 和 Q01 | platform_exchange、匿名合垛输入及完整八单 |
 
 完整候选字典序依次为：结构违规数、垛数、调整后高度总和与最大值、实际高度总和与最大值、材料孔洞指标、上部暴露、接触指标、偏心标志、平均直接/承载链支撑、居中指标、稳定几何键。先经过硬约束重放，才能比较。公式与常量不在本次提取中修改。
 

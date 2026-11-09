@@ -1,16 +1,34 @@
 """Real deck events, complete branches and unchanged support/feeding rules."""
 from dataclasses import replace
+import json
 from pathlib import Path
 
 import pytest
 
 from palletizing_algorithm import platform_completion as c,quality as q,packing as p
+from palletizing_algorithm import load_result, parse_plan_request, plan_order, result_to_contract
+from palletizing_algorithm.structural import open_entry_certificate
 from palletizing_viewer.result_adapter import packing_result_from_contract as load
 
 ROOT=Path(__file__).parents[1]
 
 
 def field(): return load(ROOT/'tests/fixtures/evidence/platform_exchange_before.json')
+
+
+def test_capped_foundation_automatically_merges_the_next_pallet():
+    request = json.loads((ROOT/'tests/fixtures/evidence/deck_merge_input.json').read_text(encoding='utf-8'))
+    pallet, orders, settings, gripper = parse_plan_request(request)
+    result = plan_order(pallet, orders, settings=settings, gripper=gripper)
+    replay = load_result(result_to_contract(result))
+
+    assert replay.termination_reason == 'completed'
+    assert replay.pallet_count == 1 and replay.box_count == 30
+    assert replay.pallets[0].used_height <= 750
+    assert replay.support_ratio_threshold == settings.support_ratio == .95
+    assert not p.validate_result(replay)
+    assert not q.check_floor(replay)
+    assert open_entry_certificate(replay.pallets[0], gripper)
 
 
 def test_single_level_lower_platform_is_a_missing_event_not_an_order_exception():

@@ -16,8 +16,9 @@ def test_public_library_imports_without_viewer_or_gui():
     subprocess.run([sys.executable,'-B','-c',code],check=True,cwd=ROOT)
 
 
-def test_core_search_quality_and_physics_are_frozen():
+def test_core_search_quality_and_physics_match_the_documented_revision():
     manifest=json.loads((ROOT/'docs/baseline/core_hashes.json').read_text(encoding='utf8'))
+    manifest.update(json.loads((ROOT/'docs/baseline/search_revision_hashes.json').read_text(encoding='utf8')))
     protected=['analysis.py','approach.py','assemblies.py','batch_refill.py','candidate_completion.py',
         'construction.py','foundation.py','layer_blocks.py','packing.py','planner.py','planning_windows.py',
         'platform_completion.py','quality.py','repacking.py','residual_space.py','structural.py','structure_refinement.py']

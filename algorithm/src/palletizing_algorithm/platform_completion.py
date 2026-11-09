@@ -6,7 +6,7 @@ The common quality.consider outlet owns all final certification and commit.
 """
 from dataclasses import replace
 from functools import lru_cache
-from itertools import islice
+from itertools import islice, product
 import math
 
 from .models import PalletPlan
@@ -266,7 +266,7 @@ def _groups(boxes):
     return groups
 
 
-def suffix_candidates(reference,index,cut,tick,include_next=False):
+def suffix_candidates(reference,index,cut,tick,include_next=False,*,reseeded_prefix=None):
     """Rebuild the WHOLE affected suffix, optionally consuming the next pallet.
 
     The prefix is immutable. Every later box is reconstructed in SKU order,
@@ -274,7 +274,7 @@ def suffix_candidates(reference,index,cut,tick,include_next=False):
     Original identity mapping is restored before any common-outlet validation.
     """
     old=reference.pallets[index]
-    prefix=list(old.placements[:cut])
+    prefix=list(old.placements[:cut] if reseeded_prefix is None else reseeded_prefix)
     suffix=list(old.placements[cut:])
     if include_next:
         if index+1>=len(reference.pallets): return
@@ -289,10 +289,14 @@ def suffix_candidates(reference,index,cut,tick,include_next=False):
     orders=[replace(next(o for o in reference.orders if o.order_id==g[0].order_id),quantity=len(g))
             for g in batches]
     beam=[PalletPlan(old.pallet_id,prefix)]
+    # A moved cap already supplies spatial diversity. Spend the remaining
+    # trials on other corners rather than fitting the old pallet's slots.
+    modes=COMPLETION_MODES if reseeded_prefix is None else ('height_cost',)
     for j,(order,original) in enumerate(zip(orders,batches)):
         expanded=[]
         for partial in beam:
-            for state in complete_batch(partial.placements,order,reference,tick,original=original):
+            for state in complete_batch(partial.placements,order,reference,tick,modes=modes,
+                                        original=original if reseeded_prefix is None else ()):
                 ids=iter(sorted(b.box_index for b in original))
                 added=[replace(b,pallet_id=old.pallet_id,box_index=next(ids),
                                transition_pose_value=None)
@@ -355,6 +359,45 @@ def exchange_cuts(plan,reference,tick):
         offset+=len(group)
 
 
+def _capped_deck_merges(reference,tick):
+    """Keep a flat foundation and move its lone elevated remainder to an edge.
+
+    A central cap can fragment the support deck for the following SKU batches.
+    Try its deck corners and rebuild the entire next pallet in its existing
+    batch order. Exact support and path certification still apply.
+    """
+    from . import batch_refill as batch, packing as p
+
+    if len(reference.pallets)<2:
+        return
+    index=len(reference.pallets)-2
+    source,target=reference.pallets[index:]
+    if len(source.placements)<3:
+        return
+    *deck,cap=source.placements
+    if cap.z<=EPS or any(b.order_id!=cap.order_id or abs(b.top-cap.z)>EPS for b in deck):
+        return
+    volume=sum(b.volume for plan in (source,target) for b in plan.placements)
+    pallet=reference.pallet
+    if volume>pallet.length*pallet.width*pallet.max_height+EPS:
+        return
+    left,right=min(b.x for b in deck),max(b.right for b in deck)
+    back,front=min(b.y for b in deck),max(b.front for b in deck)
+    order=next(o for o in reference.orders if o.order_id==cap.order_id)
+    initial=p._SearchState((p._SearchPallet(tuple(deck)),),(1,))
+    corners=product(sorted({left,right-cap.length}),sorted({back,front-cap.width}))
+    for x,y in corners:
+        if abs(x-cap.x)<=EPS and abs(y-cap.y)<=EPS:
+            continue
+        tick()
+        seed=batch._place(initial,order,(cap.z,((x,y,cap.rotation_z_deg),),1,1.),reference)
+        if seed is not None:
+            moved=replace(seed.pallets[0].placements[-1],pallet_id=source.pallet_id,
+                          box_index=cap.box_index,transition_pose_value=None)
+            yield from suffix_candidates(reference,index,len(source.placements),tick,True,
+                                         reseeded_prefix=[*deck,moved])
+
+
 def improve_platform_exchanges(reference,tick):
     """Compare complete multi-SKU platform transactions, not partial slots.
 
@@ -398,6 +441,16 @@ def improve_platform_exchanges(reference,tick):
                         best=checked
         if best is not reference:
             p._diagnostic_count('platform_exchange_complete_commits')
+        # The tail merge can move the previous SKU's last box while leaving
+        # all earlier pallets and their path certificates in place.
+        for plans in islice(_capped_deck_merges(reference,tick),EXCHANGE_PATH_LIMIT):
+            tick()
+            checked=q.consider(reference,plans,'capped_deck_merge',complete=True)
+            if checked.termination_reason!='completed':
+                return replace(best,termination_reason=checked.termination_reason)
+            if q.score(checked)[:-1]<q.score(best)[:-1]:
+                best=checked
+                break
     except p.OptimizationBudgetExceeded as exc:
         return replace(best,termination_reason=exc.reason)
     return best
