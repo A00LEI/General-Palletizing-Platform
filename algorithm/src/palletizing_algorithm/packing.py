@@ -797,6 +797,10 @@ def optimize_packing(
                 from .platform_completion import complete_pending_suffix_checks
                 with _diagnostic_stage('invalidated_platform_suffix'):
                     result=complete_pending_suffix_checks(result,quality_tick)
+            if result.termination_reason=='completed':
+                from .platform_completion import improve_support_surfaces
+                with _diagnostic_stage('independent_support_suffix'):
+                    result=improve_support_surfaces(result,quality_tick)
             result.search_nodes=budget.search_nodes
         result=normalize_result(result)
         errors=validate_result(result)

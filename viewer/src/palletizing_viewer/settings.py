@@ -16,8 +16,6 @@ DEFAULT_UI_SETTINGS: dict[str, Any] = {
     "support_ratio": 0.9,
     "layer_threshold": 0.9,
     "time_limit": 0,
-    "node_limit": 0,
-    "squeeze_risk_clearance": 30,
     "transition_height_factor": 1.2,
     "transition_horizontal_factor": 0.8,
     "gripper_length": "300",
@@ -27,6 +25,15 @@ DEFAULT_UI_SETTINGS: dict[str, Any] = {
     "gripper_body_height": "60",
     "show_gripper": True,
     "strict_construction_height": True,
+}
+
+# Test-order generation stays internal; these are not saved UI controls.
+SAMPLE_SKU_COUNT_RANGE = (3, 8)
+SAMPLE_ORDER_RANGES = {
+    "length": (200, 600),
+    "width": (150, 500),
+    "height": (120, 400),
+    "quantity": (2, 12),
 }
 
 

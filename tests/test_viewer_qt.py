@@ -93,12 +93,14 @@ def test_planning_parameters_save_restore_and_submit(tmp_path, monkeypatch):
     import palletizing_viewer.qt_app as qt_app
     from palletizing_viewer.settings import load_ui_settings, save_ui_settings
     path = tmp_path / "ui_settings.json"
+    hidden = dict(node_limit=100, squeeze_risk_clearance=25, vertical_approach_clearance=12)
+    path.write_text(json.dumps(hidden), encoding="utf-8")
     monkeypatch.setattr(qt_app, "load_ui_settings", lambda: load_ui_settings(path))
     monkeypatch.setattr(qt_app, "save_ui_settings", lambda values: save_ui_settings(values, path))
     app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
     values = dict(pallet_length=1400, pallet_width=1200, pallet_height=1600,
                   box_gap=8, support_ratio=.92, layer_threshold=.8,
-                  time_limit=15, node_limit=100, squeeze_risk_clearance=25,
+                  time_limit=15,
                   transition_height_factor=1.1, transition_horizontal_factor=.4,
                   gripper_length=310, gripper_width=210, gripper_clearance=12,
                   gripper_contact_height=45, gripper_body_height=65)
@@ -107,11 +109,15 @@ def test_planning_parameters_save_restore_and_submit(tmp_path, monkeypatch):
         assert first.transition_height_factor.value() == 1.2
         assert first.transition_horizontal_factor.value() == .8
         assert first._planning_config().max_search_nodes is None
+        assert first._planning_config().squeeze_risk_clearance == 30
+        assert first._planning_config().vertical_approach_clearance == 30
+        assert all(not hasattr(first, name) for name in hidden)
         for name, value in values.items():
             getattr(first, name).setValue(value)
         first.gripper_check.setChecked(False)
         first.save_parameters_button.click()
         assert path.is_file()
+        assert hidden.keys().isdisjoint(json.loads(path.read_text(encoding="utf-8")))
     finally:
         first.close()
         app.processEvents()
@@ -125,8 +131,8 @@ def test_planning_parameters_save_restore_and_submit(tmp_path, monkeypatch):
         assert config.transition_height_factor == 1.1
         assert config.transition_horizontal_factor == .4
         assert config.full_layer_coverage_threshold == .8
+        assert config.squeeze_risk_clearance == config.vertical_approach_clearance == 30
         second.time_limit.setValue(0)
-        second.node_limit.setValue(0)
         second.transition_horizontal_factor.setValue(0)
         config = second._planning_config()
         assert config.time_limit_seconds is None and config.max_search_nodes is None
@@ -142,6 +148,81 @@ def test_planning_parameters_save_restore_and_submit(tmp_path, monkeypatch):
         assert messages and path.read_bytes() == before
     finally:
         second.close()
+        app.processEvents()
+
+
+def test_sample_button_generates_another_order_with_internal_bounds(monkeypatch):
+    QtWidgets = pytest.importorskip("PySide6.QtWidgets")
+    monkeypatch.setenv("QT_QPA_PLATFORM", "offscreen")
+    import palletizing_viewer.qt_app as qt_app
+    from palletizing_viewer.settings import (
+        DEFAULT_UI_SETTINGS, SAMPLE_SKU_COUNT_RANGE, SAMPLE_ORDER_RANGES,
+    )
+    monkeypatch.setattr(qt_app, "load_ui_settings", lambda: dict(DEFAULT_UI_SETTINGS))
+
+    class Entropy:
+        # The first click initially repeats the startup sample. It must retry
+        # rather than leave the user with an unchanged order.
+        counts = iter((SAMPLE_SKU_COUNT_RANGE[0], SAMPLE_SKU_COUNT_RANGE[0],
+                       SAMPLE_SKU_COUNT_RANGE[1], SAMPLE_SKU_COUNT_RANGE[0]))
+        seeds = iter((42, 42, 43, 44))
+
+        def randint(self, low, high):
+            value = next(self.counts)
+            assert low <= value <= high
+            return value
+
+        def getrandbits(self, bits):
+            return next(self.seeds)
+
+    entropy = Entropy()
+    monkeypatch.setattr(qt_app.random, "SystemRandom", lambda: entropy)
+    app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
+    window = qt_app.WorkbenchWindow()
+    try:
+        samples = [list(window.orders)]
+        for _ in range(2):
+            window.sample_button.click()
+            app.processEvents()
+            assert window.orders != samples[-1]
+            assert window.order_table.rowCount() == len(window.orders)
+            samples.append(list(window.orders))
+        assert len(samples[0]) == len(samples[2]) == SAMPLE_SKU_COUNT_RANGE[0]
+        assert len(samples[1]) == SAMPLE_SKU_COUNT_RANGE[1]
+        for sample in samples:
+            for order in sample:
+                for name in ("length", "width", "height", "quantity"):
+                    low, high = SAMPLE_ORDER_RANGES[name]
+                    assert low <= getattr(order, name) <= high
+                assert all(getattr(order, name) % 10 == 0 for name in ("length", "width", "height"))
+    finally:
+        window.close()
+        app.processEvents()
+
+
+def test_loaded_result_keeps_its_hidden_clearance_when_viewer_uses_defaults(tmp_path, monkeypatch):
+    QtWidgets = pytest.importorskip("PySide6.QtWidgets")
+    monkeypatch.setenv("QT_QPA_PLATFORM", "offscreen")
+    import palletizing_viewer.qt_app as qt_app
+    from palletizing_viewer.settings import DEFAULT_UI_SETTINGS
+    from palletizing_algorithm import PackingResult, load_result
+    monkeypatch.setattr(qt_app, "load_ui_settings", lambda: dict(DEFAULT_UI_SETTINGS))
+    app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
+    window = qt_app.WorkbenchWindow()
+    try:
+        config = window._planning_config()
+        result = PackingResult(pallet=config.pallet, orders=list(window.orders), pallets=[],
+                               gripper=config.gripper, vertical_approach_clearance=45)
+        window._on_completed(result)
+        assert window.result.vertical_approach_clearance == 45
+        assert window._planning_config().vertical_approach_clearance == 30
+        assert not window.result_state_label.isHidden()
+        output = tmp_path / "historical-clearance.json"
+        monkeypatch.setattr(qt_app.QFileDialog, "getSaveFileName", lambda *a: (str(output), "JSON"))
+        window._export_json()
+        assert load_result(output).vertical_approach_clearance == 45
+    finally:
+        window.close()
         app.processEvents()
 
 
@@ -245,8 +326,6 @@ def test_viewer_window_constructs_offscreen(monkeypatch) -> None:
             window.support_ratio,
             window.layer_threshold,
             window.time_limit,
-            window.node_limit,
-            window.squeeze_risk_clearance,
             window.gripper_length,
             window.gripper_width,
             window.gripper_clearance,
@@ -255,7 +334,12 @@ def test_viewer_window_constructs_offscreen(monkeypatch) -> None:
         )
         no_buttons = QtWidgets.QAbstractSpinBox.ButtonSymbols.NoButtons
         assert all(spin.buttonSymbols() == no_buttons for spin in numeric_inputs)
-        assert window.squeeze_risk_clearance.value() == 30
+        assert not hasattr(window, "node_limit")
+        assert not hasattr(window, "squeeze_risk_clearance")
+        assert not hasattr(window, "vertical_approach_clearance")
+        assert window._planning_config().squeeze_risk_clearance == 30
+        assert window._planning_config().vertical_approach_clearance == 30
+        assert window._planning_config().max_search_nodes is None
 
         assert window.parameter_content.isHidden()
         assert window.parameter_toggle.text() == "展开参数"

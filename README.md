@@ -20,6 +20,8 @@
 
 本次已创建 `.venv`（Python 3.9.17），安装当前两个包及 PySide6 6.10.2。双击 `scripts/start_viewer.vbs` 可启动新平台 Viewer。此轮实施只运行隔离测试，没有启动日常使用的 19000 服务。正常打开 Viewer 后会核验并准备自己的服务；不会停止其他服务。
 
+双击 `scripts/manage_service.vbs` 打开“算法服务管理”，点击“打开服务”“关闭服务”或“重启服务”。算法代码更新后使用“重启服务”，完成后 Viewer 会重新核验连接。关闭和重启会拒绝排队或运行中的任务；打开或关闭管理窗口本身不会改变服务状态。此入口支持当前 Windows 本机环境，详细边界见 [服务维护决策](docs/decisions/006-service-management.md)。
+
 PowerShell 在本目录执行：
 
 ```powershell

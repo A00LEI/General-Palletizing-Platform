@@ -175,7 +175,8 @@ def test_viewer_all_parameters_have_accessible_help_and_fit_small_window(inspect
     window.log_toggle.setChecked(True)
     app.processEvents()
     assert set(window.parameter_help_buttons) == set(PARAMETER_HELP)
-    assert len(PARAMETER_HELP) == 16
+    assert len(PARAMETER_HELP) == 14
+    assert {"node_limit", "squeeze_risk_clearance", "vertical_approach_clearance"}.isdisjoint(PARAMETER_HELP)
     assert 'strict_construction_height' not in PARAMETER_HELP
     assert not hasattr(window, 'strict_construction_height')
     for key, button in window.parameter_help_buttons.items():
@@ -187,7 +188,7 @@ def test_viewer_all_parameters_have_accessible_help_and_fit_small_window(inspect
         app.processEvents()
         point = button.mapTo(window.parameter_scroll.viewport(), button.rect().center())
         assert window.parameter_scroll.viewport().rect().contains(point)
-    assert "填 0 表示不设上限" in window.parameter_help_buttons["node_limit"].toolTip()
+    assert "填 0 表示不设上限" in window.parameter_help_buttons["time_limit"].toolTip()
     assert "每侧" in window.parameter_help_buttons["gripper_clearance"].toolTip()
     button = window.parameter_help_buttons["transition_height_factor"]
     window.parameter_scroll.ensureWidgetVisible(button)

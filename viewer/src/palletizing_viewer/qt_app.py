@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import random
 import sys
 import time
 from pathlib import Path
@@ -54,7 +55,9 @@ from palletizing_algorithm.io import export_result_excel
 from palletizing_viewer.planning import PlanningConfig, PlanningEngine
 from palletizing_viewer.qtquick3d_view import Pallet3DView
 from palletizing_viewer.result_adapter import packing_result_from_contract
-from palletizing_viewer.settings import load_ui_settings, save_ui_settings
+from palletizing_viewer.settings import (
+    SAMPLE_ORDER_RANGES, SAMPLE_SKU_COUNT_RANGE, load_ui_settings, save_ui_settings,
+)
 from palletizing_viewer.single_instance import SingleInstanceGuard
 from palletizing_viewer.ui_components import DimensionsDelegate, OrderTableWidget
 from palletizing_viewer.carton_preview import CartonPreview
@@ -242,9 +245,6 @@ class WorkbenchWindow(QMainWindow):
             QAbstractSpinBox.ButtonSymbols.NoButtons
         )
         self.time_limit = self._dimension_spin(self._settings["time_limit"], allow_zero=True)
-        self.node_limit = self._dimension_spin(self._settings["node_limit"], allow_zero=True)
-        self.node_limit.setDecimals(0)
-        self.squeeze_risk_clearance = self._dimension_spin(self._settings["squeeze_risk_clearance"], allow_zero=True)
         self.transition_height_factor = QDoubleSpinBox()
         self.transition_horizontal_factor = QDoubleSpinBox()
         for name, minimum in (("transition_height_factor", 0.01),
@@ -295,8 +295,6 @@ class WorkbenchWindow(QMainWindow):
                     ("非底层支撑率", self.support_ratio),
                     ("整层占用率", self.layer_threshold),
                     ("计算上限 / 秒", self.time_limit),
-                    ("节点上限", self.node_limit),
-                    ("挤压风险间距 / mm", self.squeeze_risk_clearance),
                     ("过渡高度系数", self.transition_height_factor),
                     ("过渡水平系数", self.transition_horizontal_factor),
                 ),
@@ -969,9 +967,15 @@ class WorkbenchWindow(QMainWindow):
 
     @Slot()
     def _generate_sample(self) -> None:
-        self.orders = generate_orders(42, 6)
+        rng = random.SystemRandom()
+        while True:
+            orders = generate_orders(rng.getrandbits(64), rng.randint(*SAMPLE_SKU_COUNT_RANGE),
+                                     SAMPLE_ORDER_RANGES)
+            if orders != self.orders:
+                break
+        self.orders = orders
         self._populate_orders()
-        self._append_log("已生成随机种子 42 的确定性样例。")
+        self._append_log(f"已生成测试订单：{len(self.orders)} 种规格，共 {sum(o.quantity for o in self.orders)} 箱。")
 
     def _populate_orders(self, result: Optional[PackingResult] = None) -> None:
         blocker = QSignalBlocker(self.order_table)
@@ -1063,6 +1067,7 @@ class WorkbenchWindow(QMainWindow):
                 config.full_layer_coverage_threshold != result.full_layer_coverage_threshold,
                 config.transition_height_factor != result.transition_height_factor,
                 config.transition_horizontal_factor != result.transition_horizontal_factor,
+                config.vertical_approach_clearance != result.vertical_approach_clearance,
                 config.squeeze_risk_clearance != result.squeeze_risk_clearance,
                 config.time_limit_seconds != result.time_limit_seconds,
                 config.max_search_nodes != result.max_search_nodes,
@@ -1096,11 +1101,9 @@ class WorkbenchWindow(QMainWindow):
             box_gap=self.box_gap.value(),
             support_ratio=self.support_ratio.value(),
             full_layer_coverage_threshold=self.layer_threshold.value(),
-            squeeze_risk_clearance=self.squeeze_risk_clearance.value(),
             transition_height_factor=self.transition_height_factor.value(),
             transition_horizontal_factor=self.transition_horizontal_factor.value(),
             time_limit_seconds=(self.time_limit.value() or None),
-            max_search_nodes=(int(self.node_limit.value()) or None),
             strict_construction_height=True,
         )
 
@@ -1263,8 +1266,8 @@ class WorkbenchWindow(QMainWindow):
             self._planning_config()  # Validate before replacing the saved settings.
             values = {name: getattr(self, name).value() for name in (
                 "pallet_length", "pallet_width", "pallet_height", "box_gap",
-                "support_ratio", "layer_threshold", "time_limit", "node_limit",
-                "squeeze_risk_clearance", "transition_height_factor", "transition_horizontal_factor",
+                "support_ratio", "layer_threshold", "time_limit",
+                "transition_height_factor", "transition_horizontal_factor",
                 "gripper_length", "gripper_width", "gripper_clearance",
                 "gripper_contact_height", "gripper_body_height")}
             values["show_gripper"] = self.gripper_check.isChecked()
