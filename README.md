@@ -2,6 +2,12 @@
 
 算法包、异步任务服务和 Qt Quick 3D Viewer。来自 2026-11-03 实际工作区提取，保留已认可的几何、搜索、质量及路径规则。通用包版本 3.1.0，NDJSON 协议 3，结果模式 1.0。
 
+## 项目集合
+
+| 项目 | 实现和用途 | 版本 |
+|---|---|---|
+| [半托与叠罗汉离线混码](https://github.com/A00LEI/General-Palletizing-Platform/tree/codex/project-arhat-mixed/projects/arhat-mixed) | C#，按整单规划两个工位，支持中间托盘、顶部合并和逐箱过渡点。提供 .NET Framework 4.8 接入示例和 WPF Viewer。 | [5.4.2 验收记录](https://github.com/A00LEI/General-Palletizing-Platform/blob/3edd701e1e03a71d02e0adc82f1601a934eedbdb/projects/arhat-mixed/docs/acceptance.md) |
+
 ## 目录
 
 | 目录 | 用途 |
