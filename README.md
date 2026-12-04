@@ -1,50 +1,32 @@
-# 通用离线三维混合码垛平台
+# 半托与叠罗汉离线混码算法 · C# 5.4.2
 
-本分支包含 [半托与叠罗汉离线混码算法（C# 5.4.2）](projects/arhat-mixed/README.md)，可独立构建核心 DLL、CLI 与 WPF Viewer。
+输入一张已扣除整托数量的订单，输出两个工位的分配、整单 SKU 呼叫顺序、箱位、中间托盘和执行步骤。上位机通过 `Palletizing.Core.dll` 调用算法。
 
-算法包、异步任务服务和 Qt Quick 3D Viewer。来自 2026-11-03 实际工作区提取，保留已认可的几何、搜索、质量及路径规则。通用包版本 3.1.0，NDJSON 协议 3，结果模式 1.0。
+本分支根目录就是 C# 项目。使用 Visual Studio 可直接打开 [Palletizing.Refactor.slnx](Palletizing.Refactor.slnx)。选择通用 Python 平台或其他实现，请返回[仓库首页的项目集合](https://github.com/A00LEI/General-Palletizing-Platform#项目集合)。
 
-## 目录
+## 运行示例
 
-| 目录 | 用途 |
-|---|---|
-| algorithm | 无 GUI 依赖的算法、公共数据契约、服务、可选履约预处理 |
-| viewer | 订单编辑、参数、试算、结果导入导出、三维回放 |
-| configs | 服务配置；默认回环端口 19000，与原项目隔离 |
-| examples | 匿名订单和 Python/服务调用示例 |
-| tests | 通用单元测试、流程测试、匿名固定订单与质量反例 |
-| docs | 技术基线、规则目录、接口、决策与验收 |
-| scripts | 启动入口 |
-| tools | 回归与审计工具 |
-| runtime | 设置、任务、结果、缓存、日志、私有来源证据；不提交 Git |
-
-## 本机使用
-
-本次已创建 `.venv`（Python 3.9.17），安装当前两个包及 PySide6 6.10.2。双击 `scripts/start_viewer.vbs` 可启动新平台 Viewer。此轮实施只运行隔离测试，没有启动日常使用的 19000 服务。正常打开 Viewer 后会核验并准备自己的服务；不会停止其他服务。
-
-双击 `scripts/manage_service.vbs` 打开“算法服务管理”，点击“打开服务”“关闭服务”或“重启服务”。算法代码更新后使用“重启服务”，完成后 Viewer 会重新核验连接。关闭和重启会拒绝排队或运行中的任务；打开或关闭管理窗口本身不会改变服务状态。此入口支持当前 Windows 本机环境，详细边界见 [服务维护决策](docs/decisions/006-service-management.md)。
-
-PowerShell 在本目录执行：
+在 Windows 上安装支持 `.slnx` 的 .NET SDK、.NET 8 桌面运行时和 .NET Framework 4.8 开发环境。在本目录运行以下 PowerShell 命令。
 
 ```powershell
-.\.venv\Scripts\python.exe -B -m palletizing_viewer.main --data-dir .
-.\.venv\Scripts\python.exe -B examples/library_call.py
-.\.venv\Scripts\python.exe -B -m pytest -q
+dotnet build Palletizing.Refactor.slnx -c Release
+dotnet run --no-build -c Release --project tests/Palletizing.SelfTest
+dotnet run --no-build -c Release --project src/Palletizing.Cli -- plan --input samples/order.json --output result.json
+dotnet run --no-build -c Release --project src/Palletizing.Viewer
 ```
 
-新环境使用 Python 3.9，先安装 `requirements-dev.txt`（开发测试工具），再安装 `viewer/requirements.txt` 与 `python -m pip install --no-build-isolation -e ./algorithm -e ./viewer`。仅调用算法可只安装 `algorithm/requirements.txt` 和 `./algorithm`，运行依赖只有 openpyxl 及其依赖。安装后的 Viewer 通过 `--data-dir` 指定独立数据目录。当前仅验证 Windows x64。
+打开 Viewer，导入 [合成订单](samples/order.json)，计算完成后可逐箱查看过渡点、箱位和任务顺序。Excel 用户可复制 [模板](templates/码垛订单输入模板.xlsx)，把“示例订单”中的两行复制到“订单输入”页。两种输入均应得到半托 12 箱、叠罗汉 6 箱。完整结果可参考 [示例输出](samples/example-plan.json)。
 
-## 阅读顺序
+## 目录和接入
 
-1. [提取与夹具迁移决策](docs/decisions/001-extraction.md)
-2. [技术基线](docs/baseline/technical-baseline.md)
-3. [规则目录](docs/rules/catalog.md)
-4. [接口与调用](docs/interfaces/api.md)
-5. [验收记录](docs/acceptance/acceptance.md)
-6. [复现步骤与原生画面](docs/acceptance/reproduction.md)
+| 路径 | 用途 |
+|---|---|
+| `src/Palletizing.Core` | .NET Standard 2.0 核心算法，供 .NET Framework 4.8 等上位机直接引用 |
+| `src/Palletizing.Testing`、`src/Palletizing.Cli` | 本地 JSON / Excel 适配和命令行入口，每次读取一张订单 |
+| `src/Palletizing.Viewer` | .NET 8 WPF 订单编辑和三维回放，使用参数化托盘模型 |
+| `tests/Palletizing.SelfTest`、`tests/Palletizing.Net48Smoke` | 公开回归测试与上位机调用示例 |
+| `templates`、`samples` | 可填写的 Excel 模板、合成输入及预期输出 |
 
-这不是任意规则编程器。新增项目优先使用已有参数；新增姿态、承压、重量动力学或设备模型需要独立扩展与验证。此轮没有生成部署包。
+上位机在 `src/Palletizing.Core/bin/Release/netstandard2.0/` 取 `Palletizing.Core.dll`。分支记录完整的核心源码，公开版使用合成示例和可随源码运行的测试。算法与现场交付版本的对照结果见[验收记录](docs/acceptance.md)。
 
-## 后续项目
-
-提取基线分支为 `codex/generic-platform`，冻结标签为 `generic-baseline-20261103`。新项目可从该标签创建 `codex/project-项目代号` 分支；通用改进经完整回归后再纳入基线，设备通讯和客户业务放在该项目的适配层。原项目与本仓库没有 Git 目录、运行数据或服务进程的共享关系。
+[算法决策与范围](docs/rules.md) · [上位机接口与坐标](docs/integration.md)
