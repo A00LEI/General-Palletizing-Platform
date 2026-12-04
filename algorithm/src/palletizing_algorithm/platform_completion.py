@@ -6,7 +6,7 @@ The common quality.consider outlet owns all final certification and commit.
 """
 from dataclasses import replace
 from functools import lru_cache
-from itertools import islice, product
+from itertools import islice
 import math
 
 from .models import PalletPlan
@@ -58,10 +58,10 @@ def _reference(pallet,support,gap,gripper):
 
 
 @lru_cache(maxsize=512)
-def _option_groups(state,order,pallet,support,gap,gripper,extended=False):
+def _option_groups(state,order,pallet,support,gap,gripper):
     groups={}
     options=_geometry_options(tuple(sorted(state.pallets[0].geometry)),pallet,
-                              order.length,order.width,order.height,state.remaining[0],support,gap,extended)
+                              order.length,order.width,order.height,state.remaining[0],support,gap)
     for option in options:
         z,slots,n,_fill=option
         # Exactly the existing _state_key duplicate resolution (3 decimals),
@@ -74,7 +74,7 @@ def _option_groups(state,order,pallet,support,gap,gripper,extended=False):
 
 
 @lru_cache(maxsize=2048)
-def _geometry_options(geometry,pallet,length,width,height,remaining,support,gap,extended=False):
+def _geometry_options(geometry,pallet,length,width,height,remaining,support,gap):
     """Geometry-only hints shared across identity/sequence-equivalent states.
 
     Sorting exact coordinates is safe here: options depend on deck geometry
@@ -87,66 +87,8 @@ def _geometry_options(geometry,pallet,length,width,height,remaining,support,gap,
     search=SimpleNamespace(geometry=geometry,_construction_floor=max((b[4] for b in geometry),default=0.))
     state=SimpleNamespace(pallets=(search,),remaining=(remaining,))
     reference=_reference(pallet,support,gap,None)
-    order=Order('__geometry_hint__',length,width,height,remaining)
-    options=batch._options(state,order,reference,shared_platforms=True)
-    if extended:
-        options.extend(_independent_support_options(geometry,pallet,order,support,gap))
-    return tuple(options)
-
-
-def _independent_support_options(geometry,pallet,order,support,gap):
-    """Keep partial-support landings on individual faces, not just their hull.
-
-    Edge and centre alignments allow overhang towards either side while the
-    carton remains inside the pallet. These are geometric proposals only;
-    _resolve_group still checks the real group, tool and construction rules.
-    No parent identity or agreement between rotations participates in ranking.
-    """
-    from . import packing as p
-    floor=max((b[4] for b in geometry),default=0.)
-    levels={}
-    for x,right,y,front,_bottom,z in geometry:
-        if z+order.height<floor-EPS or z+order.height>pallet.max_height+EPS:
-            continue
-        for length,width,_height,rotation in order.orientations():
-            area=length*width
-            if (min(length,right-x)*min(width,front-y)<area*support-EPS
-                    or (length<=right-x+EPS and width<=front-y+EPS)
-                    or length>pallet.length+EPS or width>pallet.width+EPS):
-                continue
-            xs={max(0.,min(pallet.length-length,v)) for v in
-                (x,right-length,(x+right-length)/2)}
-            ys={max(0.,min(pallet.width-width,v)) for v in
-                (y,front-width,(y+front-width)/2)}
-            for xx,yy in product(sorted(xs),sorted(ys)):
-                overlap=(max(0.,min(right,xx+length)-max(x,xx))*
-                         max(0.,min(front,yy+width)-max(y,yy)))
-                if overlap<area*support-EPS:
-                    continue
-                if abs(p._landing_height(xx,xx+length,yy,yy+width,geometry)-z)>EPS:
-                    continue
-                levels.setdefault(z,{})[(xx,yy,rotation)]=(length,width)
-    for z,slots in sorted(levels.items()):
-        for slot in sorted(slots):
-            yield z,(slot,),1,1.
-        # Several separate supports may form one action. Retain both axis
-        # directions so the first face cannot always consume its neighbour's
-        # extension space. Exact group validation owns support and clearance.
-        seen=set()
-        for axis,direction in product((0,1),(-1,1)):
-            kept=[]
-            rows=sorted(slots.items(),key=lambda row:
-                        (direction*row[0][axis],row[0][1-axis],row[0][2]))
-            for (x,y,r),(length,width) in rows:
-                if all(p._horizontal_gap_ok(x,x+length,y,y+width,
-                           xx,xx+ll,yy,yy+ww,gap) for (xx,yy,_rr),(ll,ww) in kept):
-                    kept.append(((x,y,r),(length,width)))
-                    if len(kept)>=order.quantity:
-                        break
-            group=tuple(sorted(slot for slot,_size in kept))
-            if len(group)>1 and group not in seen:
-                seen.add(group)
-                yield z,group,len(group),1.
+    return tuple(batch._options(state,Order('__geometry_hint__',length,width,height,remaining),
+                                reference,shared_platforms=True))
 
 
 @lru_cache(maxsize=4096)
@@ -161,7 +103,7 @@ def _resolve_group(state,order,pallet,support,gap,gripper,options):
 
 
 @lru_cache(maxsize=2048)
-def _best_action(state,order,pallet,support,gap,gripper,mode,extended=False):
+def _best_action(state,order,pallet,support,gap,gripper,mode):
     """Exact lazy argmin of eager actions, NOT a new heuristic pruning gate.
 
     All option groups remain eligible. Geometry can only be skipped once its
@@ -169,7 +111,7 @@ def _best_action(state,order,pallet,support,gap,gripper,mode,extended=False):
     Ties replay actual support and deterministic slot fields as before.
     """
     rows=sorted((min(_primary_key(o,state,mode,order) for o in group),i,group)
-                for i,group in enumerate(_option_groups(state,order,pallet,support,gap,gripper,extended)))
+                for i,group in enumerate(_option_groups(state,order,pallet,support,gap,gripper)))
     best=None
     key=None
     for bound,_index,group in rows:
@@ -181,9 +123,9 @@ def _best_action(state,order,pallet,support,gap,gripper,mode,extended=False):
     return best
 
 
-def _first_seeds(state,order,pallet,support,gap,gripper,extended=False):
+def _first_seeds(state,order,pallet,support,gap,gripper):
     seeds={}
-    for group in _option_groups(state,order,pallet,support,gap,gripper,extended):
+    for group in _option_groups(state,order,pallet,support,gap,gripper):
         item=_resolve_group(state,order,pallet,support,gap,gripper,group)
         if item is not None:
             option,seed=item
@@ -194,14 +136,14 @@ def _first_seeds(state,order,pallet,support,gap,gripper,extended=False):
 
 
 @lru_cache(maxsize=512)
-def _actions(state, order, pallet, support, gap, gripper,extended=False):
+def _actions(state, order, pallet, support, gap, gripper):
     # Eager oracle retained for equivalence tests and diagnosis. Production
     # completion asks exact lazy queries instead of materialising all states.
-    return tuple(item for group in _option_groups(state,order,pallet,support,gap,gripper,extended)
+    return tuple(item for group in _option_groups(state,order,pallet,support,gap,gripper)
                  if (item:=_resolve_group(state,order,pallet,support,gap,gripper,group)) is not None)
 
 
-def complete_batch(prefix, order, reference, tick, modes=COMPLETION_MODES, original=(), future=(), extended=False):
+def complete_batch(prefix, order, reference, tick, modes=COMPLETION_MODES, original=()):
     """Finish each retained geometry family, not just a retained first box.
 
     Several deck heights and mixed 0/90 templates may be consumed in one
@@ -211,27 +153,13 @@ def complete_batch(prefix, order, reference, tick, modes=COMPLETION_MODES, origi
     from . import packing as p
     initial=p._SearchState((p._SearchPallet(tuple(prefix)),),(order.quantity,))
     completed=[]
-    if extended and future:
-        # A whole remaining batch may fit in several positions/orientations.
-        # Do not choose its locally cheapest shape before the next SKU sees
-        # the space it leaves. The suffix beam compares these complete shapes
-        # using real following-SKU placements; no rotation receives a bonus.
-        for group in _option_groups(initial,order,reference.pallet,
-                                    reference.support_ratio_threshold,reference.box_gap,reference.gripper,extended):
-            if group[0][2]!=order.quantity:
-                continue
-            tick()
-            item=_resolve_group(initial,order,reference.pallet,reference.support_ratio_threshold,
-                                reference.box_gap,reference.gripper,group)
-            if item is not None:
-                completed.append(item[1])
     if original:
         from . import batch_refill as batch
         # Small ground/low pockets often contain just one carton. Complete
         # these alternatives against the still-valid original lower slots,
         # rather than assuming that a smaller first block must be inferior.
         for seed in _first_seeds(initial,order,reference.pallet,reference.support_ratio_threshold,
-                                 reference.box_gap,reference.gripper,extended):
+                                 reference.box_gap,reference.gripper):
             tick()
             filled=batch._fill_original_slots(seed,order,original,reference)
             if filled is not None: completed.append(filled)
@@ -240,7 +168,7 @@ def complete_batch(prefix, order, reference, tick, modes=COMPLETION_MODES, origi
         while state.remaining[0]:
             tick()
             chosen=_best_action(state,order,reference.pallet,reference.support_ratio_threshold,
-                                reference.box_gap,reference.gripper,mode,extended)
+                                reference.box_gap,reference.gripper,mode)
             if chosen is None:
                 break
             state=chosen[1]
@@ -249,7 +177,7 @@ def complete_batch(prefix, order, reference, tick, modes=COMPLETION_MODES, origi
     return p._unique_states(completed)
 
 
-def _beam(plans, reference, future,extended=False):
+def _beam(plans, reference, future):
     """Keep different real deck shapes; 2D strip count cannot reject them."""
     from . import packing as p, quality as q
     unique={p._placement_geometry_key(plan.placements):plan for plan in plans}
@@ -272,7 +200,7 @@ def _beam(plans, reference, future,extended=False):
                       p._placement_geometry_key(v.placements)),i,v) for i,v in enumerate(values))
         for bound,_index,v in rows:
             if best_key is not None and bound>=best_key: continue
-            actual=(_future_capacity(v,reference,future,extended),v.used_height,
+            actual=(_future_capacity(v,reference,future),v.used_height,
                     p._placement_geometry_key(v.placements))
             if best_key is None or actual<best_key: best,best_key=v,actual
         if best not in result: result.append(best)
@@ -283,12 +211,11 @@ def _beam(plans, reference, future,extended=False):
 
 
 def _capacity_bound(plan,reference,future):
-    """Upper bound on ONE same-height level, not full-order packing capacity.
+    """Upper bound on ONE same-height action, not full-order packing capacity.
 
     Disjoint carton footprints cannot exceed free XY area. Each non-ground
     footprint also consumes >= threshold * footprint of real support union.
-    The bound covers several disjoint actions at that height as well as one
-    template. Tool/path constraints are omitted, so it can overestimate but
+    Tool/path constraints are omitted here, so the bound can overestimate but
     never grants placement permission. Exact actions and paths still decide.
     """
     from . import packing as p
@@ -312,47 +239,23 @@ def _capacity_bound(plan,reference,future):
     return min(order.quantity,best)
 
 
-def _future_capacity(plan,reference,future,extended=False):
-    """Bounded consecutive actions on one real following-SKU landing level.
+def _future_capacity(plan,reference,future):
+    """Actual feasible deck actions, not bounding-rectangle strip capacity.
 
-    One template can leave a usable independent slot on the same level.
-    Replay up to four actions before comparing lower-batch shapes; a later
-    height is not added to this same-level count or its area/support bound.
-    This remains a ranking hint, not a final safety certificate.
+    A ranking hint only, not a proven upper bound or a final safety certificate.
     """
     from . import packing as p
     if not future:
         return 0
     order=future[0]
     state=p._SearchState((p._SearchPallet(tuple(plan.placements)),),(order.quantity,))
-    # Keep the old best single action even if the height-cost continuation
-    # starts at a smaller/lower action. Additional lookahead must not erase
-    # a known feasible capacity at another level.
-    single=0
     groups=_option_groups(state,order,reference.pallet,reference.support_ratio_threshold,
-                          reference.box_gap,reference.gripper,extended)
+                          reference.box_gap,reference.gripper)
     for group in sorted(groups,key=lambda g:-g[0][2]):
         item=_resolve_group(state,order,reference.pallet,reference.support_ratio_threshold,
                             reference.box_gap,reference.gripper,group)
-        if item is not None:
-            single=item[0][2]
-            break
-    if not extended:
-        return -single
-    level=None
-    for _step in range(4):
-        if not state.remaining[0]:
-            break
-        item=_best_action(state,order,reference.pallet,reference.support_ratio_threshold,
-                          reference.box_gap,reference.gripper,'height_cost',extended)
-        if item is None:
-            break
-        if level is None:
-            level=item[0][0]
-        elif abs(item[0][0]-level)>EPS:
-            break
-        state=item[1]
-    return -max(single,order.quantity-state.remaining[0])
+        if item is not None: return -item[0][2]
+    return 0
 
 
 def _groups(boxes):
@@ -363,7 +266,7 @@ def _groups(boxes):
     return groups
 
 
-def suffix_candidates(reference,index,cut,tick,include_next=False,*,reseeded_prefix=None,extended=False):
+def suffix_candidates(reference,index,cut,tick,include_next=False):
     """Rebuild the WHOLE affected suffix, optionally consuming the next pallet.
 
     The prefix is immutable. Every later box is reconstructed in SKU order,
@@ -371,7 +274,7 @@ def suffix_candidates(reference,index,cut,tick,include_next=False,*,reseeded_pre
     Original identity mapping is restored before any common-outlet validation.
     """
     old=reference.pallets[index]
-    prefix=list(old.placements[:cut] if reseeded_prefix is None else reseeded_prefix)
+    prefix=list(old.placements[:cut])
     suffix=list(old.placements[cut:])
     if include_next:
         if index+1>=len(reference.pallets): return
@@ -386,21 +289,16 @@ def suffix_candidates(reference,index,cut,tick,include_next=False,*,reseeded_pre
     orders=[replace(next(o for o in reference.orders if o.order_id==g[0].order_id),quantity=len(g))
             for g in batches]
     beam=[PalletPlan(old.pallet_id,prefix)]
-    # A moved cap already supplies spatial diversity. Spend the remaining
-    # trials on other corners rather than fitting the old pallet's slots.
-    modes=COMPLETION_MODES if reseeded_prefix is None else ('height_cost',)
     for j,(order,original) in enumerate(zip(orders,batches)):
         expanded=[]
         for partial in beam:
-            for state in complete_batch(partial.placements,order,reference,tick,modes=modes,
-                                        original=original if reseeded_prefix is None else (),
-                                        future=orders[j+1:],extended=extended):
+            for state in complete_batch(partial.placements,order,reference,tick,original=original):
                 ids=iter(sorted(b.box_index for b in original))
                 added=[replace(b,pallet_id=old.pallet_id,box_index=next(ids),
                                transition_pose_value=None)
                        for b in state.pallets[0].placements[len(partial.placements):]]
                 expanded.append(PalletPlan(old.pallet_id,list(partial.placements)+added))
-        beam=_beam(expanded,reference,orders[j+1:],extended)
+        beam=_beam(expanded,reference,orders[j+1:])
         if not beam: return
     for plan in beam:
         rest=reference.pallets[index+2 if include_next else index+1:]
@@ -457,45 +355,6 @@ def exchange_cuts(plan,reference,tick):
         offset+=len(group)
 
 
-def _capped_deck_merges(reference,tick):
-    """Keep a flat foundation and move its lone elevated remainder to an edge.
-
-    A central cap can fragment the support deck for the following SKU batches.
-    Try its deck corners and rebuild the entire next pallet in its existing
-    batch order. Exact support and path certification still apply.
-    """
-    from . import batch_refill as batch, packing as p
-
-    if len(reference.pallets)<2:
-        return
-    index=len(reference.pallets)-2
-    source,target=reference.pallets[index:]
-    if len(source.placements)<3:
-        return
-    *deck,cap=source.placements
-    if cap.z<=EPS or any(b.order_id!=cap.order_id or abs(b.top-cap.z)>EPS for b in deck):
-        return
-    volume=sum(b.volume for plan in (source,target) for b in plan.placements)
-    pallet=reference.pallet
-    if volume>pallet.length*pallet.width*pallet.max_height+EPS:
-        return
-    left,right=min(b.x for b in deck),max(b.right for b in deck)
-    back,front=min(b.y for b in deck),max(b.front for b in deck)
-    order=next(o for o in reference.orders if o.order_id==cap.order_id)
-    initial=p._SearchState((p._SearchPallet(tuple(deck)),),(1,))
-    corners=product(sorted({left,right-cap.length}),sorted({back,front-cap.width}))
-    for x,y in corners:
-        if abs(x-cap.x)<=EPS and abs(y-cap.y)<=EPS:
-            continue
-        tick()
-        seed=batch._place(initial,order,(cap.z,((x,y,cap.rotation_z_deg),),1,1.),reference)
-        if seed is not None:
-            moved=replace(seed.pallets[0].placements[-1],pallet_id=source.pallet_id,
-                          box_index=cap.box_index,transition_pose_value=None)
-            yield from suffix_candidates(reference,index,len(source.placements),tick,True,
-                                         reseeded_prefix=[*deck,moved])
-
-
 def improve_platform_exchanges(reference,tick):
     """Compare complete multi-SKU platform transactions, not partial slots.
 
@@ -539,16 +398,6 @@ def improve_platform_exchanges(reference,tick):
                         best=checked
         if best is not reference:
             p._diagnostic_count('platform_exchange_complete_commits')
-        # The tail merge can move the previous SKU's last box while leaving
-        # all earlier pallets and their path certificates in place.
-        for plans in islice(_capped_deck_merges(reference,tick),EXCHANGE_PATH_LIMIT):
-            tick()
-            checked=q.consider(reference,plans,'capped_deck_merge',complete=True)
-            if checked.termination_reason!='completed':
-                return replace(best,termination_reason=checked.termination_reason)
-            if q.score(checked)[:-1]<q.score(best)[:-1]:
-                best=checked
-                break
     except p.OptimizationBudgetExceeded as exc:
         return replace(best,termination_reason=exc.reason)
     return best
@@ -616,7 +465,7 @@ def complete_pending_suffix_checks(reference,tick):
     return result
 
 
-def improve_suffixes(reference,tick,*,plan_indices=None,extended=False):
+def improve_suffixes(reference,tick,*,plan_indices=None):
     """Atomic complete proposals; bounded paths, cancellation never committed."""
     from . import packing as p, quality as q
     best=reference
@@ -633,7 +482,7 @@ def improve_suffixes(reference,tick,*,plan_indices=None,extended=False):
             for merge in (True,False):
                 for cut in event_cuts(before.pallets[index]):
                     proposals=[]
-                    for plans in suffix_candidates(before,index,cut,tick,merge,extended=extended):
+                    for plans in suffix_candidates(before,index,cut,tick,merge):
                         candidate=replace(before,pallets=plans)
                         proposals.append(candidate)
                     # Spend the finite path allowance on different source
@@ -644,8 +493,7 @@ def improve_suffixes(reference,tick,*,plan_indices=None,extended=False):
                         path_trials+=1
                         tick()
                         p._diagnostic_count('platform_suffix_path_replays')
-                        source='independent_support_suffix' if extended else 'platform_suffix'
-                        checked=q.consider(best,proposed.pallets,source,complete=True)
+                        checked=q.consider(best,proposed.pallets,'platform_suffix',complete=True)
                         if checked is not best:
                             best=checked
                             committed=True
@@ -660,28 +508,3 @@ def improve_suffixes(reference,tick,*,plan_indices=None,extended=False):
     except p.OptimizationBudgetExceeded as exc:
         return replace(best,termination_reason=exc.reason)
     return best
-
-
-def improve_support_surfaces(reference,tick):
-    """Add a bounded search after the original completed result is certified.
-
-    Keeping the original lane intact prevents new beam representatives from
-    erasing a previously better complete branch. Only suffixes with a possible
-    single-face partial-support relationship need the supplemental search.
-    """
-    indices=set()
-    for index,plan in enumerate(reference.pallets):
-        prefix=[]
-        for group in _groups(plan.placements):
-            sample=group[0]
-            orientations={(sample.length,sample.width),(sample.width,sample.length)}
-            if any((length>b.length+EPS or width>b.width+EPS)
-                   and min(length,b.length)*min(width,b.width)>=
-                       length*width*reference.support_ratio_threshold-EPS
-                   for b in prefix for length,width in orientations):
-                indices.add(index)
-                break
-            prefix.extend(group)
-    if not indices:
-        return reference
-    return improve_suffixes(reference,tick,plan_indices=indices,extended=True)

@@ -16,7 +16,6 @@ from .models import (
 )
 from .planner import PlanningSettings, plan_order, validate_result
 from .packing import recommended_worker_count
-from .result_io import packing_result_from_contract as load_result
 
 __all__ = [
     "BoxSpec",
@@ -41,5 +40,4 @@ __all__ = [
     "result_to_contract",
     "recommended_worker_count",
     "validate_result",
-    "load_result",
 ]

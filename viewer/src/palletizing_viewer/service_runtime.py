@@ -1,6 +1,7 @@
 """Non-GUI local service preparation. Never stop/restart/cancel a shared task.
 
-The start-only controller is distributed in the algorithm package.
+The verified controller is a shared deployment asset, not an algorithm import.
+Source and installed offline layouts both include deployment/service_control.py.
 """
 from __future__ import annotations
 
@@ -11,18 +12,35 @@ import sys
 
 
 def runtime_root() -> Path:
-    from palletizing_algorithm.environment import data_root
-    return data_root()
+    if getattr(sys, 'frozen', False):
+        from palletizing_runtime import runtime_root as bundled_root
+        return bundled_root()
+    for anchor in (Path(__file__).resolve(), Path(sys.executable).resolve()):
+        for parent in anchor.parents:
+            if (parent / 'deployment/service_control.py').is_file():
+                return parent
+    raise RuntimeError('未找到服务运行管理组件。请使用完整离线目录启动Viewer。')
 
 
 class LocalServiceRuntime:
-    def __init__(self, *, root=None, config=None, host='127.0.0.1', port=19000, controller=None):
+    def __init__(self, *, root=None, config=None, host='127.0.0.1', port=9000, controller=None):
         self.root = Path(root).resolve() if root is not None else runtime_root()
-        self.config = Path(config).resolve() if config is not None else self.root / 'configs/service.json'
+        shared = self.root / 'test_data/integration/service_config.json'
+        self.config = Path(config).resolve() if config is not None else (
+            shared if shared.is_file() else self.root / 'algorithm/service_config.json')
+        if config is None and getattr(sys, 'frozen', False):
+            from palletizing_runtime import service_config
+            self.config = service_config()
         self.host, self.port = str(host), int(port)
         self.log_directory = self.root / 'runtime/logs'
         if controller is None:
-            from palletizing_algorithm import local_service as controller
+            if getattr(sys, 'frozen', False):
+                import service_control as controller
+            else:
+                spec = importlib.util.spec_from_file_location(
+                    '_viewer_verified_service_control', self.root / 'deployment/service_control.py')
+                controller = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(controller)
         self.controller = controller
         self._verified_instance = None
 
@@ -30,7 +48,7 @@ class LocalServiceRuntime:
         payload = json.loads(self.config.read_text(encoding='utf8'))
         if (self.host not in {'127.0.0.1', 'localhost'}
                 or payload.get('host', '127.0.0.1') not in {'127.0.0.1', 'localhost'}
-                or int(payload.get('port', 19000)) != self.port):
+                or int(payload.get('port', 9000)) != self.port):
             raise RuntimeError('Viewer地址与本机服务配置不一致，未启动任何进程。')
 
     def _state(self, state, message, *, detail='', service=None):
@@ -81,7 +99,7 @@ class LocalServiceRuntime:
             return self._state('offline', '算法服务连接中断', detail=text)
         if '另一个服务' in text:
             return self._state('checking', '另一启动操作正在进行', detail=text)
-        if any(word in text for word in ('无法核验的进程', '地址与', '配置实例')):
+        if any(word in text for word in ('12_重启', '无法核验的进程', '地址与', '配置实例')):
             return self._state('incompatible', '算法服务不匹配', detail=text +
                 '\n未重启、停止或取消任何任务。请确认共享任务结束后再进行维护。')
         return self._state('error', '算法服务准备失败', detail=text)

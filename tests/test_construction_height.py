@@ -178,19 +178,6 @@ def test_empty_fulfillment_and_defaults_keep_mandatory_rule():
     assert result.strict_construction_height and not validate_result(result)
 
 
-def test_existing_benchmark_preserves_effective_mode():
-    import argparse
-    import importlib.util
-    from pathlib import Path
-    path=Path(__file__).parents[1]/'algorithm/benchmarks/benchmark_planning.py'
-    spec=importlib.util.spec_from_file_location('construction_benchmark',path)
-    module=importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    args=argparse.Namespace(workers=1,unlimited=True,compaction_mode='adaptive',
-                            diagnostics=False,search_strategy='hybrid')
-    assert module._settings(PlanningSettings(strict_construction_height=True),args).strict_construction_height
-
-
 @pytest.mark.parametrize('compaction',['deep','off'])
 @pytest.mark.parametrize('strategy',['hybrid','legacy'])
 def test_other_search_and_compaction_modes_keep_strict_height(compaction,strategy):

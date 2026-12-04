@@ -14,7 +14,7 @@ class AlgorithmServiceError(RuntimeError):
 class AlgorithmServiceClient:
     """版本3 NDJSON/TCP同步客户端；异步性由服务端任务状态提供。"""
 
-    def __init__(self, host: str = "127.0.0.1", port: int = 19000, timeout: float = 10.0) -> None:
+    def __init__(self, host: str = "127.0.0.1", port: int = 9000, timeout: float = 10.0) -> None:
         self.host = host
         self.port = int(port)
         self.timeout = float(timeout)
@@ -51,3 +51,4 @@ class AlgorithmServiceClient:
 
     def ping(self) -> dict[str, Any]:
         return self.request("ping")
+

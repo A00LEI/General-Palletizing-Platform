@@ -12,7 +12,6 @@ from PySide6.QtQuick import QQuickView, QSGRendererInterface
 from PySide6.QtWidgets import QLabel, QStackedLayout, QWidget
 
 from palletizing_algorithm import PackingResult, Placement
-from palletizing_algorithm.environment import data_root
 from palletizing_viewer.visualization import (
     CARTON_BAND_INSTANCE_COUNT, build_carton_detail_xml, build_instance_xml, build_scene_payload,
 )
@@ -45,7 +44,11 @@ class Pallet3DView(QWidget):
         self._generation = 0
         self._closed = False
 
-        project_root = data_root()
+        project_root = Path(__file__).resolve().parents[3]
+        import sys
+        if getattr(sys, 'frozen', False):
+            from palletizing_runtime import runtime_root
+            project_root = runtime_root()
         cache_root = project_root / "runtime" / "cache" / "viewer_qtquick3d"
         cache_root.mkdir(parents=True, exist_ok=True)
         self._temporary = tempfile.TemporaryDirectory(
@@ -86,7 +89,8 @@ class Pallet3DView(QWidget):
         self._stack = stack
 
         qml_path = Path(__file__).resolve().parent / "qml" / "PalletScene.qml"
-        self._quick_view.setSource(QUrl.fromLocalFile(str(qml_path)))
+        self._quick_view.setSource(QUrl('qrc:/palletizing_viewer/qml/PalletScene.qml')
+            if getattr(sys, 'frozen', False) else QUrl.fromLocalFile(str(qml_path)))
         self.highlight_sku(None)
 
     @property

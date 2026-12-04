@@ -120,6 +120,48 @@ def test_cancelled_task_has_no_result(tmp_path) -> None:
         manager.shutdown()
 
 
+def test_reset_order_history_makes_completed_excel_pending_again(tmp_path) -> None:
+    input_directory = tmp_path / "input"
+    input_directory.mkdir()
+    order_path = input_directory / "重复测试订单.xlsx"
+    order_path.write_bytes(b"test-order-content")
+    config = ServiceConfig(
+        state_directory="state",
+        input_directory="input",
+        output_directory="output",
+        material_master_path=None,
+        max_workers=0,
+    )
+    manager = TaskManager(config, tmp_path)
+    task = manager.submit(
+        {
+            "protocol_version": 3,
+            "type": "submit_plan",
+            "request_id": "completed-order",
+            "order_path": str(order_path),
+        }
+    )
+    with manager._lock:
+        task.state = "succeeded"
+        manager._persist_locked()
+    try:
+        with pytest.raises(FileNotFoundError, match="没有未处理"):
+            manager._select_pending_order()
+        response = manager.reset_order_history()
+        assert response == {"reset_task_count": 1, "reset_order_count": 1}
+        assert manager._select_pending_order() == order_path.resolve()
+        assert manager.reset_order_history() == {
+            "reset_task_count": 0,
+            "reset_order_count": 0,
+        }
+    finally:
+        manager.shutdown()
+
+    restored = TaskManager(config, tmp_path)
+    try:
+        assert restored._select_pending_order() == order_path.resolve()
+    finally:
+        restored.shutdown()
 
 
 def test_service_worker_can_start_algorithm_subprocesses(tmp_path) -> None:

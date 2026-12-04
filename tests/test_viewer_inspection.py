@@ -162,6 +162,43 @@ def test_viewer_sku_stale_absent_and_new_result(inspection):
     assert "暂无规划结果" in window.sku_focus_label.text()
 
 
+def test_viewer_sku_host_follow_does_not_jump_or_publish_future_boxes(inspection, tmp_path):
+    import json
+    from PySide6.QtCore import QObject
+    from palletizing_algorithm import result_to_contract
+    window, app, result = inspection
+    result_path = tmp_path / "host-result.json"
+    result_path.write_text(json.dumps(result_to_contract(result)), encoding="utf-8")
+    window._host_status_path = tmp_path / "unused-status.json"
+    window.follow_host_check.setEnabled(True)
+    window._host_status = {"active_station_id": 1, "host_online": True, "stations": {
+        "1": {"state": "WAIT_PLACED", "result_path": str(result_path),
+              "pallet_no": 20, "placed_count": 1, "active_index": 1},
+    }}
+    window.follow_host_check.setChecked(True)
+    root = window.canvas.quick_view.rootObject()
+    assert window.pallet_selector.currentIndex() == 1
+    assert window.playback_slider.value() == 1
+    assert root.property("activeIndex") == 1
+    click_row(window, app, 1)
+    assert window.pallet_selector.currentIndex() == 1
+    assert window.playback_slider.value() == 1
+    assert root.property("highlightedVisibleCount") == 0  # B starts at sequence 2.
+    assert root.property("visibleCount") == 1
+    assert root.property("activeIndex") == 1
+    assert "取消跟随" in window.sku_focus_label.text()
+    window._host_status["stations"]["1"].update(placed_count=2, active_index=2)
+    window._apply_host_status()
+    assert root.property("highlightedVisibleCount") == 1
+    window._host_status["stations"]["1"].update(pallet_no=30, placed_count=0, active_index=0)
+    window._apply_host_status()
+    assert window.pallet_selector.currentIndex() == 2
+    assert root.property("highlightedVisibleCount") == 0
+    assert root.findChild(QObject, "skuOutlineInstances").property("instanceCountOverride") == 0
+    window.follow_host_check.setChecked(False)
+    click_row(window, app, 1)
+    assert window.pallet_selector.currentIndex() == 1
+    assert window.playback_slider.value() == 3
 
 
 def test_viewer_all_parameters_have_accessible_help_and_fit_small_window(inspection):
@@ -175,20 +212,19 @@ def test_viewer_all_parameters_have_accessible_help_and_fit_small_window(inspect
     window.log_toggle.setChecked(True)
     app.processEvents()
     assert set(window.parameter_help_buttons) == set(PARAMETER_HELP)
-    assert len(PARAMETER_HELP) == 14
-    assert {"node_limit", "squeeze_risk_clearance", "vertical_approach_clearance"}.isdisjoint(PARAMETER_HELP)
+    assert len(PARAMETER_HELP) == 16
     assert 'strict_construction_height' not in PARAMETER_HELP
     assert not hasattr(window, 'strict_construction_height')
     for key, button in window.parameter_help_buttons.items():
         assert button.accessibleName().endswith("说明")
-        for word in ("默认值", "界面允许范围", "Viewer"):
+        for word in ("默认值", "界面允许范围", "Viewer", "Host"):
             assert word in button.toolTip()
         assert getattr(window, key).toolTip() == button.toolTip()
         window.parameter_scroll.ensureWidgetVisible(button)
         app.processEvents()
         point = button.mapTo(window.parameter_scroll.viewport(), button.rect().center())
         assert window.parameter_scroll.viewport().rect().contains(point)
-    assert "填 0 表示不设上限" in window.parameter_help_buttons["time_limit"].toolTip()
+    assert "填 0 表示不设上限" in window.parameter_help_buttons["node_limit"].toolTip()
     assert "每侧" in window.parameter_help_buttons["gripper_clearance"].toolTip()
     button = window.parameter_help_buttons["transition_height_factor"]
     window.parameter_scroll.ensureWidgetVisible(button)
@@ -208,6 +244,11 @@ def test_viewer_inspection_small_window_with_live_notice_and_stale_parameters(in
     # A different parameter set remains explicitly marked as stale, but the
     # unchanged order can still be inspected without mutating its old result.
     window.box_gap.setValue(20)
+    with QSignalBlocker(window.follow_host_check):
+        window.follow_host_check.setChecked(True)
+    window._host_station_id = 1
+    window._live_placed_count = 1
+    window._live_active_index = 0
     click_row(window, app, 0)
     assert not window.result_state_label.isHidden()
     assert not window.sku_focus_bar.isHidden()

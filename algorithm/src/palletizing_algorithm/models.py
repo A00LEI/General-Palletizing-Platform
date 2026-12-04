@@ -67,7 +67,7 @@ class PalletSpec:
 
 @dataclass(frozen=True)
 class GripperSpec:
-    """Fixed envelope, or a carton-cover envelope bounded below by reference dimensions."""
+    """Fixed body, or carton-adaptive upper bound with a minimum mechanical footprint."""
 
     length: float = 500.0
     width: float = 400.0
@@ -77,10 +77,8 @@ class GripperSpec:
     geometry_mode: str = "fixed"
 
     def __post_init__(self) -> None:
-        if self.geometry_mode == "variable_minimum":  # Explicit legacy geometry alias; identical bounds.
-            object.__setattr__(self, "geometry_mode", "carton_cover")
-        if not isinstance(self.geometry_mode,str) or self.geometry_mode not in {"fixed", "carton_cover"}:
-            raise ValueError("夹具模型必须是fixed或carton_cover。")
+        if not isinstance(self.geometry_mode,str) or self.geometry_mode not in {"fixed", "variable_minimum"}:
+            raise ValueError("夹具模型必须是fixed或variable_minimum。")
         if self.length <= 0 or self.width <= 0:
             raise ValueError("夹具长、宽必须大于 0。")
         if self.clearance < 0:
@@ -98,7 +96,7 @@ class GripperSpec:
     def body_size(self, box_length: float, box_width: float, rotation_z_deg: int) -> tuple[float, float]:
         """Oriented body bounds, excluding horizontal clearance; box dimensions are oriented too."""
         length, width = self.oriented_size(rotation_z_deg)
-        if self.geometry_mode == "carton_cover":
+        if self.geometry_mode == "variable_minimum":
             return max(box_length, length), max(box_width, width)
         return length, width
 
@@ -107,7 +105,7 @@ class GripperSpec:
         length, width = self.oriented_size(rotation_z_deg)
         length += 2.0 * self.clearance
         width += 2.0 * self.clearance
-        if self.geometry_mode == "carton_cover":
+        if self.geometry_mode == "variable_minimum":
             return max(box_length, length), max(box_width, width)
         return length, width
 

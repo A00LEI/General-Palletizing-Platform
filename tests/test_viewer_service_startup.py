@@ -15,7 +15,7 @@ from palletizing_viewer.service_runtime import LocalServiceRuntime
 def runtime(tmp_path):
     config = tmp_path / 'algorithm/service_config.json'
     config.parent.mkdir()
-    config.write_text(json.dumps(dict(host='127.0.0.1', port=19000)), encoding='utf8')
+    config.write_text(json.dumps(dict(host='127.0.0.1', port=9000)), encoding='utf8')
     calls = []
     identity = dict(pid=71, instance_id='first', implementation_digest='current', code_source='service.py')
     def perform(action, path, *, on_progress):
@@ -64,7 +64,7 @@ def test_existing_service_reuse_does_not_report_a_new_start(runtime):
     assert calls == ['start']
 
 
-@pytest.mark.parametrize('message', ['19000不是当前配置实例',
+@pytest.mark.parametrize('message', ['9000不是当前配置实例，请使用12_重启',
                                   '算法端口被无法核验的进程占用', 'Viewer地址与本机服务配置不一致'])
 def test_stale_foreign_or_wrong_config_never_stopped(runtime, message):
     runtime, calls, _ = runtime
@@ -117,6 +117,47 @@ def qt(monkeypatch):
     return app, ui
 
 
+def test_ready_gate_follow_host_completion_and_disconnect(qt):
+    from PySide6.QtCore import QObject, Signal
+    from palletizing_algorithm import PackingResult
+    app, ui = qt
+    class Monitor(QObject):
+        changed = Signal(object)
+        def __init__(self):
+            super().__init__()
+            self.stops = self.retries = 0
+            self.runtime = SimpleNamespace(require_ready=lambda: None)
+        def start(self):
+            self.changed.emit(dict(state='checking', message='正在检查'))
+        def retry(self): self.retries += 1
+        def stop(self): self.stops += 1
+    monitor = Monitor()
+    window = ui.WorkbenchWindow(service_monitor=monitor)
+    try:
+        app.processEvents()
+        assert not window.optimize_button.isEnabled()
+        assert window.import_button.isEnabled() and window.open_result_button.isEnabled()
+        monitor.changed.emit(dict(state='ready', message='算法就绪'))
+        assert window.optimize_button.isEnabled()
+        assert '就绪' in window.connection_label.text()
+        window.follow_host_check.setChecked(True)
+        assert not window.optimize_button.isEnabled()
+        window.follow_host_check.setChecked(False)
+        assert window.optimize_button.isEnabled()
+        monitor.changed.emit(dict(state='incompatible', message='算法服务不匹配'))
+        assert not window.optimize_button.isEnabled()
+        result = PackingResult(window._planning_config().pallet, list(window.orders), [])
+        window._on_completed(result)
+        window._release_worker()
+        assert not window.optimize_button.isEnabled()
+        window.engine.optimize = lambda *a, **k: pytest.fail('Not ready must not plan')
+        window._start_planning()
+        window.service_retry_button.click()
+        assert monitor.retries == 1
+    finally:
+        window.close()
+        app.processEvents()
+    assert monitor.stops == 1
 
 
 def test_monitor_is_nonblocking_and_closing_does_not_stop_shared_service(qt, runtime):
@@ -199,44 +240,3 @@ def test_real_main_enables_management_but_duplicate_does_not_create_window(qt, m
     monkeypatch.setattr(ui, 'SingleInstanceGuard', Duplicate)
     monkeypatch.setattr(ui, 'WorkbenchWindow', lambda *a, **k: pytest.fail('Duplicate startup must not prepare service'))
     assert ui.main() == 0
-
-
-
-
-def test_ready_gate_completion_and_disconnect(qt):
-    from PySide6.QtCore import QObject, Signal
-    from palletizing_algorithm import PackingResult
-    app, ui = qt
-    class Monitor(QObject):
-        changed = Signal(object)
-        def __init__(self):
-            super().__init__()
-            self.stops = self.retries = 0
-            self.runtime = SimpleNamespace(require_ready=lambda: None)
-        def start(self):
-            self.changed.emit(dict(state='checking', message='正在检查'))
-        def retry(self): self.retries += 1
-        def stop(self): self.stops += 1
-    monitor = Monitor()
-    window = ui.WorkbenchWindow(service_monitor=monitor)
-    try:
-        app.processEvents()
-        assert not window.optimize_button.isEnabled()
-        assert window.import_button.isEnabled() and window.open_result_button.isEnabled()
-        monitor.changed.emit(dict(state='ready', message='算法就绪'))
-        assert window.optimize_button.isEnabled()
-        assert '就绪' in window.connection_label.text()
-        monitor.changed.emit(dict(state='incompatible', message='算法服务不匹配'))
-        assert not window.optimize_button.isEnabled()
-        result = PackingResult(window._planning_config().pallet, list(window.orders), [])
-        window._on_completed(result)
-        window._release_worker()
-        assert not window.optimize_button.isEnabled()
-        window.engine.optimize = lambda *a, **k: pytest.fail('Not ready must not plan')
-        window._start_planning()
-        window.service_retry_button.click()
-        assert monitor.retries == 1
-    finally:
-        window.close()
-        app.processEvents()
-    assert monitor.stops == 1

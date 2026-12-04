@@ -1,19 +1,10 @@
 """Viewer-only navigation and launch defaults; no service or planning required."""
-import importlib.util
 import json
 import os
+import sys
 from pathlib import Path
 
 import pytest
-
-
-def _native_wait(milliseconds):
-    # A Qt event loop releases Python's lock while the threaded renderer calls
-    # its Python signal handler. QTest.qWait can block that callback on Windows.
-    from PySide6.QtCore import QEventLoop, QTimer
-    loop = QEventLoop()
-    QTimer.singleShot(milliseconds, loop.quit)
-    loop.exec()
 
 
 @pytest.fixture
@@ -44,16 +35,69 @@ def playback_window(monkeypatch):
     )
     window._on_completed(result)
     window.show()
-    if os.environ.get("PALLETIZING_VIEWER_NATIVE_TEST") == "1":
-        _native_wait(200)
     app.processEvents()
     yield window, app, result
     window.close()
     app.processEvents()
 
 
+def test_source_viewer_entry_defaults_to_manual_replay(monkeypatch):
+    pytest.importorskip("PySide6.QtWidgets")
+    import palletizing_viewer.qt_app as ui
+    from palletizing_viewer.main import main
+
+    root = Path(__file__).resolve().parents[1]
+    arguments = {}
+
+    def fake_ui(**kwargs):
+        arguments.update(kwargs)
+        return 0
+
+    monkeypatch.delenv("PALLETIZING_HOST_STATUS", raising=False)
+    monkeypatch.setattr(sys, "argv", [str(root / "viewer/run_viewer.py")])
+    monkeypatch.setattr(ui, "main", fake_ui)
+    assert main() == 0
+    assert arguments == {
+        "host_status_path": root / "runtime/host_workbench/viewer_status.json",
+        "follow_host": False,
+    }
 
 
+def test_host_status_path_does_not_enable_follow_on_start(tmp_path, monkeypatch):
+    widgets = pytest.importorskip("PySide6.QtWidgets")
+    monkeypatch.setenv("QT_QPA_PLATFORM", "offscreen")
+    import palletizing_viewer.qt_app as ui
+    from palletizing_viewer.settings import DEFAULT_UI_SETTINGS
+
+    monkeypatch.setattr(ui, "load_ui_settings", lambda: dict(DEFAULT_UI_SETTINGS))
+    status_path = tmp_path / "viewer_status.json"
+    status_path.write_text(json.dumps({
+        "schema_version": "1.0", "host_online": True,
+        "active_station_id": 1, "preferred_station_id": 1,
+        "stations": {str(i): {
+            "station_id": i, "state": "IDLE", "placed_count": 0,
+            "total_boxes": 0, "result_path": "", "order_name": "",
+            "task_id": None, "pallet_no": None, "active_index": None,
+            "alarm": None,
+        } for i in (1, 2)},
+    }), encoding="utf-8")
+    app = widgets.QApplication.instance() or widgets.QApplication([])
+    window = ui.WorkbenchWindow(host_status_path=status_path)
+    try:
+        app.processEvents()
+        assert window.follow_host_check.isEnabled()
+        assert not window.follow_host_check.isChecked()
+        assert window._host_status is not None
+        assert window._host_station_id is None
+        assert window.result is None
+        window.follow_host_check.click()
+        assert window.follow_host_check.isChecked()
+        assert not window.playback_slider.isEnabled()
+        window.follow_host_check.click()
+        assert window.playback_slider.isEnabled()
+    finally:
+        window.close()
+        app.processEvents()
 
 
 @pytest.mark.parametrize("surface", ["slider", "quick", "container", "view"])
@@ -92,7 +136,7 @@ def test_arrow_keys_step_once_after_clicking_playback_surfaces(playback_window, 
     assert window.playback_slider.value() == 2
 
 
-def test_scene_keys_pause_playback(playback_window):
+def test_scene_keys_pause_playback_but_never_override_host_progress(playback_window):
     from PySide6.QtCore import Qt
     from PySide6.QtTest import QTest
 
@@ -107,6 +151,14 @@ def test_scene_keys_pause_playback(playback_window):
     assert window.playback_slider.value() == before + 1
     assert not window.playback_timer.isActive()
     assert not window.play_button.isChecked()
+    window._set_follow_host(True)
+    before = window.playback_slider.value()
+    for key in (Qt.Key_Left, Qt.Key_Down, Qt.Key_Right, Qt.Key_Up):
+        QTest.keyClick(window.canvas.quick_view, key)
+        assert window.playback_slider.value() == before
+    window._set_follow_host(False)
+    QTest.keyClick(window.canvas.quick_view, Qt.Key_Right)
+    assert window.playback_slider.value() == before + 1
 
 
 def test_scene_navigation_is_local_and_does_not_change_camera_or_result(playback_window):
@@ -178,7 +230,7 @@ def test_native_click_transfers_keyboard_focus_between_slider_and_3d(playback_wi
 
     window, app, _ = playback_window
     window.activateWindow()
-    _native_wait(200)
+    QTest.qWait(200)
     QTest.mouseClick(window.playback_slider, Qt.LeftButton, pos=QPoint(20, 5))
     app.processEvents()
     window.playback_slider.setValue(1)
@@ -186,7 +238,7 @@ def test_native_click_transfers_keyboard_focus_between_slider_and_3d(playback_wi
     QTest.keyClick(QApplication.focusWidget(), Qt.Key_Right)
     assert window.playback_slider.value() == 2
     QTest.mouseClick(window.canvas.quick_view, Qt.LeftButton, pos=QPoint(30, 30))
-    _native_wait(100)
+    QTest.qWait(100)
     assert QApplication.focusWindow() is window.canvas.quick_view
     QTest.keyClick(QApplication.focusWindow(), Qt.Key_Left)
     assert window.playback_slider.value() == 1

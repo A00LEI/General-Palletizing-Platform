@@ -25,8 +25,6 @@ def test_viewer_defaults_match_factory_test_dimensions() -> None:
     ) == (1300, 1100, 1500)
     assert (config.gripper.length, config.gripper.width) == (300, 200)
     assert config.squeeze_risk_clearance == 30.0
-    assert config.vertical_approach_clearance == 30.0
-    assert config.max_search_nodes is None
 
 
 def test_missing_viewer_settings_use_defaults(tmp_path) -> None:
@@ -57,23 +55,10 @@ def test_legacy_settings_merge_new_parameter_defaults(tmp_path) -> None:
     assert loaded["gripper_width"] == "250"
     assert loaded["transition_height_factor"] == 1.2
     assert loaded["transition_horizontal_factor"] == .8
-    assert loaded["time_limit"] == 0
+    assert loaded["time_limit"] == loaded["node_limit"] == 0
 
 
-def test_hidden_planning_settings_are_not_loaded_or_saved(tmp_path) -> None:
-    path = tmp_path / "legacy_hidden.json"
-    hidden = dict(node_limit=100, squeeze_risk_clearance=12, vertical_approach_clearance=8)
-    path.write_text(json.dumps(dict(box_gap="17", **hidden)), encoding="utf-8")
-    loaded = load_ui_settings(path)
-    assert loaded["box_gap"] == "17"
-    assert hidden.keys().isdisjoint(loaded)
-    save_ui_settings(dict(loaded, **hidden), path)
-    saved = json.loads(path.read_text(encoding="utf-8"))
-    assert saved["box_gap"] == "17"
-    assert hidden.keys().isdisjoint(saved)
-
-
-def test_default_path_does_not_import_other_app_settings(tmp_path, monkeypatch) -> None:
+def test_default_path_migrates_legacy_read_only(tmp_path, monkeypatch) -> None:
     from pathlib import Path
     import palletizing_viewer.settings as settings
     legacy = tmp_path / ".palletizing_viewer.json"
@@ -82,7 +67,7 @@ def test_default_path_does_not_import_other_app_settings(tmp_path, monkeypatch) 
     monkeypatch.setattr(settings, "ui_settings_path", lambda: target)
     monkeypatch.setattr(Path, "home", classmethod(lambda cls: tmp_path))
     loaded = settings.load_ui_settings()
-    assert loaded["box_gap"] == DEFAULT_UI_SETTINGS["box_gap"]
+    assert loaded["box_gap"] == "17"
     settings.save_ui_settings(loaded)
     assert target.is_file()
     assert legacy.read_text() == '{"box_gap":"17"}'

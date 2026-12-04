@@ -1,59 +1,77 @@
-# 通用离线三维混合码垛平台
+# 佳佳卫龙纸箱混码项目
 
-本分支包含[佳佳卫龙纸箱混码定制项目](projects/jiajia-weilong/README.md)，独立提供算法、Viewer 和 Host。
-
-算法包、异步任务服务和 Qt Quick 3D Viewer。来自 2026-11-03 实际工作区提取，保留已认可的几何、搜索、质量及路径规则。通用包版本 3.1.0，NDJSON 协议 3，结果模式 1.0。
-
-## 项目集合
-
-点击项目名进入对应分支的根目录。
-
-| 项目 | 适用场景 | 版本与文档 |
-|---|---|---|
-| [通用离线三维混合码垛平台](https://github.com/A00LEI/General-Palletizing-Platform/tree/codex/generic-platform) | Python 算法、异步任务服务、Qt Quick 3D Viewer | 3.1.0 · [使用说明](#本机使用) |
-| [半托与叠罗汉离线混码](https://github.com/A00LEI/General-Palletizing-Platform/tree/codex/project-arhat-mixed) | C# 整单规划半托和叠罗汉两个工位，提供 .NET Framework 4.8 接入示例与 WPF Viewer | 5.4.2 · [验收记录](https://github.com/A00LEI/General-Palletizing-Platform/blob/6a3bf4bffba8cf30e147ecc253021c7b5f502579/docs/acceptance.md) |
-
-## 目录
+本分支根目录包含可独立安装的 Windows x64 定制项目。它包含离线整单算法、异步服务、带生产跟随功能的 Viewer，以及负责双工位和 PLC、视觉、机器人、RCS 通讯的 Host。
 
 | 目录 | 用途 |
 |---|---|
-| algorithm | 无 GUI 依赖的算法、公共数据契约、服务、可选履约预处理 |
-| viewer | 订单编辑、参数、试算、结果导入导出、三维回放 |
-| configs | 服务配置；默认回环端口 19000，与原项目隔离 |
-| examples | 匿名订单和 Python/服务调用示例 |
-| tests | 通用单元测试、流程测试、匿名固定订单与质量反例 |
-| docs | 技术基线、规则目录、接口、决策与验收 |
-| scripts | 启动入口 |
-| tools | 回归与审计工具 |
-| runtime | 设置、任务、结果、缓存、日志、私有来源证据；不提交 Git |
+| algorithm/ | 定制算法源码、JSON 服务及本机演示配置 |
+| viewer/ | Qt Quick 3D Viewer，试算、导入、回放及跟随 Host |
+| host/ | 定制 Host、设备协议、调度、模拟器及 Host 测试 |
+| examples/ | 合成订单、库调用，以及生成本机 Host 配置的脚本 |
+| tests/ | 可由合成数据复现的算法、服务、Viewer 测试 |
+| deployment/ | 算法服务的启动与管理脚本 |
+| docs/schemas/ | 请求与结果的 JSON Schema |
+| runtime/ | 安装后产生的设置、订单、任务、结果和缓存 |
 
-## 本机使用
+## 通用基线和定制范围
 
-本次已创建 `.venv`（Python 3.9.17），安装当前两个包及 PySide6 6.10.2。双击 `scripts/start_viewer.vbs` 可启动新平台 Viewer。此轮实施只运行隔离测试，没有启动日常使用的 19000 服务。正常打开 Viewer 后会核验并准备自己的服务；不会停止其他服务。
+项目分支基于通用默认分支提交 [e01cda2](https://github.com/A00LEI/General-Palletizing-Platform/commit/e01cda243d67f147639bcee89e6b798871e6b8c1)。共同算法来源可追溯到通用平台的提取提交 [ffe5edc](https://github.com/A00LEI/General-Palletizing-Platform/commit/ffe5edc)。本分支的首次项目快照来自原定制项目的本地源码。
 
-双击 `scripts/manage_service.vbs` 打开“算法服务管理”，点击“打开服务”“关闭服务”或“重启服务”。算法代码更新后使用“重启服务”，完成后 Viewer 会重新核验连接。关闭和重启会拒绝排队或运行中的任务；打开或关闭管理窗口本身不会改变服务状态。此入口支持当前 Windows 本机环境，详细边界见 [服务维护决策](docs/decisions/006-service-management.md)。
+本目录的算法与 Viewer 包为 3.0.0，算法策略为 completed_candidate_lifecycle_v7，质量规则为 complete-quality-v1.3，NDJSON 协议为 3，规划结果格式为 1.0。分支基线上的通用包为 3.1.0。请分别安装到专用虚拟环境，避免同名包互相覆盖。
 
-PowerShell 在本目录执行：
+- 算法保留项目自己的 packing.py、platform_completion.py 搜索实现，并保留 models.py、service.py、client.py、runtime_identity.py 的夹具模型、Excel 订单目录和服务接口行为。通用平台在提取后发展了独立支撑面搜索和末尾合垛，定制算法仍采用本项目当前源码。
+- Viewer 的 host_link.py、live_status.py、qt_app.py 支持读取 Host 的生产状态并联动显示。
+- host/pallet_host/ 是现场集成层，源码版本为 host-20261105-height-r3，工作台使用 24 字段机器人协议，包含重量和本次放置前的最高箱面 Z 值。现场版本和报文须按部署实际版本配套。
+- 仓库样例使用合成数据和回环地址。RCS 地址、模板及站点为模拟占位值，PLC 模拟配置适用于本机。设备连接、接口参数和物料映射通过 Host 设置管理并存入本机 runtime。Viewer 参数保存在本地 viewer/ui_settings.json。
+
+## 安装与启动
+
+在 Windows x64 上使用 Python 3.9。首次获取项目时，在 PowerShell 中执行以下命令。
 
 ```powershell
-.\.venv\Scripts\python.exe -B -m palletizing_viewer.main --data-dir .
-.\.venv\Scripts\python.exe -B examples/library_call.py
-.\.venv\Scripts\python.exe -B -m pytest -q
+git clone --single-branch --branch codex/project-jiajia-weilong https://github.com/A00LEI/General-Palletizing-Platform.git
+cd General-Palletizing-Platform
 ```
 
-新环境使用 Python 3.9，先安装 `requirements-dev.txt`（开发测试工具），再安装 `viewer/requirements.txt` 与 `python -m pip install --no-build-isolation -e ./algorithm -e ./viewer`。仅调用算法可只安装 `algorithm/requirements.txt` 和 `./algorithm`，运行依赖只有 openpyxl 及其依赖。安装后的 Viewer 通过 `--data-dir` 指定独立数据目录。当前仅验证 Windows x64。
+以下命令均在克隆后的仓库根目录执行。
 
-## 阅读顺序
+```powershell
+py -3.9 -m venv .runtime
+.\.runtime\Scripts\python.exe -m pip install -r requirements.txt
+.\.runtime\Scripts\python.exe -m pip check
+```
 
-1. [提取与夹具迁移决策](docs/decisions/001-extraction.md)
-2. [技术基线](docs/baseline/technical-baseline.md)
-3. [规则目录](docs/rules/catalog.md)
-4. [接口与调用](docs/interfaces/api.md)
-5. [验收记录](docs/acceptance/acceptance.md)
-6. [复现步骤与原生画面](docs/acceptance/reproduction.md)
+以合成订单执行一次规划，结果写入 runtime/results/example.json。
 
-这不是任意规则编程器。新增项目优先使用已有参数；新增姿态、承压、重量动力学或设备模型需要独立扩展与验证。此轮没有生成部署包。
+```powershell
+.\.runtime\Scripts\python.exe examples/plan_order.py
+```
 
-## 后续项目
+算法服务默认监听 127.0.0.1:9000。端口如已被其他实例占用，先核对运行实例。Viewer 和 Host 支持复用由本项目配置启动的服务。
 
-通用平台维护分支为 `codex/generic-platform`。新项目可从选定的基线提交派生 `codex/project-项目代号` 分支，在分支根目录维护该项目的源码和使用说明，并在首页项目集合中登记入口。通用改进经完整回归后再纳入基线，设备通讯和客户业务放在该项目的适配层。原项目与本仓库没有 Git 目录、运行数据或服务进程的共享关系。
+```powershell
+.\.runtime\Scripts\python.exe deployment/service_control.py start --config algorithm/service_config.json
+```
+
+在另一终端从本项目目录运行需要的界面。Host 在“通讯设置”中按需手动连接设备。可用 Viewer 打开上面的 example.json 查看垛型。
+
+```powershell
+.\.runtime\Scripts\python.exe viewer/run_viewer.py
+.\.runtime\Scripts\python.exe host/run_workbench.py
+```
+
+可预先生成回环配置模板。该命令要求目标文件尚不存在，避免覆盖已有设置。
+
+```powershell
+.\.runtime\Scripts\python.exe examples/write_host_templates.py
+```
+
+## 测试
+
+```powershell
+.\.runtime\Scripts\python.exe -m pip install -r requirements-dev.txt
+$env:QT_QPA_PLATFORM = 'offscreen'
+.\.runtime\Scripts\python.exe -m pytest --confcutdir . -q
+```
+
+测试使用临时数据与本机回环服务。少量 Hsl SDK 依赖测试在缺少 SDK 时跳过，可通过 PALLET_TEST_HSL_DLL 指定自行准备的 DLL。依赖真实订单、内部基准工具、历史报告或旧快捷方式的用例留在原项目。公开用例覆盖合成订单的规划结果校验、算法服务、Viewer，以及双工位下发 24 字段报文和执行回执。

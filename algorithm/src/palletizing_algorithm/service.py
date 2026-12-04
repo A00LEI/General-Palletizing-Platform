@@ -31,7 +31,7 @@ TASK_STATES = {"queued", "running", "succeeded", "failed", "cancelled"}
 @dataclass
 class ServiceConfig:
     host: str = "127.0.0.1"
-    port: int = 19000
+    port: int = 9000
     state_directory: str = "runtime/algorithm_service"
     input_directory: str = "input"
     output_directory: str = "output"
@@ -79,6 +79,7 @@ class TaskManager:
         self._payloads: dict[str, dict[str, Any]] = {}
         self._processes: dict[str, multiprocessing.Process] = {}
         self._queues: dict[str, Any] = {}
+        self._reset_completed_task_ids: set[str] = set()
         self._load()
 
     def _resolve(self, value: str) -> Path:
@@ -163,6 +164,31 @@ class TaskManager:
             self._dispatch_locked()
             return task
 
+    def reset_order_history(self) -> dict[str, int]:
+        """让当前已成功处理的目录订单重新进入待处理队列。
+
+        只重置自动选单使用的处理标记；历史任务、结果文件和正在运行的
+        任务均保留。重置之后新完成的任务会再次正常标记对应订单为已处理。
+        """
+
+        with self._lock:
+            reset_ids = {
+                task.task_id
+                for task in self._tasks.values()
+                if task.state == "succeeded" and task.order_path
+            }
+            newly_reset = reset_ids - self._reset_completed_task_ids
+            order_paths = {
+                str(self._tasks[task_id].order_path)
+                for task_id in newly_reset
+                if self._tasks[task_id].order_path
+            }
+            self._reset_completed_task_ids.update(reset_ids)
+            self._persist_locked()
+            return {
+                "reset_task_count": len(newly_reset),
+                "reset_order_count": len(order_paths),
+            }
 
     def shutdown(self) -> None:
         with self._lock:
@@ -191,10 +217,8 @@ class TaskManager:
         order_path = (
             Path(str(order_path_value)).resolve()
             if order_path_value
-            else None
+            else self._select_pending_order()
         )
-        if order_path is None:
-            raise ValueError("submit_plan必须提供plan或明确的order_path。")
         if not order_path.is_file():
             raise FileNotFoundError(f"订单文件不存在：{order_path}")
         return {
@@ -203,6 +227,37 @@ class TaskManager:
             "plan": dict(self.config.default_plan),
         }
 
+    def _select_pending_order(self) -> Path:
+        if not self.input_directory.is_dir():
+            raise FileNotFoundError(f"订单目录不存在：{self.input_directory}")
+        completed = {
+            (task.order_path, task.request_digest)
+            for task in self._tasks.values()
+            if (
+                task.state == "succeeded"
+                and task.order_path
+                and task.task_id not in self._reset_completed_task_ids
+            )
+        }
+        candidates = sorted(
+            (
+                path
+                for path in self.input_directory.glob("*.xlsx")
+                if path.is_file() and not path.name.startswith("~$")
+            ),
+            key=lambda path: (path.stat().st_mtime_ns, path.name),
+        )
+        for path in candidates:
+            digest = request_digest(
+                {
+                    "order_path": str(path.resolve()),
+                    "order_sha256": _file_sha256(path),
+                    "plan": dict(self.config.default_plan),
+                }
+            )
+            if (str(path.resolve()), digest) not in completed:
+                return path.resolve()
+        raise FileNotFoundError("订单目录中没有未处理的.xlsx订单。")
 
     def _dispatch_locked(self) -> None:
         active = sum(process.is_alive() for process in self._processes.values())
@@ -295,6 +350,9 @@ class TaskManager:
         if not self.state_file.is_file():
             return
         payload = json.loads(self.state_file.read_text(encoding="utf-8"))
+        self._reset_completed_task_ids = {
+            str(task_id) for task_id in payload.get("reset_completed_task_ids", [])
+        }
         for raw in payload.get("tasks", []):
             task = TaskRecord(**raw)
             if task.state in {"queued", "running"}:
@@ -309,6 +367,7 @@ class TaskManager:
         payload = {
             "protocol_version": PROTOCOL_VERSION,
             "tasks": [task.to_dict() for task in self._tasks.values()],
+            "reset_completed_task_ids": sorted(self._reset_completed_task_ids),
         }
         _atomic_write_json(self.state_file, payload)
 
@@ -415,6 +474,12 @@ class AlgorithmTCPServer(socketserver.ThreadingTCPServer):
         if message_type == "submit_plan":
             task = self.manager.submit(message)
             return _task_response("task_accepted", task)
+        if message_type == "reset_order_history":
+            return {
+                "protocol_version": PROTOCOL_VERSION,
+                "type": "order_history_reset",
+                **self.manager.reset_order_history(),
+            }
         task_id = str(message.get("task_id", "")).strip()
         if not task_id:
             raise ValueError(f"{message_type}缺少task_id。")
@@ -437,7 +502,7 @@ def _task_response(response_type: str, task: TaskRecord) -> dict[str, Any]:
 
 def load_service_config(path: Path) -> ServiceConfig:
     if not path.is_file():
-        raise FileNotFoundError(f"服务配置不存在：{path}")
+        return ServiceConfig()
     payload = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(payload, dict):
         raise ValueError("服务配置根节点必须是JSON对象。")
@@ -475,7 +540,7 @@ def _utc_now() -> str:
 
 def main(*, ready_callback: Optional[Callable[[AlgorithmTCPServer], None]] = None) -> int:
     parser = argparse.ArgumentParser(description="纸箱码垛算法异步整单服务")
-    parser.add_argument("--config", type=Path, default=Path.cwd() / "configs/service.json")
+    parser.add_argument("--config", type=Path, default=Path.cwd() / "service_config.json")
     arguments = parser.parse_args()
     config_path = arguments.config.resolve()
     config = load_service_config(config_path)

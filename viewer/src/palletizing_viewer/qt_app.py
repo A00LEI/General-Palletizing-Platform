@@ -3,7 +3,6 @@ from __future__ import annotations
 import json
 import logging
 import os
-import random
 import sys
 import time
 from pathlib import Path
@@ -53,11 +52,10 @@ from palletizing_algorithm import (
 )
 from palletizing_algorithm.io import export_result_excel
 from palletizing_viewer.planning import PlanningConfig, PlanningEngine
+from palletizing_viewer.live_status import HostStatusMonitor
 from palletizing_viewer.qtquick3d_view import Pallet3DView
 from palletizing_viewer.result_adapter import packing_result_from_contract
-from palletizing_viewer.settings import (
-    SAMPLE_ORDER_RANGES, SAMPLE_SKU_COUNT_RANGE, load_ui_settings, save_ui_settings,
-)
+from palletizing_viewer.settings import load_ui_settings, save_ui_settings
 from palletizing_viewer.single_instance import SingleInstanceGuard
 from palletizing_viewer.ui_components import DimensionsDelegate, OrderTableWidget
 from palletizing_viewer.carton_preview import CartonPreview
@@ -68,8 +66,8 @@ from palletizing_viewer.service_status import ServiceMonitor, ServiceStatusDialo
 
 
 LOGGER = logging.getLogger("palletizing.viewer")
-VIEWER_WINDOW_TITLE = "通用码垛工作台"
-VIEWER_INSTANCE_NAME = "Local\\PalletizingPlatform.Viewer"
+VIEWER_WINDOW_TITLE = "纸箱混合码垛工作台 · Next"
+VIEWER_INSTANCE_NAME = "Local\\JiajiaWeilong.PalletizingViewer"
 
 
 class PlanningWorker(QObject):
@@ -120,14 +118,12 @@ class WorkbenchWindow(QMainWindow):
         self,
         engine: Optional[PlanningEngine] = None,
         *,
+        host_status_path: Optional[Path] = None,
+        follow_host: bool = False,
         manage_service: bool = False,
         service_monitor=None,
     ) -> None:
         super().__init__()
-        if engine is None and manage_service:
-            from palletizing_algorithm.local_service import endpoint
-            from palletizing_algorithm.environment import data_root
-            engine = PlanningEngine(*endpoint(data_root() / 'configs/service.json'))
         self.engine = engine or PlanningEngine()
         self.orders: List[Order] = []
         self.result: Optional[PackingResult] = None
@@ -145,12 +141,34 @@ class WorkbenchWindow(QMainWindow):
         self._closing = False
         self._settings = load_ui_settings()
         self._planning_started_at: Optional[float] = None
+        self._host_status_path = (
+            Path(host_status_path).resolve() if host_status_path is not None else None
+        )
+        self._host_status_monitor: Optional[HostStatusMonitor] = None
+        self._host_status: Optional[dict] = None
+        self._host_result_path = ""
+        self._host_station_id: Optional[int] = None
+        self._live_placed_count = 0
+        self._live_active_index: Optional[int] = None
+
         self.setWindowTitle(VIEWER_WINDOW_TITLE)
         self.resize(1440, 900)
         self.setMinimumSize(1180, 720)
         self._build_ui()
         self._apply_style()
         self._generate_sample()
+        if self._host_status_path is not None:
+            self._host_status_monitor = HostStatusMonitor(
+                self._host_status_path, parent=self
+            )
+            self._host_status_monitor.status_changed.connect(
+                self._on_host_status_changed
+            )
+            self._host_status_monitor.read_failed.connect(
+                self._on_host_status_failed
+            )
+            self._host_status_monitor.start()
+            self.follow_host_check.setChecked(bool(follow_host))
         self._refresh_plan_availability()
         if self._manage_service:
             QTimer.singleShot(0, self._start_service_monitor)
@@ -164,7 +182,7 @@ class WorkbenchWindow(QMainWindow):
         header = QHBoxLayout()
         title_box = QHBoxLayout()
         title_box.setSpacing(18)
-        title = QLabel("通用码垛工作台")
+        title = QLabel("生产码垛控制台")
         title.setObjectName("pageTitle")
         subtitle = QLabel("订单试算 · 三维回放")
         subtitle.setObjectName("subtitle")
@@ -245,6 +263,9 @@ class WorkbenchWindow(QMainWindow):
             QAbstractSpinBox.ButtonSymbols.NoButtons
         )
         self.time_limit = self._dimension_spin(self._settings["time_limit"], allow_zero=True)
+        self.node_limit = self._dimension_spin(self._settings["node_limit"], allow_zero=True)
+        self.node_limit.setDecimals(0)
+        self.squeeze_risk_clearance = self._dimension_spin(self._settings["squeeze_risk_clearance"], allow_zero=True)
         self.transition_height_factor = QDoubleSpinBox()
         self.transition_horizontal_factor = QDoubleSpinBox()
         for name, minimum in (("transition_height_factor", 0.01),
@@ -295,6 +316,8 @@ class WorkbenchWindow(QMainWindow):
                     ("非底层支撑率", self.support_ratio),
                     ("整层占用率", self.layer_threshold),
                     ("计算上限 / 秒", self.time_limit),
+                    ("节点上限", self.node_limit),
+                    ("挤压风险间距 / mm", self.squeeze_risk_clearance),
                     ("过渡高度系数", self.transition_height_factor),
                     ("过渡水平系数", self.transition_horizontal_factor),
                 ),
@@ -318,7 +341,7 @@ class WorkbenchWindow(QMainWindow):
         self.parameter_scroll.setWidget(self.parameter_content)
         self.parameter_scroll.setMaximumHeight(250)
         parameter_layout.addWidget(self.parameter_scroll)
-        self.parameter_scope_label = QLabel("保存仅影响 Viewer；不修改服务配置或其他调用方参数。")
+        self.parameter_scope_label = QLabel("保存仅影响 Viewer；不修改服务配置或 Host 订单参数。")
         self.parameter_scope_label.setObjectName("subtitle")
         self.parameter_scope_label.setWordWrap(True)
         parameter_layout.addWidget(self.parameter_scope_label)
@@ -545,6 +568,23 @@ class WorkbenchWindow(QMainWindow):
         self.pallet_count_label = QLabel("暂无结果")
         self.pallet_count_label.setObjectName("subtitle")
         controls.addWidget(self.pallet_count_label)
+        self.follow_host_check = QCheckBox("跟随Host")
+        self.follow_host_check.setToolTip("自动显示上位机当前工位、垛位和码放进度")
+        self.follow_host_check.setEnabled(self._host_status_path is not None)
+        self.follow_host_check.toggled.connect(self._set_follow_host)
+        controls.addWidget(self.follow_host_check)
+        self.host_station_selector = QComboBox()
+        self.host_station_selector.addItem("自动工位", 0)
+        self.host_station_selector.addItem("工位1", 1)
+        self.host_station_selector.addItem("工位2", 2)
+        self.host_station_selector.setEnabled(False)
+        self.host_station_selector.currentIndexChanged.connect(
+            self._apply_host_status
+        )
+        controls.addWidget(self.host_station_selector)
+        self.host_link_label = QLabel("Host：未跟随")
+        self.host_link_label.setObjectName("subtitle")
+        self.host_link_label.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
         controls.addStretch()
         reset_view_button = QPushButton("重置视角")
         reset_view_button.setIcon(self.style().standardIcon(QStyle.SP_BrowserReload))
@@ -655,6 +695,7 @@ class WorkbenchWindow(QMainWindow):
         self.log_toggle.setCheckable(True)
         header.addWidget(self.log_toggle)
         header.addStretch()
+        header.addWidget(self.host_link_label)
         header.addWidget(self.renderer_label)
         self.connection_label = QLabel("算法：正在检查…" if self._manage_service else "算法：由调用方管理")
         self.connection_label.setObjectName("subtitle")
@@ -710,7 +751,7 @@ class WorkbenchWindow(QMainWindow):
 
     def _refresh_plan_availability(self):
         idle = self._thread is None
-        self.optimize_button.setEnabled(self._service_ready and idle)
+        self.optimize_button.setEnabled(self._service_ready and idle and not self.follow_host_check.isChecked())
         self.service_retry_button.setEnabled(idle and self._service_state['state'] not in {'checking', 'starting'})
 
     @Slot()
@@ -846,11 +887,12 @@ class WorkbenchWindow(QMainWindow):
             return
         self._highlighted_sku = sku
         self.canvas.highlight_sku(sku)
-        self.play_button.setChecked(False)
-        first_pallet = next(iter(self._sku_pallets[sku]))
-        self.pallet_selector.setCurrentIndex(first_pallet)
-        self.canvas.clear_selection()
-        self.playback_slider.setValue(self.playback_slider.maximum())
+        if not self.follow_host_check.isChecked():
+            self.play_button.setChecked(False)
+            first_pallet = next(iter(self._sku_pallets[sku]))
+            self.pallet_selector.setCurrentIndex(first_pallet)
+            self.canvas.clear_selection()
+            self.playback_slider.setValue(self.playback_slider.maximum())
         self._refresh_canvas()
 
     @Slot()
@@ -875,13 +917,15 @@ class WorkbenchWindow(QMainWindow):
             distribution += f"等 {len(pallet_ids)}"
         name = sku[:18] + "…" if len(sku) > 18 else sku
         text = f"SKU：{name} · 本垛显示 {visible}/{counts.get(index, 0)} 箱 · 分布第 {distribution} 垛"
+        if self.follow_host_check.isChecked():
+            text += "；取消跟随后可跳垛查看完整分布"
         self.sku_focus_label.setText(text)
         self.sku_focus_label.setToolTip(f"{sku}\n分布于第 {'、'.join(pallet_ids)} 垛。蓝色轮廓标记已显示的同 SKU 箱体；其他箱体柔和降色但保持真实遮挡。白色角标表示手动选中的单箱。")
         self.clear_sku_button.setText("清除高亮")
         self.sku_focus_bar.show()
 
     def _toggle_playback(self, playing: bool) -> None:
-        if playing and not self.playback_slider.maximum():
+        if playing and (self.follow_host_check.isChecked() or not self.playback_slider.maximum()):
             self.play_button.setChecked(False)
             return
         self.play_button.setIcon(self.style().standardIcon(
@@ -895,7 +939,7 @@ class WorkbenchWindow(QMainWindow):
 
     def _step_playback(self, delta: int) -> None:
         if not self.playback_slider.isEnabled():
-            return
+            return  # Host-confirmed progress must not be changed by local keys.
         self.play_button.setChecked(False)
         self.playback_slider.setValue(self.playback_slider.value() + delta)
 
@@ -967,15 +1011,9 @@ class WorkbenchWindow(QMainWindow):
 
     @Slot()
     def _generate_sample(self) -> None:
-        rng = random.SystemRandom()
-        while True:
-            orders = generate_orders(rng.getrandbits(64), rng.randint(*SAMPLE_SKU_COUNT_RANGE),
-                                     SAMPLE_ORDER_RANGES)
-            if orders != self.orders:
-                break
-        self.orders = orders
+        self.orders = generate_orders(42, 6)
         self._populate_orders()
-        self._append_log(f"已生成测试订单：{len(self.orders)} 种规格，共 {sum(o.quantity for o in self.orders)} 箱。")
+        self._append_log("已生成随机种子 42 的确定性样例。")
 
     def _populate_orders(self, result: Optional[PackingResult] = None) -> None:
         blocker = QSignalBlocker(self.order_table)
@@ -1067,7 +1105,6 @@ class WorkbenchWindow(QMainWindow):
                 config.full_layer_coverage_threshold != result.full_layer_coverage_threshold,
                 config.transition_height_factor != result.transition_height_factor,
                 config.transition_horizontal_factor != result.transition_horizontal_factor,
-                config.vertical_approach_clearance != result.vertical_approach_clearance,
                 config.squeeze_risk_clearance != result.squeeze_risk_clearance,
                 config.time_limit_seconds != result.time_limit_seconds,
                 config.max_search_nodes != result.max_search_nodes,
@@ -1096,14 +1133,16 @@ class WorkbenchWindow(QMainWindow):
                 self.gripper_clearance.value(),
                 self.gripper_contact_height.value(),
                 self.gripper_body_height.value(),
-                'fixed',
+                self._settings.get('gripper_geometry_mode', 'fixed'),
             ),
             box_gap=self.box_gap.value(),
             support_ratio=self.support_ratio.value(),
             full_layer_coverage_threshold=self.layer_threshold.value(),
+            squeeze_risk_clearance=self.squeeze_risk_clearance.value(),
             transition_height_factor=self.transition_height_factor.value(),
             transition_horizontal_factor=self.transition_horizontal_factor.value(),
             time_limit_seconds=(self.time_limit.value() or None),
+            max_search_nodes=(int(self.node_limit.value()) or None),
             strict_construction_height=True,
         )
 
@@ -1203,12 +1242,12 @@ class WorkbenchWindow(QMainWindow):
     def _release_worker(self) -> None:
         self._thread = None
         self._worker = None
-        self.open_result_button.setEnabled(True)
+        self.open_result_button.setEnabled(not self.follow_host_check.isChecked())
         self._refresh_plan_availability()
 
     @Slot()
     def _configure_playback(self) -> None:
-        enabled = bool(self.result and self.result.pallets)
+        enabled = bool(self.result and self.result.pallets) and not self.follow_host_check.isChecked()
         for button in (self.previous_button, self.play_button, self.next_button):
             button.setEnabled(enabled)
         self.pallet_count_label.setText(f"共 {len(self.result.pallets)} 垛" if self.result else "暂无结果")
@@ -1233,10 +1272,20 @@ class WorkbenchWindow(QMainWindow):
         index = min(index, len(self.result.pallets) - 1)
         count = len(self.result.pallets[index].placements)
         if self.playback_slider.maximum() != count:
-            self._configure_playback()
-        visible = self.playback_slider.value()
-        active_index = None
-        self.playback_label.setText(f"{visible} / {count}")
+            if self.follow_host_check.isChecked():
+                self.playback_slider.setRange(0, count)
+            else:
+                self._configure_playback()
+        following = self.follow_host_check.isChecked() and self._host_station_id is not None
+        visible = (
+            max(0, min(self._live_placed_count, count))
+            if following
+            else self.playback_slider.value()
+        )
+        active_index = self._live_active_index if following else None
+        self.playback_label.setText(
+            f"已码放 {visible} / {count}" if following else f"{visible} / {count}"
+        )
         self.canvas.show_result(
             self.result,
             index,
@@ -1266,11 +1315,14 @@ class WorkbenchWindow(QMainWindow):
             self._planning_config()  # Validate before replacing the saved settings.
             values = {name: getattr(self, name).value() for name in (
                 "pallet_length", "pallet_width", "pallet_height", "box_gap",
-                "support_ratio", "layer_threshold", "time_limit",
-                "transition_height_factor", "transition_horizontal_factor",
+                "support_ratio", "layer_threshold", "time_limit", "node_limit",
+                "squeeze_risk_clearance", "transition_height_factor", "transition_horizontal_factor",
                 "gripper_length", "gripper_width", "gripper_clearance",
                 "gripper_contact_height", "gripper_body_height")}
             values["show_gripper"] = self.gripper_check.isChecked()
+            # Preserve legacy request metadata without exposing equipment modes
+            # as controls in the general-purpose Viewer.
+            values['gripper_geometry_mode'] = self._settings.get('gripper_geometry_mode', 'fixed')
             values["strict_construction_height"] = True
             path = save_ui_settings(values)
         except (OSError, ValueError) as exc:
@@ -1279,10 +1331,171 @@ class WorkbenchWindow(QMainWindow):
         self._settings.update(values)
         self._append_log(f"规划参数已保存：{path}；下次启动自动恢复。算法服务配置未修改。")
 
+    @Slot(bool)
+    def bind_host(self, path) -> None:
+        """Explicit binding only; an in-progress independent plan is never interrupted."""
+        if self._thread is not None:
+            raise ValueError('Viewer正在独立规划，完成或取消本次规划后再切换Host联动。')
+        from palletizing_viewer.live_status import load_host_viewer_status
+        path = Path(path).resolve()
+        load_host_viewer_status(path)
+        if self._host_status_monitor is not None:
+            self._host_status_monitor.stop()
+            self._host_status_monitor.deleteLater()
+        self._host_status_path = path
+        self._host_status = None
+        self._host_result_path = ''
+        self._host_station_id = None
+        self._host_status_monitor = HostStatusMonitor(path, parent=self)
+        self._host_status_monitor.status_changed.connect(self._on_host_status_changed)
+        self._host_status_monitor.read_failed.connect(self._on_host_status_failed)
+        self.follow_host_check.setEnabled(True)
+        self.follow_host_check.setChecked(True)
+        self._set_follow_host(True)
+        self._host_status_monitor.start()
 
+    def _set_follow_host(self, enabled: bool) -> None:
+        self.play_button.setChecked(False)
+        for button in (self.previous_button, self.play_button, self.next_button):
+            button.setEnabled(not enabled and bool(self.result and self.result.pallets))
+        self.host_station_selector.setEnabled(enabled)
+        self.pallet_selector.setEnabled(not enabled)
+        self.playback_slider.setEnabled(not enabled)
+        self.import_button.setEnabled(not enabled)
+        self.sample_button.setEnabled(not enabled)
+        self.open_result_button.setEnabled(not enabled and self._thread is None)
+        self._refresh_plan_availability()
+        if enabled:
+            if self._host_status_path is None:
+                self.host_link_label.setText("Host：未配置状态文件")
+                return
+            self._apply_host_status()
+        else:
+            self._host_station_id = None
+            self._live_active_index = None
+            self.host_link_label.setText("Host：未跟随")
+            if self.progress.maximum() == 0:
+                self.progress.setRange(0, 100)
+                self.progress.setValue(0)
+            self._refresh_canvas()
 
+    @Slot(object)
+    def _on_host_status_changed(self, payload: object) -> None:
+        if not isinstance(payload, dict):
+            return
+        self._host_status = payload
+        if self.follow_host_check.isChecked():
+            self._apply_host_status()
 
+    @Slot(str)
+    def _on_host_status_failed(self, message: str) -> None:
+        if self.follow_host_check.isChecked():
+            self.host_link_label.setText("Host：状态不可用")
+        self._append_log(message)
 
+    @Slot()
+    def _apply_host_status(self, *_signal_args: object) -> None:
+        if not self.follow_host_check.isChecked():
+            return
+        payload = self._host_status
+        if not isinstance(payload, dict):
+            self.host_link_label.setText("Host：等待状态文件")
+            return
+        stations = payload.get("stations", {})
+        requested = int(self.host_station_selector.currentData() or 0)
+        station_id: Optional[int] = requested or None
+        if station_id is None:
+            active = payload.get("active_station_id")
+            if active is not None and str(active) in stations:
+                station_id = int(active)
+            elif self._host_station_id is not None:
+                previous = stations.get(str(self._host_station_id), {})
+                if previous.get("task_id") or previous.get("result_path"):
+                    station_id = self._host_station_id
+            if station_id is None:
+                for candidate in (1, 2):
+                    item = stations.get(str(candidate), {})
+                    if item.get("task_id") or item.get("result_path"):
+                        station_id = candidate
+                        break
+        if station_id is None or not isinstance(stations.get(str(station_id)), dict):
+            self._host_station_id = None
+            self.host_link_label.setText("Host：空闲")
+            self.status_label.setText("● Host 空闲")
+            return
+
+        station = stations[str(station_id)]
+        self._host_station_id = station_id
+        state = str(station.get("state") or "UNKNOWN")
+        online = bool(payload.get("host_online", True))
+        order_name = str(station.get("order_name") or "")
+        task_id = str(station.get("task_id") or "")
+        result_path = str(station.get("result_path") or "")
+        prefix = "Host" if online else "Host已退出 · 最后状态"
+        detail = order_name or task_id or "暂无订单"
+        self.host_link_label.setText(
+            "{} · 工位{} · {} · {}".format(prefix, station_id, state, detail)
+        )
+        self.status_label.setText("● Host · 工位{} {}".format(station_id, state))
+
+        if not result_path:
+            planning = payload.get("planning")
+            if isinstance(planning, dict):
+                self.progress.setRange(0, 0)
+                self.status_label.setText("● Host · 订单计算中")
+            return
+        try:
+            resolved = str(Path(result_path).resolve())
+            if resolved != self._host_result_path:
+                result = packing_result_from_contract(resolved)
+                self.result = result
+                self._reset_result_inspection()
+                self.orders = list(result.orders)
+                self._populate_orders(result)
+                self.pallet_selector.blockSignals(True)
+                self.pallet_selector.clear()
+                self.pallet_selector.addItems(
+                    [f"第 {plan.pallet_id} 垛" for plan in result.pallets]
+                )
+                self.pallet_selector.blockSignals(False)
+                self._host_result_path = resolved
+                self._append_log("已跟随Host加载结果：{}".format(resolved))
+        except Exception as exc:
+            self.host_link_label.setText("Host：结果读取失败")
+            self._append_log("Host结果读取失败：{}".format(exc))
+            return
+        if self.result is None or not self.result.pallets:
+            return
+
+        pallet_no = station.get("pallet_no")
+        pallet_index = next(
+            (
+                index
+                for index, plan in enumerate(self.result.pallets)
+                if int(plan.pallet_id) == int(pallet_no)
+            ),
+            0,
+        ) if pallet_no is not None else 0
+        self.pallet_selector.blockSignals(True)
+        self.pallet_selector.setCurrentIndex(pallet_index)
+        self.pallet_selector.blockSignals(False)
+        count = len(self.result.pallets[pallet_index].placements)
+        placed = max(0, min(int(station.get("placed_count", 0)), count))
+        active_index_value = station.get("active_index")
+        active_index = (
+            int(active_index_value) if active_index_value is not None else None
+        )
+        if active_index is not None and not 0 <= active_index < count:
+            active_index = None
+        self._live_placed_count = placed
+        self._live_active_index = active_index
+        self.playback_slider.blockSignals(True)
+        self.playback_slider.setRange(0, count)
+        self.playback_slider.setValue(placed)
+        self.playback_slider.blockSignals(False)
+        self.progress.setRange(0, 100)
+        self.progress.setValue(round(100 * placed / max(count, 1)))
+        self._refresh_canvas()
 
     @Slot()
     def _reset_3d_view(self) -> None:
@@ -1416,6 +1629,8 @@ class WorkbenchWindow(QMainWindow):
 
     def closeEvent(self, event) -> None:  # noqa: N802 - Qt API name.
         self.playback_timer.stop()
+        if self._host_status_monitor is not None:
+            self._host_status_monitor.stop()
         if self._worker is not None:
             self._worker.cancel()
         if self._thread is not None:
@@ -1434,16 +1649,37 @@ class WorkbenchWindow(QMainWindow):
                 app.quit()
 
 
-def main() -> int:
-    instance_guard = SingleInstanceGuard(VIEWER_INSTANCE_NAME, VIEWER_WINDOW_TITLE)
+def main(
+    *,
+    host_status_path: Optional[Path] = None,
+    follow_host: bool = False,
+) -> int:
+    os.environ.setdefault("QSG_INFO", "1")
+    instance_guard = SingleInstanceGuard(
+        VIEWER_INSTANCE_NAME,
+        VIEWER_WINDOW_TITLE,
+    )
     if not instance_guard.acquire():
+        if follow_host and host_status_path is not None:
+            app = QApplication.instance() or QApplication(sys.argv)
+            from palletizing_viewer.host_link import request_binding
+            error = request_binding(host_status_path)
+            if error:
+                app = QApplication.instance() or QApplication(sys.argv)
+                QMessageBox.warning(None, 'Viewer联动未切换', error)
         instance_guard.activate_existing_window()
         return 0
     try:
         app = QApplication.instance() or QApplication(sys.argv)
-        app.setApplicationName("Palletizing Platform")
-        app.setOrganizationName("PalletizingPlatform")
-        window = WorkbenchWindow(manage_service=True)
+        app.setApplicationName("纸箱混合码垛工作台")
+        app.setOrganizationName("Palletizing Next")
+        window = WorkbenchWindow(
+            host_status_path=host_status_path,
+            follow_host=follow_host,
+            manage_service=True,
+        )
+        from palletizing_viewer.host_link import HostLinkServer
+        window._host_link_server = HostLinkServer(window)
         window.show()
         window.raise_()
         window.activateWindow()

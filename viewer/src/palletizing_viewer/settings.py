@@ -16,9 +16,12 @@ DEFAULT_UI_SETTINGS: dict[str, Any] = {
     "support_ratio": 0.9,
     "layer_threshold": 0.9,
     "time_limit": 0,
+    "node_limit": 0,
+    "squeeze_risk_clearance": 30,
     "transition_height_factor": 1.2,
     "transition_horizontal_factor": 0.8,
     "gripper_length": "300",
+    "gripper_geometry_mode": "fixed",
     "gripper_width": "200",
     "gripper_clearance": "10",
     "gripper_contact_height": "50",
@@ -27,26 +30,23 @@ DEFAULT_UI_SETTINGS: dict[str, Any] = {
     "strict_construction_height": True,
 }
 
-# Test-order generation stays internal; these are not saved UI controls.
-SAMPLE_SKU_COUNT_RANGE = (3, 8)
-SAMPLE_ORDER_RANGES = {
-    "length": (200, 600),
-    "width": (150, 500),
-    "height": (120, 400),
-    "quantity": (2, 12),
-}
-
-
-
 
 def ui_settings_path() -> Path:
-    from palletizing_algorithm.environment import data_root
-    return data_root() / 'runtime/config/viewer_settings.json'
+    if getattr(sys, 'frozen', False):
+        from palletizing_runtime import runtime_root
+        return runtime_root() / 'config/viewer_settings.json'
+    # Both source checkout and bundled .runtime live below the deployment root.
+    for parent in Path(__file__).resolve().parents:
+        if (parent / "algorithm/service_config.json").is_file():
+            return parent / "viewer/ui_settings.json"
+    return Path.home() / ".palletizing_viewer.json"
 
 
 def load_ui_settings(path: Optional[Union[str, Path]] = None) -> dict[str, Any]:
     result = dict(DEFAULT_UI_SETTINGS)
     source = Path(path) if path is not None else ui_settings_path()
+    if path is None and not source.is_file() and not getattr(sys, 'frozen', False):
+        source = Path.home() / ".palletizing_viewer.json"  # Read-only legacy migration.
     if not source.is_file():
         return result
     try:

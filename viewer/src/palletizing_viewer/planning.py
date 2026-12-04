@@ -67,7 +67,7 @@ class PlanningConfig:
 class PlanningEngine:
     """Viewer到V3异步算法服务的适配器。"""
 
-    def __init__(self, host: str = "127.0.0.1", port: int = 19000) -> None:
+    def __init__(self, host: str = "127.0.0.1", port: int = 9000) -> None:
         self.client = AlgorithmServiceClient(host, port)
         self._task_id: Optional[str] = None
 
