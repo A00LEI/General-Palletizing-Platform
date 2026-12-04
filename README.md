@@ -9,6 +9,7 @@
 | 项目 | 适用场景 | 版本与文档 |
 |---|---|---|
 | [通用离线三维混合码垛平台](https://github.com/A00LEI/General-Palletizing-Platform/tree/codex/generic-platform) | Python 算法、异步任务服务、Qt Quick 3D Viewer | 3.1.0 · [使用说明](#本机使用) |
+| [佳佳卫龙纸箱混码](https://github.com/A00LEI/General-Palletizing-Platform/tree/codex/project-jiajia-weilong) | 多 SKU 整单混码、三维回放和双工位生产调度，集成 PLC、视觉、机器人和 RCS | 算法与 Viewer 3.0.0 · [安装与启动](https://github.com/A00LEI/General-Palletizing-Platform/blob/codex/project-jiajia-weilong/README.md#安装与启动) |
 | [半托与叠罗汉离线混码](https://github.com/A00LEI/General-Palletizing-Platform/tree/codex/project-arhat-mixed) | C# 整单规划半托和叠罗汉两个工位，提供 .NET Framework 4.8 接入示例与 WPF Viewer | 5.4.2 · [验收记录](https://github.com/A00LEI/General-Palletizing-Platform/blob/6a3bf4bffba8cf30e147ecc253021c7b5f502579/docs/acceptance.md) |
 
 ## 目录
