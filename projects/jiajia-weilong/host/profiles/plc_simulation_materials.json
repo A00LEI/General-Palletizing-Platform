@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "materials": {
+    "DEMO-A": [
+      "00000001"
+    ],
+    "DEMO-B": [
+      "00000002"
+    ]
+  },
+  "notice": "Synthetic codes only. Never use as a field SKU mapping."
+}

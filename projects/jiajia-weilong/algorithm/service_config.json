@@ -1,0 +1,30 @@
+{
+  "host": "127.0.0.1",
+  "port": 9000,
+  "max_workers": 1,
+  "state_directory": "../runtime/algorithm_service",
+  "input_directory": "../runtime/orders",
+  "output_directory": "../runtime/results",
+  "material_master_path": null,
+  "default_plan": {
+    "pallet": {
+      "length_mm": 800,
+      "width_mm": 600,
+      "max_height_mm": 1200
+    },
+    "gripper": {
+      "length_mm": 300,
+      "width_mm": 200,
+      "horizontal_clearance_mm": 0,
+      "contact_height_mm": 20,
+      "body_height_mm": 20,
+      "geometry_mode": "fixed"
+    },
+    "settings": {
+      "support_ratio": 0.95,
+      "box_gap_mm": 10,
+      "worker_count": 1,
+      "strict_construction_height": true
+    }
+  }
+}

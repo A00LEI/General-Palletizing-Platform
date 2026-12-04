@@ -1,0 +1,79 @@
+{
+  "application": {
+    "instance_name": "Local\\JiajiaWeilong.PalletHost.PlcSimulation",
+    "window_title": "上位机 PLC本机仿真"
+  },
+  "vision": {
+    "enabled": true,
+    "host": "127.0.0.1",
+    "port": 15001,
+    "send_terminator": "",
+    "receive_terminator": ""
+  },
+  "robot": {
+    "enabled": true,
+    "host": "127.0.0.1",
+    "port": 15002,
+    "send_terminator": ";",
+    "receive_terminator": ""
+  },
+  "pallet_algorithm": {
+    "enabled": true,
+    "host": "127.0.0.1",
+    "port": 15000,
+    "send_terminator": "\n",
+    "receive_terminator": "\n"
+  },
+  "timeouts": {
+    "algorithm_seconds": 600,
+    "vision_seconds": 180,
+    "robot_seconds": 180
+  },
+  "algorithm_poll_seconds": 0.2,
+  "auto_start_on_blocked": false,
+  "station_blocked_retry_seconds": 300,
+  "dimension_tolerance": {
+    "absolute_mm": 10,
+    "relative": 0.02
+  },
+  "order_exchange": {
+    "input_directory": "../../runtime/plc_simulation/orders",
+    "output_directory": "../../runtime/plc_simulation/results"
+  },
+  "paths": {
+    "state": "../../runtime/host_plc_sim/state.json",
+    "viewer_status": "../../runtime/host_plc_sim/viewer_status.json",
+    "log": "../../runtime/host_plc_sim/host.log"
+  },
+  "plc": {
+    "mode": "simulation",
+    "host": "127.0.0.1",
+    "port": 15020,
+    "unit_id": 1,
+    "poll_seconds": 0.05,
+    "response_seconds": 0.5,
+    "heartbeat_seconds": 0.2,
+    "stale_seconds": 2,
+    "command_seconds": 4,
+    "phase_seconds": 10,
+    "write_enabled": true,
+    "point_map": "plc_simulation_points.json",
+    "material_catalog": "plc_simulation_materials.json",
+    "tool": {
+      "commissioned": false,
+      "axis_order": "LW",
+      "offset_l": 0,
+      "offset_w": 0,
+      "margin_l": 0,
+      "margin_w": 0,
+      "clearance": 0,
+      "contact_height": 20,
+      "body_height": 20,
+      "tolerance_mm": 1,
+      "min_l": 20,
+      "max_l": 1500,
+      "min_w": 20,
+      "max_w": 1500
+    }
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.palletizing.local/plan-result-1.0.schema.json",
+  "title": "Palletizing complete result",
+  "type": "object",
+  "required": ["schema_version", "coordinate_system", "pallet", "orders", "settings", "termination", "sku_layer_analysis", "metrics", "pallets"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "request_id": {"type": "string"},
+    "task_id": {"type": "string"},
+    "coordinate_system": {"type": "object"},
+    "pallet": {"type": "object"},
+    "orders": {"type": "array"},
+    "settings": {"type": "object", "properties": {
+      "gripper": {"type": "object", "properties": {
+        "geometry_mode": {"enum": ["fixed", "variable_minimum"], "default": "fixed", "description": "Missing means legacy fixed geometry. variable_minimum lengths are minimum mechanical dimensions, not whole-order maximum expansion."}
+      }},
+      "strict_construction_height": {"type": "boolean", "const": true, "description": "Required true for new production results; historical false/missing results are Viewer replay only."},
+      "construction_height_rule": {"type": "string", "description": "New computations use top_ge_max_bottom_v2; absent legacy metadata is not evidence of this rule."}
+    }},
+    "termination": {
+      "type": "object",
+      "required": ["reason", "budget_limited", "search_nodes"],
+      "properties": {
+        "reason": {"enum": ["completed", "time_limit", "node_limit"]},
+        "budget_limited": {"type": "boolean"},
+        "search_nodes": {"type": "integer", "minimum": 0},
+        "runtime_seconds": {"type": "number", "minimum": 0}
+      }
+    },
+    "sku_layer_analysis": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "order_id": {"type": "string"},
+          "eligible_foundation": {"type": "boolean"},
+          "group_members": {"type": "array", "items": {"type": "string"}},
+          "group_quantity": {"type": "integer", "minimum": 0},
+          "full_layers": {"type": "integer", "minimum": 0},
+          "remainder": {"type": "integer", "minimum": 0},
+          "foundation_priority": {"enum": ["full_layers", "with_remainder", "none"]},
+          "coverage_threshold": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+          "foundation_reason": {"type": "string"},
+          "realized_complete_layers": {"type": "integer", "minimum": 0},
+          "realized_levels": {
+            "type": "array", "items": {
+              "type": "object", "required": ["pallet_id", "z_mm", "complete_layers"],
+              "properties": {
+                "pallet_id": {"type": "integer", "minimum": 1},
+                "z_mm": {"type": "number", "minimum": 0},
+                "complete_layers": {"type": "integer", "minimum": 1}
+              }
+            }
+          }
+        }
+      }
+    },
+    "fulfillment": {"type": ["object", "null"]},
+    "metrics": {"type": "object"},
+    "diagnostics": {"type": ["object", "null"]},
+    "quality": {
+      "type": ["object", "null"],
+      "description": "Optional complete-quality policy/version, structural admission, build and effective-settings provenance; absent on legacy results.",
+      "properties": {
+        "policy_version": {"type": "string"},
+        "admitted": {"type": "boolean"},
+        "source_digest": {"type": "string"},
+        "effective_settings_sha256": {"type": "string"},
+        "floor_errors": {"type": "array"}
+      }
+    },
+    "pallets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["pallet_id", "placements"],
+        "properties": {
+          "pallet_id": {"type": "integer", "minimum": 1},
+          "volume_center_xy": {
+            "type": "array",
+            "prefixItems": [{"type": "number"}, {"type": "number"}],
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "horizontal_volume_balance": {"type": "number", "minimum": 0},
+          "placements": {
+            "type": "array",
+            "items": {"$ref": "#/$defs/placement"}
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "pose6": {
+      "type": "array",
+      "prefixItems": [{"type": "number"}, {"type": "number"}, {"type": "number"}, {"type": "number"}, {"type": "number"}, {"type": "number"}],
+      "minItems": 6,
+      "maxItems": 6
+    },
+    "placement": {
+      "type": "object",
+      "required": ["sequence", "order_id", "box_index", "transition_pose", "placement_pose", "size", "rotation_z_deg", "support_ratio", "load_path_support_ratio"],
+      "properties": {
+        "sequence": {"type": "integer", "minimum": 1},
+        "order_id": {"type": "string", "minLength": 1},
+        "box_index": {"type": "integer", "minimum": 0},
+        "transition_pose": {"$ref": "#/$defs/pose6"},
+        "placement_pose": {"$ref": "#/$defs/pose6"},
+        "size": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number", "exclusiveMinimum": 0}},
+        "rotation_z_deg": {"enum": [0, 90]},
+        "support_ratio": {"type": "number", "minimum": 0, "maximum": 1},
+        "load_path_support_ratio": {"type": "number", "minimum": 0, "maximum": 1}
+      },
+      "not": {"required": ["suction_pose"]}
+    }
+  }
+}

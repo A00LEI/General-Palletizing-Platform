@@ -1,0 +1,8 @@
+# Install in a dedicated 64-bit Python 3.9 environment.
+./algorithm
+./viewer
+./host
+et_xmlfile==2.0.0
+PySide6-Essentials==6.10.2
+PySide6-Addons==6.10.2
+shiboken6==6.10.2

@@ -1,0 +1,353 @@
+{
+  "protocol_version": 1,
+  "dimension_scale": 10,
+  "byte_order": "big",
+  "word_order": "big",
+  "encoding": "ascii",
+  "points": {
+    "host_protocol": {
+      "area": "holding",
+      "address": 0,
+      "kind": "u16",
+      "direction": "write",
+      "count": 1
+    },
+    "host_session": {
+      "area": "holding",
+      "address": 1,
+      "kind": "u32",
+      "direction": "write",
+      "count": 2
+    },
+    "command_id": {
+      "area": "holding",
+      "address": 3,
+      "kind": "u32",
+      "direction": "write",
+      "count": 2
+    },
+    "command_kind": {
+      "area": "holding",
+      "address": 5,
+      "kind": "u16",
+      "direction": "write",
+      "count": 1
+    },
+    "command_station": {
+      "area": "holding",
+      "address": 6,
+      "kind": "u16",
+      "direction": "write",
+      "count": 1
+    },
+    "command_cycle": {
+      "area": "holding",
+      "address": 7,
+      "kind": "u32",
+      "direction": "write",
+      "count": 2
+    },
+    "command_attempt": {
+      "area": "holding",
+      "address": 9,
+      "kind": "u16",
+      "direction": "write",
+      "count": 1
+    },
+    "command_result": {
+      "area": "holding",
+      "address": 10,
+      "kind": "u32",
+      "direction": "write",
+      "count": 2
+    },
+    "command_decision": {
+      "area": "holding",
+      "address": 12,
+      "kind": "u16",
+      "direction": "write",
+      "count": 1
+    },
+    "box_length": {
+      "area": "holding",
+      "address": 13,
+      "kind": "dimension",
+      "direction": "write",
+      "count": 2
+    },
+    "box_width": {
+      "area": "holding",
+      "address": 15,
+      "kind": "dimension",
+      "direction": "write",
+      "count": 2
+    },
+    "box_height": {
+      "area": "holding",
+      "address": 17,
+      "kind": "dimension",
+      "direction": "write",
+      "count": 2
+    },
+    "target_length": {
+      "area": "holding",
+      "address": 19,
+      "kind": "dimension",
+      "direction": "write",
+      "count": 2
+    },
+    "target_width": {
+      "area": "holding",
+      "address": 21,
+      "kind": "dimension",
+      "direction": "write",
+      "count": 2
+    },
+    "commit_id": {
+      "area": "holding",
+      "address": 40,
+      "kind": "u32",
+      "direction": "write",
+      "count": 2
+    },
+    "host_heartbeat": {
+      "area": "holding",
+      "address": 44,
+      "kind": "u32",
+      "direction": "write",
+      "count": 2
+    },
+    "snapshot_version": {
+      "area": "holding",
+      "address": 100,
+      "kind": "u32",
+      "direction": "read",
+      "count": 2
+    },
+    "plc_protocol": {
+      "area": "holding",
+      "address": 102,
+      "kind": "u16",
+      "direction": "read",
+      "count": 1
+    },
+    "plc_boot": {
+      "area": "holding",
+      "address": 103,
+      "kind": "u32",
+      "direction": "read",
+      "count": 2
+    },
+    "plc_heartbeat": {
+      "area": "holding",
+      "address": 105,
+      "kind": "u32",
+      "direction": "read",
+      "count": 2
+    },
+    "accepted_session": {
+      "area": "holding",
+      "address": 107,
+      "kind": "u32",
+      "direction": "read",
+      "count": 2
+    },
+    "safe_adjust": {
+      "area": "holding",
+      "address": 109,
+      "kind": "bool",
+      "direction": "read",
+      "count": 1
+    },
+    "robot_empty": {
+      "area": "holding",
+      "address": 110,
+      "kind": "bool",
+      "direction": "read",
+      "count": 1
+    },
+    "motion_idle": {
+      "area": "holding",
+      "address": 111,
+      "kind": "bool",
+      "direction": "read",
+      "count": 1
+    },
+    "adjust_busy": {
+      "area": "holding",
+      "address": 112,
+      "kind": "bool",
+      "direction": "read",
+      "count": 1
+    },
+    "accepted_command": {
+      "area": "holding",
+      "address": 113,
+      "kind": "u32",
+      "direction": "read",
+      "count": 2
+    },
+    "done_command": {
+      "area": "holding",
+      "address": 115,
+      "kind": "u32",
+      "direction": "read",
+      "count": 2
+    },
+    "command_error": {
+      "area": "holding",
+      "address": 117,
+      "kind": "u16",
+      "direction": "read",
+      "count": 1
+    },
+    "actual_length": {
+      "area": "holding",
+      "address": 118,
+      "kind": "dimension",
+      "direction": "read",
+      "count": 2
+    },
+    "actual_width": {
+      "area": "holding",
+      "address": 120,
+      "kind": "dimension",
+      "direction": "read",
+      "count": 2
+    },
+    "cycle": {
+      "area": "holding",
+      "address": 122,
+      "kind": "u32",
+      "direction": "read",
+      "count": 2
+    },
+    "station": {
+      "area": "holding",
+      "address": 124,
+      "kind": "u16",
+      "direction": "read",
+      "count": 1
+    },
+    "attempt": {
+      "area": "holding",
+      "address": 125,
+      "kind": "u16",
+      "direction": "read",
+      "count": 1
+    },
+    "armed_cycle": {
+      "area": "holding",
+      "address": 126,
+      "kind": "u32",
+      "direction": "read",
+      "count": 2
+    },
+    "at_scan": {
+      "area": "holding",
+      "address": 128,
+      "kind": "bool",
+      "direction": "read",
+      "count": 1
+    },
+    "scan_state": {
+      "area": "holding",
+      "address": 129,
+      "kind": "u16",
+      "direction": "read",
+      "count": 1
+    },
+    "scan_cycle": {
+      "area": "holding",
+      "address": 130,
+      "kind": "u32",
+      "direction": "read",
+      "count": 2
+    },
+    "scan_attempt": {
+      "area": "holding",
+      "address": 132,
+      "kind": "u16",
+      "direction": "read",
+      "count": 1
+    },
+    "scan_version": {
+      "area": "holding",
+      "address": 133,
+      "kind": "u32",
+      "direction": "read",
+      "count": 2
+    },
+    "barcode_length": {
+      "area": "holding",
+      "address": 135,
+      "kind": "u16",
+      "direction": "read",
+      "count": 1
+    },
+    "barcode": {
+      "area": "holding",
+      "address": 136,
+      "kind": "text",
+      "direction": "read",
+      "count": 64
+    },
+    "permit_cycle": {
+      "area": "holding",
+      "address": 200,
+      "kind": "u32",
+      "direction": "read",
+      "count": 2
+    },
+    "permit_result": {
+      "area": "holding",
+      "address": 202,
+      "kind": "u32",
+      "direction": "read",
+      "count": 2
+    },
+    "permit_consumed": {
+      "area": "holding",
+      "address": 204,
+      "kind": "bool",
+      "direction": "read",
+      "count": 1
+    },
+    "picked_cycle": {
+      "area": "holding",
+      "address": 205,
+      "kind": "u32",
+      "direction": "read",
+      "count": 2
+    },
+    "placed_cycle": {
+      "area": "holding",
+      "address": 207,
+      "kind": "u32",
+      "direction": "read",
+      "count": 2
+    },
+    "adjust_done": {
+      "area": "holding",
+      "address": 209,
+      "kind": "u32",
+      "direction": "read",
+      "count": 2
+    },
+    "fault_code": {
+      "area": "holding",
+      "address": 211,
+      "kind": "u16",
+      "direction": "read",
+      "count": 1
+    },
+    "cycle_active": {
+      "area": "holding",
+      "address": 212,
+      "kind": "bool",
+      "direction": "read",
+      "count": 1
+    }
+  },
+  "notice": "SIMULATION ONLY. Not a commissioned field PLC point table."
+}

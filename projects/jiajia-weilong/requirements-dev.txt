@@ -1,0 +1,4 @@
+pytest==8.4.2
+jsonschema==4.25.1
+setuptools==75.3.2
+wheel==0.45.1
