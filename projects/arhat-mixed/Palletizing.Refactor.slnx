@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="src/Palletizing.Core/Palletizing.Core.csproj" />
+  <Project Path="src/Palletizing.Testing/Palletizing.Testing.csproj" />
+  <Project Path="src/Palletizing.Cli/Palletizing.Cli.csproj" />
+  <Project Path="src/Palletizing.Viewer/Palletizing.Viewer.csproj" />
+  <Project Path="tests/Palletizing.SelfTest/Palletizing.SelfTest.csproj" />
+  <Project Path="tests/Palletizing.Net48Smoke/Palletizing.Net48Smoke.csproj" />
+</Solution>

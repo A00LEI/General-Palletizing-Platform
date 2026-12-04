@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <AssemblyName>Palletizing.Core</AssemblyName>
+    <RootNamespace>Palletizing.Core</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);1591</NoWarn>
+    <Version>5.4.2</Version>
+    <Description>Offline palletizing planner with no UI, Excel, vision or native dependencies.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Palletizing.SelfTest" />
+  </ItemGroup>
+</Project>

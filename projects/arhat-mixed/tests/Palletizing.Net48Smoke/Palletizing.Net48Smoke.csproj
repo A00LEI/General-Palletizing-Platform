@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <AssemblyName>Palletizing.Net48Smoke</AssemblyName>
+    <RootNamespace>Palletizing.Net48Smoke</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Palletizing.Core\Palletizing.Core.csproj" />
+  </ItemGroup>
+</Project>

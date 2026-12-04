@@ -1,0 +1,7 @@
+{
+  "orderId": "ARHAT-DEMO",
+  "lines": [
+    { "sku": "00101", "quantity": 14, "length": 510, "width": 340, "height": 120, "weight": 2400, "unitsPerTier": 6, "canSupportIntermediatePallet": true },
+    { "sku": "00102", "quantity": 4, "length": 250, "width": 200, "height": 140, "weight": 1800, "unitsPerTier": 8, "canSupportIntermediatePallet": true }
+  ]
+}

@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>Palletizing.Cli</AssemblyName>
+    <RootNamespace>Palletizing.Cli</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Palletizing.Testing\Palletizing.Testing.csproj" />
+  </ItemGroup>
+</Project>

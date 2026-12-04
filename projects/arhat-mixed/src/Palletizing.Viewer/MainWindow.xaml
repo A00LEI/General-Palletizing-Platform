@@ -1,0 +1,242 @@
+<Window x:Class="Palletizing.Viewer.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="码垛算法实验台" Width="1540" Height="920" MinWidth="1180" MinHeight="720">
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="12"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Background="White" CornerRadius="16" Padding="14">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Width="38" Height="38" CornerRadius="11" Background="#1677FF" Margin="0,0,12,0">
+                        <TextBlock Text="▦" Foreground="White" FontSize="23" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel>
+                        <TextBlock Text="码垛算法实验台" FontSize="19" FontWeight="SemiBold"/>
+                        <TextBlock Text="整单规划 · 半托/叠罗汉 · 逐箱3D验证" Foreground="{StaticResource TextSecondary}" FontSize="12"/>
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Width="230" Margin="12,0" VerticalAlignment="Center" HorizontalAlignment="Right">
+                    <Grid Margin="2,0,2,4">
+                        <TextBlock x:Name="CalculationProgressText" Text="计算就绪" Foreground="{StaticResource TextSecondary}" FontSize="11"/>
+                        <TextBlock x:Name="CalculationDurationText" Text="耗时 —" HorizontalAlignment="Right" Foreground="{StaticResource TextSecondary}" FontSize="11"/>
+                    </Grid>
+                    <ProgressBar x:Name="CalculationProgressBar" Height="6" Minimum="0" Maximum="100" Value="0"/>
+                </StackPanel>
+                <StackPanel Grid.Column="2" Orientation="Horizontal">
+                    <Button Style="{StaticResource SecondaryButton}" Content="导入 JSON / Excel" Click="Import_Click"/>
+                    <Button Style="{StaticResource SecondaryButton}" Content="保存为 Excel" Click="SaveExcel_Click"/>
+                    <Button Style="{StaticResource SecondaryButton}" Content="下载空白模板" Click="Template_Click"/>
+                    <Button x:Name="CalculateButton" Content="计算整单" Click="Calculate_Click"/>
+                    <Button Content="取消" Click="Cancel_Click" Style="{StaticResource SecondaryButton}"/>
+                    <Button Style="{StaticResource SecondaryButton}" Content="导出结果 JSON" Click="Export_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="430"/>
+                <ColumnDefinition Width="12"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="12"/>
+                <ColumnDefinition Width="330"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Background="White" CornerRadius="16" Padding="14">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="订单输入" FontSize="16" FontWeight="SemiBold"/>
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,9,0,6">
+                        <TextBlock Text="订单" VerticalAlignment="Center" Foreground="{StaticResource TextSecondary}"/>
+                        <TextBox x:Name="OrderIdBox" Width="180"/>
+                        <Button Style="{StaticResource SecondaryButton}" Content="＋型号" Click="AddLine_Click"/>
+                        <Button Style="{StaticResource SecondaryButton}" Content="删除" Click="DeleteLine_Click"/>
+                    </StackPanel>
+                    <DataGrid Grid.Row="3" x:Name="OrderGrid" AutoGenerateColumns="False" CanUserAddRows="False"
+                              HeadersVisibility="Column" GridLinesVisibility="Horizontal" BorderThickness="0"
+                              SelectionMode="Single" RowHeaderWidth="0">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="型号" Binding="{Binding Sku}" Width="90"/>
+                            <DataGridTextColumn Header="数量" Binding="{Binding Quantity}" Width="48"/>
+                            <DataGridTextColumn Header="长" Binding="{Binding Length}" Width="48"/>
+                            <DataGridTextColumn Header="宽" Binding="{Binding Width}" Width="48"/>
+                            <DataGridTextColumn Header="高" Binding="{Binding Height}" Width="48"/>
+                            <DataGridTextColumn Header="每层" Binding="{Binding UnitsPerTier}" Width="48"/>
+                            <DataGridCheckBoxColumn Header="支撑" Binding="{Binding CanSupportIntermediatePallet}" Width="48"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <Expander Grid.Row="4" Header="算法配置（不属于订单）" Margin="4,10,0,0">
+                        <ScrollViewer MaxHeight="380" VerticalScrollBarVisibility="Auto">
+                        <StackPanel Margin="0,7,0,0">
+                            <TextBlock Text="5.4：新版有限搜索、低层填充、局部空间选位及生产路径/顶部优化已全部启用" Margin="8" TextWrapping="Wrap"/>
+                            <TextBlock Text="抓取参考：Center（纸箱顶面中心，不是机器人TCP）" Margin="8" TextWrapping="Wrap"/>
+                            <UniformGrid Columns="3">
+                                <StackPanel><TextBlock Text="水平偏移系数"/><TextBox x:Name="ApproachHorizontalBox"/></StackPanel>
+                                <StackPanel><TextBlock Text="高度偏移系数"/><TextBox x:Name="ApproachHeightBox"/></StackPanel>
+                                <StackPanel><TextBlock Text="挤压范围mm"/><TextBox x:Name="ApproachSqueezeBox"/></StackPanel>
+                                <StackPanel><TextBlock Text="本体离箱顶mm"/><TextBox x:Name="ContactHeightBox" ToolTip="夹具本体底面到纸箱顶面的实际距离，须现场标定"/></StackPanel>
+                                <StackPanel><TextBlock Text="质量高度额度mm"/><TextBox x:Name="QualityAllowanceBox"/></StackPanel>
+                            </UniformGrid>
+                            <UniformGrid Columns="4">
+                                <StackPanel><TextBlock Text="托盘长" FontSize="11" Foreground="{StaticResource TextSecondary}"/><TextBox x:Name="PalletLength"/></StackPanel>
+                                <StackPanel><TextBlock Text="托盘宽" FontSize="11" Foreground="{StaticResource TextSecondary}"/><TextBox x:Name="PalletWidth"/></StackPanel>
+                                <StackPanel><TextBlock Text="最大垛高" FontSize="11" Foreground="{StaticResource TextSecondary}"/><TextBox x:Name="MaxStackHeightBox"/></StackPanel>
+                                <StackPanel><TextBlock Text="中间托盘高" FontSize="11" Foreground="{StaticResource TextSecondary}"/><TextBox x:Name="PlateHeight"/></StackPanel>
+                            </UniformGrid>
+                            <UniformGrid Columns="4">
+                                <StackPanel><TextBlock Text="叠罗汉箱间隙" FontSize="11" Foreground="{StaticResource TextSecondary}"/><TextBox x:Name="ArhatCartonGapBox" ToolTip="仅用于叠罗汉非固定垛型，单位mm"/></StackPanel>
+                                <StackPanel><TextBlock Text="最大搜索状态数" FontSize="11" Foreground="{StaticResource TextSecondary}"/><TextBox x:Name="MaxSearchStatesBox" ToolTip="0表示不限制"/></StackPanel>
+                                <StackPanel><TextBlock Text="时间上限(秒)" FontSize="11" Foreground="{StaticResource TextSecondary}"/><TextBox x:Name="MaxPlanningTimeBox" ToolTip="0表示不限制"/></StackPanel>
+                            </UniformGrid>
+                            <UniformGrid Columns="4">
+                                <StackPanel><TextBlock Text="最小支撑比例" FontSize="11" Foreground="{StaticResource TextSecondary}"/><TextBox x:Name="TopMergeMinSupportRatioBox" ToolTip="大于0且不超过1，默认0.90"/></StackPanel>
+                            </UniformGrid>
+                            <UniformGrid Columns="3">
+                                <StackPanel><TextBlock Text="夹具长" FontSize="11" Foreground="{StaticResource TextSecondary}"/><TextBox x:Name="GripperLengthBox"/></StackPanel>
+                                <StackPanel><TextBlock Text="夹具宽" FontSize="11" Foreground="{StaticResource TextSecondary}"/><TextBox x:Name="GripperWidthBox"/></StackPanel>
+                                <StackPanel><TextBlock Text="夹具高" FontSize="11" Foreground="{StaticResource TextSecondary}"/><TextBox x:Name="GripperHeightBox"/></StackPanel>
+                            </UniformGrid>
+                            <UniformGrid Columns="3">
+                                <StackPanel><TextBlock Text="XY安全间隙" FontSize="11" Foreground="{StaticResource TextSecondary}"/><TextBox x:Name="ClearanceXYBox"/></StackPanel>
+                                <StackPanel><TextBlock Text="Z安全间隙" FontSize="11" Foreground="{StaticResource TextSecondary}"/><TextBox x:Name="ClearanceZBox"/></StackPanel>
+                                <CheckBox x:Name="RotateGripperBox" Content="随纸箱旋转" VerticalAlignment="Bottom" Margin="8"/>
+                            </UniformGrid>
+                        </StackPanel>
+                        </ScrollViewer>
+                    </Expander>
+                </Grid>
+            </Border>
+
+            <Border Grid.Column="2" Background="White" CornerRadius="16" Padding="12">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="3D垛型" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center" Margin="2,0,8,0"/>
+                            <ComboBox x:Name="PlanSelector" Width="190" SelectionChanged="PlanSelector_SelectionChanged"/>
+                            <ComboBox x:Name="LayerSelector" Width="110" SelectionChanged="LayerSelector_SelectionChanged"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" HorizontalAlignment="Right">
+                            <TextBlock x:Name="ViewportHint" Text="左键旋转 · 右键平移 · 滚轮缩放" Foreground="{StaticResource TextSecondary}" TextAlignment="Right"/>
+                            <TextBlock Text="颜色=型号 · 顶面十字和凸点=支撑柱 · 金边=当前箱" Foreground="#8A94A6" FontSize="10" TextAlignment="Right"/>
+                        </StackPanel>
+                    </Grid>
+                    <Border Grid.Row="1" Background="#F7F9FC" CornerRadius="13" Margin="0,10,0,10" ClipToBounds="True">
+                        <Grid>
+                            <Viewport3D x:Name="Viewport" MouseDown="Viewport_MouseDown" MouseUp="Viewport_MouseUp"
+                                        MouseMove="Viewport_MouseMove" MouseWheel="Viewport_MouseWheel"/>
+                            <Border HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="14" Padding="12,9"
+                                    CornerRadius="11" Background="#F7FFFFFF" BorderBrush="#D7DEE9" BorderThickness="1"
+                                    IsHitTestVisible="False">
+                                <StackPanel>
+                                    <TextBlock Text="右手用户坐标系 · 原点=托盘左下角" FontSize="12" FontWeight="SemiBold" Foreground="#3A4351"/>
+                                    <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                        <TextBlock Text="━ X" Foreground="#FF3B30" FontSize="13" FontWeight="Bold" Margin="0,0,14,0"/>
+                                        <TextBlock Text="━ Y" Foreground="#34C759" FontSize="13" FontWeight="Bold" Margin="0,0,14,0"/>
+                                        <TextBlock Text="┃ Z" Foreground="#007AFF" FontSize="13" FontWeight="Bold"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </Border>
+                    <TextBlock Grid.Row="2" x:Name="CurrentPlacementText" Margin="4,0,4,7" TextWrapping="Wrap"
+                               Text="选择一垛后可查看任意纸箱完成时的状态" Foreground="{StaticResource TextSecondary}"/>
+                    <Grid Grid.Row="3">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Orientation="Horizontal">
+                            <Button Style="{StaticResource SecondaryButton}" Content="重置视角" Click="ResetView_Click"/>
+                            <Button Style="{StaticResource SecondaryButton}" Content="首箱" Click="First_Click"/>
+                            <Button Style="{StaticResource SecondaryButton}" Content="◀" Click="Previous_Click"/>
+                            <Button x:Name="PlayButton" Content="播放" Click="Play_Click"/>
+                            <Button Style="{StaticResource SecondaryButton}" Content="▶" Click="Next_Click"/>
+                            <Button Style="{StaticResource SecondaryButton}" Content="完整" Click="Full_Click"/>
+                        </StackPanel>
+                        <Slider Grid.Column="1" x:Name="ProgressSlider" Margin="14,0" Minimum="0" TickFrequency="1"
+                                IsSnapToTickEnabled="True" SmallChange="1" LargeChange="10" ValueChanged="ProgressSlider_ValueChanged"/>
+                        <TextBlock Grid.Column="2" x:Name="ProgressText" VerticalAlignment="Center" Foreground="{StaticResource TextSecondary}" MinWidth="155" TextAlignment="Right"/>
+                        <StackPanel Grid.Column="3" Orientation="Horizontal" Margin="8,0,0,0">
+                            <TextBox x:Name="StepInput" Width="58" ToolTip="输入已完成码放的箱数" KeyDown="StepInput_KeyDown"/>
+                            <Button Style="{StaticResource SecondaryButton}" Content="跳转" Click="Jump_Click"/>
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <Border Grid.Column="4" Background="White" CornerRadius="16" Padding="14">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="2*"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="规划结果" FontSize="16" FontWeight="SemiBold"/>
+                    <UniformGrid Grid.Row="1" Columns="2" Margin="0,10,0,8">
+                        <Border Background="#EFF8FF" CornerRadius="10" Margin="3" Padding="9"><StackPanel><TextBlock Text="输入箱数" Foreground="{StaticResource TextSecondary}"/><TextBlock x:Name="InputCount" FontSize="20" FontWeight="SemiBold"/></StackPanel></Border>
+                        <Border Background="#ECFDF3" CornerRadius="10" Margin="3" Padding="9"><StackPanel><TextBlock Text="数量守恒" Foreground="{StaticResource TextSecondary}"/><TextBlock x:Name="Conservation" FontSize="20" FontWeight="SemiBold"/></StackPanel></Border>
+                        <Border Background="#FFF6ED" CornerRadius="10" Margin="3" Padding="9"><StackPanel><TextBlock Text="半托 / 总垛" Foreground="{StaticResource TextSecondary}"/><TextBlock x:Name="PalletCounts" FontSize="20" FontWeight="SemiBold"/></StackPanel></Border>
+                        <Border Background="#F4F3FF" CornerRadius="10" Margin="3" Padding="9"><StackPanel><TextBlock Text="搜索状态" Foreground="{StaticResource TextSecondary}"/><TextBlock x:Name="SearchStates" FontSize="20" FontWeight="SemiBold"/></StackPanel></Border>
+                    </UniformGrid>
+                    <StackPanel Grid.Row="2">
+                    <ScrollViewer MaxHeight="220" VerticalScrollBarVisibility="Auto">
+                        <TextBlock x:Name="StatusText" Text="尚未计算" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" Margin="3,4,3,8"/>
+                    </ScrollViewer>
+                    <Expander Header="所选整垛：高度切片占用率（完整计划）" Margin="3,0,3,6">
+                        <StackPanel>
+                            <TextBlock Text="分母为托盘面积；仅计纸箱实际并集，不计中间托盘实体。" FontSize="11" TextWrapping="Wrap" Foreground="{StaticResource TextSecondary}"/>
+                            <ScrollViewer MaxHeight="160" VerticalScrollBarVisibility="Auto">
+                                <ItemsControl x:Name="OccupancyList">
+                                    <ItemsControl.ItemTemplate><DataTemplate>
+                                        <StackPanel Margin="0,3"><TextBlock Text="{Binding Label}" FontSize="11"/>
+                                            <ProgressBar Minimum="0" Maximum="1" Value="{Binding Ratio}" Height="5" Foreground="#007AFF"/>
+                                        </StackPanel>
+                                    </DataTemplate></ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
+                        </StackPanel>
+                    </Expander>
+                    </StackPanel>
+                    <ListBox Grid.Row="3" x:Name="TimelineList" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border BorderBrush="#EAECF0" BorderThickness="0,0,0,1" Padding="4,7">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Title}" FontWeight="SemiBold"/>
+                                        <TextBlock Text="{Binding Detail}" Foreground="{StaticResource TextSecondary}" FontSize="11" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <TextBox Grid.Row="4" x:Name="JsonPreview" IsReadOnly="True" AcceptsReturn="True" TextWrapping="NoWrap"
+                             VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" FontFamily="Consolas" FontSize="10"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

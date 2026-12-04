@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>Palletizing.Viewer</AssemblyName>
+    <RootNamespace>Palletizing.Viewer</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Palletizing.Testing\Palletizing.Testing.csproj" />
+    <None Include="..\..\templates\码垛订单输入模板.xlsx" Link="templates\码垛订单输入模板.xlsx" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
