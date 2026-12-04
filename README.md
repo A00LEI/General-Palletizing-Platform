@@ -4,9 +4,12 @@
 
 ## 项目集合
 
-| 项目 | 实现和用途 | 版本 |
+点击项目名进入对应分支的根目录。
+
+| 项目 | 适用场景 | 版本与文档 |
 |---|---|---|
-| [半托与叠罗汉离线混码](https://github.com/A00LEI/General-Palletizing-Platform/tree/codex/project-arhat-mixed/projects/arhat-mixed) | C#，按整单规划两个工位，支持中间托盘、顶部合并和逐箱过渡点。提供 .NET Framework 4.8 接入示例和 WPF Viewer。 | [5.4.2 验收记录](https://github.com/A00LEI/General-Palletizing-Platform/blob/3edd701e1e03a71d02e0adc82f1601a934eedbdb/projects/arhat-mixed/docs/acceptance.md) |
+| [通用离线三维混合码垛平台](https://github.com/A00LEI/General-Palletizing-Platform/tree/codex/generic-platform) | Python 算法、异步任务服务、Qt Quick 3D Viewer | 3.1.0 · [使用说明](#本机使用) |
+| [半托与叠罗汉离线混码](https://github.com/A00LEI/General-Palletizing-Platform/tree/codex/project-arhat-mixed) | C# 整单规划半托和叠罗汉两个工位，提供 .NET Framework 4.8 接入示例与 WPF Viewer | 5.4.2 · [验收记录](https://github.com/A00LEI/General-Palletizing-Platform/blob/6a3bf4bffba8cf30e147ecc253021c7b5f502579/docs/acceptance.md) |
 
 ## 目录
 
@@ -51,4 +54,4 @@ PowerShell 在本目录执行：
 
 ## 后续项目
 
-提取基线分支为 `codex/generic-platform`，冻结标签为 `generic-baseline-20261103`。新项目可从该标签创建 `codex/project-项目代号` 分支；通用改进经完整回归后再纳入基线，设备通讯和客户业务放在该项目的适配层。原项目与本仓库没有 Git 目录、运行数据或服务进程的共享关系。
+通用平台维护分支为 `codex/generic-platform`。新项目可从选定的基线提交派生 `codex/project-项目代号` 分支，在分支根目录维护该项目的源码和使用说明，并在首页项目集合中登记入口。通用改进经完整回归后再纳入基线，设备通讯和客户业务放在该项目的适配层。原项目与本仓库没有 Git 目录、运行数据或服务进程的共享关系。
